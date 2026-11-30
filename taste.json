@@ -1,6 +1,23 @@
 {
  "version": 1,
  "about": "Your corrections across reels, recorded with scripts/taste.py add (from: user, quoted as 'you said') next to rules the skill learned (from: skill). A prior, not evidence: reel.json always wins.",
- "rules": [],
- "reels": []
+ "rules": [
+  {
+   "id": "b-nh-ng-o-n",
+   "say": "bỏ những đoạn ờ... ờ đi, bỏ những đoạn ậm ờ, cắt phần tiếng bị blank",
+   "from": "user",
+   "kind": "note",
+   "origin": "correction",
+   "source": [],
+   "reels": [
+    "HLV tang thu nhap phan 2"
+   ],
+   "first": "2026-11-30",
+   "last": "2026-11-30",
+   "times": 1,
+   "active": true
+  }
+ ],
+ "reels": [],
+ "updated": "2026-11-30"
 }

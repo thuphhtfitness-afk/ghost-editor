@@ -405,6 +405,14 @@ Only the user's own feedback is `from: user` (quoted "you said"); a rule you lea
   - Pasting the previous reel's scenes where the script doesn't call for them still reads as "the same edit".
   - Reusing the house's look is the point.
 
+- Cut every hesitation and blank, not just long pauses (the user: "bỏ những đoạn ờ... ờ, bỏ những đoạn ậm ờ, cắt phần tiếng bị blank").
+  - Split at every silence of 0.25 s or more (RMS pause list), keeping 0.07 s on each side; drop pieces shorter than 0.25 s.
+  - Whisper hides "ờ" fillers inside stretched words (a word lasting 0.7 s or more is the tell), so the transcript alone misses them.
+    `python3 scripts/drawl.py audio.wav` lists sustained, spectrally steady voiced stretches (ờ..., drawn-out vowels).
+    Treat them like pauses and cut each one's middle, keeping about 0.06 s of the vowel at both ends.
+  - Also cut drawn-out filler words at clause starts ("thì...", "rồi là cái...", a stretched "khi...") and half-spoken words at cut points.
+  - Verify by transcribing the WHOLE output with whisper: no doubled or missing words, no leading filler. If a filler survives, find the start with a
+    20 ms RMS scan plus whisper on candidate start points.
 - Transcribe the whole recording; choose takes from the table, never by scrubbing.
 - Cut on word times, never whisper segment times.
 - Snap zooms, not crossfades, between takes of the same sentence.
