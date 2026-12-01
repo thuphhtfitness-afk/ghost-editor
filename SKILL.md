@@ -409,7 +409,9 @@ Only the user's own feedback is `from: user` (quoted "you said"); a rule you lea
   - Split at every silence of 0.25 s or more (RMS pause list), keeping 0.07 s on each side; drop pieces shorter than 0.25 s.
   - Whisper hides "ờ" fillers inside stretched words (a word lasting 0.7 s or more is the tell), so the transcript alone misses them.
     `python3 scripts/drawl.py audio.wav` lists sustained, spectrally steady voiced stretches (ờ..., drawn-out vowels).
-    Treat them like pauses and cut each one's middle, keeping about 0.06 s of the vowel at both ends.
+    Treat them like pauses and cut each one's middle, keeping about 0.15 s at the start (a drawl is often the word itself, e.g. a
+    stretched "tạo": keep less and the word disappears) and 0.06 s at the end.
+  - Keep cut points off word ends: a segment that ends inside a word (start of the word < cut < its end) loses it; extend to the next pause.
   - Also cut drawn-out filler words at clause starts ("thì...", "rồi là cái...", a stretched "khi...") and half-spoken words at cut points.
   - Verify by transcribing the WHOLE output with whisper: no doubled or missing words, no leading filler. If a filler survives, find the start with a
     20 ms RMS scan plus whisper on candidate start points.
