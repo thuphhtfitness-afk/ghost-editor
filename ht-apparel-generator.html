@@ -83,6 +83,7 @@ canvas#cv.drag{cursor:grabbing}
 .mside{padding:14px 16px;display:flex;flex-direction:column;gap:10px;overflow:auto;border-right:1px solid var(--line);max-height:100%}
 @media(max-width:820px){.mside{border-right:0;border-bottom:1px solid var(--line);max-height:42vh}}
 .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#tSelect[aria-pressed=false]{background:var(--field);color:var(--ink);border-color:var(--line)}
 .tools .btn{padding:8px 4px;font-size:12px;text-align:center}
 .btn[aria-pressed=true]{background:var(--brown);color:var(--brown-ink);border-color:var(--brown)}
 .btn.primary2{background:var(--brown);color:var(--brown-ink);border-color:var(--brown)}
@@ -90,7 +91,7 @@ canvas#cv.drag{cursor:grabbing}
   background-image:linear-gradient(45deg,#d9d9d9 25%,transparent 25%,transparent 75%,#d9d9d9 75%),linear-gradient(45deg,#d9d9d9 25%,transparent 25%,transparent 75%,#d9d9d9 75%);
   background-size:20px 20px;background-position:0 0,10px 10px}
 .mstage.ivory{background:#F7F4EE}.mstage.dark{background:#2b2b2b}
-#edCv{display:block;margin:0 auto;max-width:none;touch-action:none;cursor:crosshair}
+#edWrap{position:relative;margin:0 auto}#edWrap canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none}#edGhost{opacity:.22;pointer-events:none}#edCv{touch-action:none;cursor:crosshair}
 .small{font-size:12px;color:var(--muted)}
 </style>
 
@@ -195,10 +196,11 @@ canvas#cv.drag{cursor:grabbing}
       <div class="inline"><button class="btn sm" id="edCancel">Hủy</button><button class="btn sm primary2" id="edApply">Áp dụng</button></div></div>
     <div class="mbody">
       <div class="mside">
-        <button class="btn primary2" id="edAuto">1. Tự động xóa nền</button>
-        <span class="lbl">2. Dọn tiếp phần còn lại (manocanh, chân đế, cổ…)</span>
+        <button class="btn primary2" id="tSelect" aria-pressed="true">Bấm vào sản phẩm để tách</button>
+        <p class="small" style="margin:0">Bấm vào thân áo (hoặc quần). Nền và manocanh được xóa, phần xóa hiện mờ. Sản phẩm nhiều màu hoặc nhiều mảnh thì bấm thêm vào từng phần.</p>
+        <span class="lbl">Chỉnh thêm</span>
         <div class="tools">
-          <button class="btn" id="tWand" aria-pressed="true">Đũa thần</button>
+          <button class="btn" id="tWand" aria-pressed="false">Đũa thần xóa</button>
           <button class="btn" id="tErase" aria-pressed="false">Cọ xóa</button>
           <button class="btn" id="tRestore" aria-pressed="false">Cọ khôi phục</button>
         </div>
@@ -208,12 +210,13 @@ canvas#cv.drag{cursor:grabbing}
         <span class="lbl">3. Làm mượt viền</span>
         <div class="row"><label for="edEr">Co viền</label><input type="range" id="edEr" min="0" max="6" value="1"><output id="oEr">1</output></div>
         <div class="row"><label for="edFe">Làm mềm</label><input type="range" id="edFe" min="0" max="5" value="1"><output id="oFe">1</output></div>
-        <div class="inline"><button class="btn sm" id="edUndo">Hoàn tác</button><button class="btn sm" id="edReset">Đặt lại</button></div>
+        <div class="status" id="edMsg" role="status"></div>
+        <div class="inline"><button class="btn sm" id="edAuto">Chỉ xóa nền</button><button class="btn sm" id="edUndo">Hoàn tác</button><button class="btn sm" id="edReset">Đặt lại</button></div>
         <div class="row"><label for="edZoom">Zoom</label><input type="range" id="edZoom" min="100" max="400" value="100"><output id="oEdZoom">100%</output></div>
         <div class="inline"><label class="lbl" for="edBg">Nền xem trước</label><select id="edBg" class="btn sm"><option value="">Caro</option><option value="ivory">Ivory</option><option value="dark">Tối</option></select></div>
-        <p class="small" style="margin:0">Đũa thần: bấm vào vùng muốn xóa. Màu càng khác sản phẩm thì tách càng sạch. Với phần dính sát sản phẩm, dùng Cọ xóa, rồi Cọ khôi phục để chữa lỡ tay. Có thể kéo cọ giữ chuột.</p>
+        <p class="small" style="margin:0">Độ nhạy thấp: chọn chặt, dừng ở mọi đường viền. Độ nhạy cao: chọn rộng hơn khi sản phẩm có nhiều sắc độ. Phần dính sát sản phẩm thì dùng Cọ xóa, và Cọ khôi phục để chữa lỡ tay.</p>
       </div>
-      <div class="mstage" id="edStage"><canvas id="edCv"></canvas></div>
+      <div class="mstage" id="edStage"><div id="edWrap"><canvas id="edGhost"></canvas><canvas id="edCv"></canvas></div></div>
     </div>
   </div>
 </div>
@@ -360,7 +363,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();const p=toCanvas(e),d=e.delta
   else{st.pScale=Math.max(50,Math.min(140,st.pScale+d));$('pScale').value=st.pScale;$('oPScale').textContent=st.pScale+'%';}rq()},{passive:false});
 
 /* ---------- export ---------- */
-function status(msg,cls){const s=$('status');s.textContent=msg;s.className='status '+(cls||'')}
+function status(msg,cls){const s=$('status');s.textContent=msg;s.className='status '+(cls||'');const m=$('edMsg');if(m){m.textContent=msg;m.className='status '+(cls||'')}}
 const toBlob=(type,q)=>new Promise(r=>cv.toBlob(r,type,q));
 const fmtSize=b=>b>=1048576?(b/1048576).toFixed(2)+' MB':Math.round(b/1024)+' KB';
 function fileBase(){const n=(st.name||'PRODUCT').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toUpperCase().replace(/[^A-Z0-9]+/g,'-').replace(/^-|-$/g,'');return 'HT-APPAREL-'+(n||'PRODUCT');}
@@ -391,19 +394,19 @@ $('dl').addEventListener('click',async()=>{
 
 /* ---------- background removal editor (runs fully in the browser) ---------- */
 const edCv=$('edCv'),edCtx=edCv.getContext('2d',{willReadFrequently:true});
-let tool='wand',stroke=null;
-function setTool(t){tool=t;[['wand','tWand'],['erase','tErase'],['restore','tRestore']].forEach(([k,id])=>$(id).setAttribute('aria-pressed',String(k===t)))}
-$('tWand').onclick=()=>setTool('wand');$('tErase').onclick=()=>setTool('erase');$('tRestore').onclick=()=>setTool('restore');
+let tool='select',stroke=null;const edGhost=$('edGhost'),edWrap=$('edWrap');
+function setTool(t){tool=t;[['select','tSelect'],['wand','tWand'],['erase','tErase'],['restore','tRestore']].forEach(([k,id])=>$(id).setAttribute('aria-pressed',String(k===t)))}
+$('tSelect').onclick=()=>setTool('select');$('tWand').onclick=()=>setTool('wand');$('tErase').onclick=()=>setTool('erase');$('tRestore').onclick=()=>setTool('restore');
 function initEd(){
   const sc=Math.min(1,1400/Math.max(prodOrig.naturalWidth,prodOrig.naturalHeight)),w=Math.max(1,Math.round(prodOrig.naturalWidth*sc)),h=Math.max(1,Math.round(prodOrig.naturalHeight*sc));
-  edCv.width=w;edCv.height=h;edCtx.clearRect(0,0,w,h);edCtx.drawImage(prodOrig,0,0,w,h);
+  edCv.width=w;edCv.height=h;edGhost.width=w;edGhost.height=h;edGhost.getContext('2d').drawImage(prodOrig,0,0,w,h);edCtx.clearRect(0,0,w,h);edCtx.drawImage(prodOrig,0,0,w,h);
   const img=edCtx.getImageData(0,0,w,h),a0=new Uint8Array(w*h);
   for(let i=0;i<w*h;i++)a0[i]=img.data[i*4+3];
-  ed={src:prodOrig,w,h,img,a0,mask:Uint8Array.from(a0),undo:[],final:null};
+  ed={src:prodOrig,w,h,img,a0,mask:Uint8Array.from(a0),undo:[],final:null,sel:false};
 }
 function edUpdZoom(){const z=+$('edZoom').value;$('oEdZoom').textContent=z+'%';
   const st=$('edStage'),avail=Math.max(120,st.clientWidth-24),availH=Math.max(120,st.clientHeight-24);
-  const fit=Math.min(avail/ed.w,availH/ed.h);edCv.style.width=Math.round(ed.w*fit*z/100)+'px';edCv.style.height=Math.round(ed.h*fit*z/100)+'px';}
+  const fit=Math.min(avail/ed.w,availH/ed.h);edWrap.style.width=Math.round(ed.w*fit*z/100)+'px';edWrap.style.height=Math.round(ed.h*fit*z/100)+'px';}
 function openEd(){if(!prodOrig){status('Hãy tải ảnh 3D trước.','err');return}
   if(!ed||ed.src!==prodOrig)initEd();
   $('edModal').hidden=false;document.body.style.overflow='hidden';$('edZoom').value=100;edUpdZoom();edCompose();$('edApply').focus()}
@@ -411,9 +414,9 @@ function closeEd(){$('edModal').hidden=true;document.body.style.overflow=''}
 $('edOpen').onclick=openEd;$('edCancel').onclick=closeEd;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('edModal').hidden)closeEd()});
 window.addEventListener('resize',()=>{if(ed&&!$('edModal').hidden)edUpdZoom()});
-function pushUndo(){ed.undo.push(Uint8Array.from(ed.mask));if(ed.undo.length>20)ed.undo.shift()}
-$('edUndo').onclick=()=>{if(ed&&ed.undo.length){ed.mask=ed.undo.pop();edCompose()}};
-$('edReset').onclick=()=>{if(!ed)return;pushUndo();ed.mask=Uint8Array.from(ed.a0);edCompose()};
+function pushUndo(){ed.undo.push({m:Uint8Array.from(ed.mask),sel:ed.sel});if(ed.undo.length>20)ed.undo.shift()}
+$('edUndo').onclick=()=>{if(ed&&ed.undo.length){const u=ed.undo.pop();ed.mask=u.m;ed.sel=u.sel;edCompose()}};
+$('edReset').onclick=()=>{if(!ed)return;pushUndo();ed.mask=Uint8Array.from(ed.a0);ed.sel=false;edCompose()};
 function erodeM(m,w,h){const o=Uint8Array.from(m);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;let v=m[i];
   if(x>0&&m[i-1]<v)v=m[i-1];if(x<w-1&&m[i+1]<v)v=m[i+1];if(y>0&&m[i-w]<v)v=m[i-w];if(y<h-1&&m[i+w]<v)v=m[i+w];o[i]=v}return o}
 function blurM(m,w,h,r){const t=new Float32Array(w*h),o=new Uint8Array(w*h),n=2*r+1;
@@ -446,14 +449,34 @@ $('edAuto').onclick=()=>{if(!ed)return;const{w,h,img}=ed,b=img.data,rs=[],gs=[],
   for(let x=0;x<w;x++){add(x);add((h-1)*w+x)}for(let y=1;y<h-1;y++){add(y*w);add(y*w+w-1)}
   if(!rs.length){status('Ảnh đã có nền trong suốt.','ok');return}
   const med=a=>{a.sort((p,q)=>p-q);return a[a.length>>1]};
-  pushUndo();const n=flood(seeds,[med(rs),med(gs),med(bs)]);edCompose();
-  if(!n){ed.undo.pop();status('Không tìm thấy nền để xóa. Thử tăng độ nhạy.','err')}else status('Đã xóa nền. Dùng Đũa thần hoặc Cọ xóa để bỏ manocanh.','ok')};
+  pushUndo();ed.sel=false;const n=flood(seeds,[med(rs),med(gs),med(bs)]);edCompose();
+  if(!n){const u=ed.undo.pop();ed.sel=u.sel;status('Không tìm thấy nền để xóa. Thử tăng độ nhạy.','err')}else status('Đã xóa nền. Bấm vào sản phẩm để bỏ luôn manocanh.','ok')};
+
+function growProduct(sx,sy){const{w,h,img,a0}=ed,b=img.data,N=w*h,reg=new Uint8Array(N),q=new Int32Array(N);
+  const t=+$('edTol').value,stepT=3*(t*.35)**2,meanT=3*(t*2.2)**2;let qh=0,qt=0,sr=0,sg=0,sb=0;
+  const s=sy*w+sx;reg[s]=1;q[qt++]=s;
+  while(qh<qt){const i=q[qh++],k=i*4;sr+=b[k];sg+=b[k+1];sb+=b[k+2];const mr=sr/qh,mg=sg/qh,mb=sb/qh,x=i%w,y=(i/w)|0;
+    const nb=j=>{if(reg[j]||a0[j]<13)return;const kk=j*4,dr=b[kk]-b[k],dg=b[kk+1]-b[k+1],db=b[kk+2]-b[k+2];
+      if(dr*dr+dg*dg+db*db>stepT)return;const er=b[kk]-mr,eg=b[kk+1]-mg,eb=b[kk+2]-mb;if(er*er+eg*eg+eb*eb>meanT)return;reg[j]=1;q[qt++]=j};
+    if(x>0)nb(i-1);if(x<w-1)nb(i+1);if(y>0)nb(i-w);if(y<h-1)nb(i+w)}
+  // fill small enclosed holes (prints, logos, stitching); large enclosed areas (e.g. mannequin neck) stay removed
+  const lim=Math.max(50,Math.round(N*.025)),lab=new Uint8Array(N),st=new Int32Array(N);
+  const comp=(seed,border)=>{let a=0,c=0,hit=border;st[a++]=seed;lab[seed]=1;const cells=[];
+    while(c<a){const i=st[c++];cells.push(i);const x=i%w,y=(i/w)|0;if(x===0||y===0||x===w-1||y===h-1)hit=true;
+      for(const j of[x>0?i-1:-1,x<w-1?i+1:-1,y>0?i-w:-1,y<h-1?i+w:-1]){if(j>=0&&!reg[j]&&!lab[j]){lab[j]=1;st[a++]=j}}}
+    return{cells,hit}};
+  for(let i=0;i<N;i++)if(!reg[i]&&!lab[i]){const r=comp(i,false);if(!r.hit&&r.cells.length<=lim)for(const j of r.cells)reg[j]=1}
+  if(!ed.sel){ed.mask.fill(0);ed.sel=true}
+  let n=0;for(let i=0;i<N;i++)if(reg[i]){ed.mask[i]=a0[i];n++}
+  return n}
 function edPos(e){const r=edCv.getBoundingClientRect();return{x:Math.floor((e.clientX-r.left)*ed.w/r.width),y:Math.floor((e.clientY-r.top)*ed.h/r.height)}}
 function stamp(cx,cy){const{w,h,mask,a0,img}=ed,R=+$('edBr').value/2,v=tool==='erase';
   const x0=Math.max(0,Math.floor(cx-R)),x1=Math.min(w-1,Math.ceil(cx+R)),y0=Math.max(0,Math.floor(cy-R)),y1=Math.min(h-1,Math.ceil(cy+R));
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if((x-cx)**2+(y-cy)**2<=R*R){const i=y*w+x;mask[i]=v?0:a0[i];img.data[i*4+3]=mask[i]}}
   edCtx.putImageData(img,0,0,x0,y0,x1-x0+1,y1-y0+1)}
 edCv.addEventListener('pointerdown',e=>{if(!ed)return;const p=edPos(e);if(p.x<0||p.y<0||p.x>=ed.w||p.y>=ed.h)return;
+  if(tool==='select'){const i=p.y*ed.w+p.x;if(ed.a0[i]<13){status('Điểm này đã trong suốt trong ảnh gốc.','');return}
+    pushUndo();const n=growProduct(p.x,p.y);edCompose();status(n<ed.w*ed.h*.01?'Vùng chọn rất nhỏ. Thử tăng Độ nhạy hoặc bấm vào chỗ khác.':'Đã chọn sản phẩm. Bấm thêm nếu còn thiếu phần, hoặc bấm Áp dụng.',n<ed.w*ed.h*.01?'err':'ok');return}
   if(tool==='wand'){const i=p.y*ed.w+p.x;if(!ed.mask[i]){status('Điểm này đã trong suốt.','');return}
     pushUndo();const k=i*4,ref=[ed.img.data[k],ed.img.data[k+1],ed.img.data[k+2]];
     if($('edGlobal').checked){const T=thr();for(let j=0;j<ed.w*ed.h;j++)if(ed.mask[j]&&d2(j,ref)<=T)ed.mask[j]=0}else flood([i],ref);
