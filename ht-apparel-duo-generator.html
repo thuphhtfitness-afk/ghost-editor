@@ -214,6 +214,24 @@ canvas#cv.drag{cursor:grabbing}
   </div>
 </div>
 
+
+<div class="modal" id="crModal" hidden role="dialog" aria-modal="true" aria-label="Crop ảnh model">
+  <div class="mbox">
+    <div class="mhead"><b id="crTitle">Crop ảnh</b>
+      <div class="inline"><button class="btn sm" id="crCancel">Hủy</button><button class="btn sm primary2" id="crApply">Áp dụng</button></div></div>
+    <div class="mbody">
+      <div class="mside">
+        <div class="inline"><label class="lbl" for="crRatio">Tỉ lệ khung</label>
+          <select id="crRatio" class="btn sm"><option value="">Tự do</option><option value="slot">Khớp khung model</option><option value="0.75">3:4</option><option value="0.8">4:5</option><option value="1">1:1</option><option value="0.6667">2:3</option></select></div>
+        <div class="inline"><button class="btn sm" id="crAll">Chọn toàn ảnh</button></div>
+        <div class="small" id="crInfo"></div>
+        <p class="small" style="margin:0">Kéo vào trong khung để dời, kéo các điểm ở góc và cạnh để đổi kích thước. Phần ngoài khung sẽ bị cắt bỏ. Có thể crop lại nhiều lần, ảnh gốc luôn được giữ.</p>
+      </div>
+      <div class="mstage" id="crStage"><canvas id="crCv" style="display:block;margin:0 auto;touch-action:none;cursor:move"></canvas></div>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -225,6 +243,7 @@ const mk=()=>({zoom:100,x:0,y:0});
 const DEF={nCase:'upper',ff:'manrope',it:false,nx:0,ny:0,lx:0,ly:0,H:1600,count:2,bg:'#E9E8E6',tex:true,nSize:96,nW:800,nCol:'#111111',lScale:100};
 const st={...DEF,name:'HELEN TOP',A:mk(),B:mk()};
 const imgs={A:null,B:null},eds={A:null,B:null};
+function setImg(k,o){imgs[k]={...o,full:{src:o.src,w:o.w,h:o.h,alpha:o.alpha},crop:null};}
 let logo=null,customLogo=false;
 const cv=$('cv'),ctx=cv.getContext('2d');
 const fam=w=>st.ff==='instrument'?"'HT Instrument', 'Instrument Serif', serif":st.ff==='garamond'?"'HT Garamond', Garamond, serif":([200,300,500,700,800].includes(+w)?"'HT Manrope'":'Manrope');
@@ -241,7 +260,7 @@ $('modelCards').innerHTML=['A','B'].map((k,i)=>`
   <label class="drop" id="drop${k}"><div class="ph" id="ph${k}">+</div><img id="th${k}" alt="" hidden>
     <div><b id="t${k}">Tải ảnh ${NAMES[k].toLowerCase()}</b><span id="s${k}">JPG, PNG, WEBP · kéo thả hoặc bấm để chọn</span></div>
     <input type="file" id="f${k}" accept="image/jpeg,image/png,image/webp"></label>
-  <div class="inline"><button class="btn sm primary2" id="ed${k}" disabled>Tách nền</button><button class="btn sm" id="un${k}" hidden>Dùng ảnh gốc</button></div>
+  <div class="inline"><button class="btn sm primary2" id="ed${k}" disabled>Tách nền</button><button class="btn sm primary2" id="cr${k}" disabled>Crop ảnh</button><button class="btn sm" id="uc${k}" hidden>Bỏ crop</button><button class="btn sm" id="un${k}" hidden>Dùng ảnh gốc</button></div>
   <div class="row"><label for="z${k}">Zoom</label><input type="range" id="z${k}" min="50" max="250" value="100"><output id="oz${k}">100%</output></div>
   <div class="row"><label for="x${k}">Trái / Phải</label><input type="range" id="x${k}" min="-100" max="100" value="0"><output id="ox${k}">0</output></div>
   <div class="row"><label for="y${k}">Lên / Xuống</label><input type="range" id="y${k}" min="-100" max="100" value="0"><output id="oy${k}">0</output></div>
@@ -251,7 +270,7 @@ $('modelCards').innerHTML=['A','B'].map((k,i)=>`
 function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
   im.onload=()=>res({im,url:u});im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('Không đọc được ảnh'))};im.src=u;});}
 function trimAlpha(im){
-  const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;
+  const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,c=document.createElement('canvas');c.width=w;c.height=h;
   const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
   let d;try{d=x.getImageData(0,0,w,h).data}catch(e){return{src:im,w,h,alpha:false}}
   let x0=w,y0=h,x1=-1,y1=-1,alpha=false;
@@ -262,7 +281,7 @@ function trimAlpha(im){
 }
 function setThumb(k,url,title,sub){const t=$('th'+k),p=$('ph'+k);t.src=url;t.hidden=false;p.hidden=true;if(title)$('t'+k).firstChild.textContent=title;$('s'+k).textContent=sub;}
 async function pickModel(k,f){ if(!f)return; try{const{im,url}=await loadImg(f);const t=trimAlpha(im);
-  imgs[k]={orig:im,...t};eds[k]=null;$('ed'+k).disabled=false;$('un'+k).hidden=true;
+  setImg(k,{orig:im,...t});eds[k]=null;$('ed'+k).disabled=false;$('cr'+k).disabled=false;$('uc'+k).hidden=true;$('un'+k).hidden=true;
   setThumb(k,url,'Đổi ảnh '+NAMES[k].toLowerCase(),f.name+' · '+im.naturalWidth+'×'+im.naturalHeight+(t.alpha?' · nền trong suốt':''));
   status(t.alpha?'':'Mẹo: bấm “Tách nền” để đưa người mẫu lên nền vân giống mẫu.');render();}catch(e){status(e.message,'err')}}
 async function pickLogo(f,silent){ if(!f)return; try{
@@ -338,7 +357,7 @@ bindModel('A');bindModel('B');
 function syncModelUI(){['A','B'].forEach(k=>[['z','zoom','%'],['x','x',''],['y','y','']].forEach(([p,key,u])=>{$(p+k).value=st[k][key];$('o'+p+k).textContent=st[k][key]+u}))}
 $('cnt').addEventListener('change',e=>{st.count=+e.target.value;$('cardB').hidden=st.count===1;rq()});
 $('swap').addEventListener('click',()=>{[imgs.A,imgs.B]=[imgs.B,imgs.A];[eds.A,eds.B]=[eds.B,eds.A];
-  ['A','B'].forEach(k=>{const m=imgs[k];$('ed'+k).disabled=!m;if(m){setThumb(k,thumbOf(m),'Đổi ảnh '+NAMES[k].toLowerCase(),m.alpha?'Đã tách nền / nền trong suốt':'Ảnh gốc')}else{$('th'+k).hidden=true;$('ph'+k).hidden=false;$('s'+k).textContent='JPG, PNG, WEBP · kéo thả hoặc bấm để chọn'}});render()});
+  ['A','B'].forEach(k=>{const m=imgs[k];$('ed'+k).disabled=!m;$('cr'+k).disabled=!m;$('uc'+k).hidden=!(m&&m.crop);if(m){setThumb(k,thumbOf(m),'Đổi ảnh '+NAMES[k].toLowerCase(),m.alpha?'Đã tách nền / nền trong suốt':'Ảnh gốc')}else{$('th'+k).hidden=true;$('ph'+k).hidden=false;$('s'+k).textContent='JPG, PNG, WEBP · kéo thả hoặc bấm để chọn'}});render()});
 function thumbOf(m){const c=document.createElement('canvas'),s=Math.min(1,112/Math.max(m.w,m.h));c.width=Math.max(1,Math.round(m.w*s));c.height=Math.max(1,Math.round(m.h*s));c.getContext('2d').drawImage(m.src,0,0,c.width,c.height);return c.toDataURL()}
 $('name').addEventListener('input',e=>{st.name=e.target.value;rq()});
 $('nSize').addEventListener('input',e=>{st.nSize=+e.target.value;$('oNSize').textContent=e.target.value;rq()});
@@ -355,7 +374,7 @@ function buildSw(){const box=$('bgSw');box.innerHTML='';BG_PRESETS.forEach(c=>{c
 function mark(){document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c.toLowerCase()===st.bg.toLowerCase())))}
 $('lVar').addEventListener('change',e=>setLogo(LOGOS[+e.target.value]));
 $('lReset').onclick=()=>{customLogo=false;$('lReset').hidden=true;$('lVar').disabled=false;try{localStorage.removeItem('htLogo');localStorage.removeItem('htLogoName')}catch(e){}setLogo(LOGOS[+$('lVar').value])};
-['A','B'].forEach(k=>{$('un'+k).onclick=()=>{const m=imgs[k];if(!m||!m.orig)return;const t=trimAlpha(m.orig);imgs[k]={orig:m.orig,...t};$('un'+k).hidden=true;
+['A','B'].forEach(k=>{$('un'+k).onclick=()=>{const m=imgs[k];if(!m||!m.orig)return;const t=trimAlpha(m.orig);setImg(k,{orig:m.orig,...t});$('un'+k).hidden=true;$('uc'+k).hidden=true;
   setThumb(k,m.orig.src,null,'Ảnh gốc');render()}});
 $('reset').onclick=()=>{Object.assign(st,DEF,{A:mk(),B:mk()});syncModelUI();$('cnt').value=2;$('cardB').hidden=false;$('size').value=st.H;$('nSize').value=st.nSize;$('oNSize').textContent=st.nSize;
   $('nW').value=st.nW;$('nCol').value=st.nCol;$('bgPick').value=st.bg;$('tex').checked=true;$('lScale').value=100;$('oLScale').textContent='100%';mark();syncPos();$('ff').value=st.ff;$('it').checked=st.it;$('nCase').value=st.nCase;$('it').disabled=st.ff==='manrope';fillWeights();status('Đã reset layout.');render()};
@@ -473,7 +492,7 @@ $('edApply').onclick=()=>{if(!ed)return;edCompose();const{w,h,final,img}=ed;
   if(x1<0){status('Chưa còn gì để giữ lại. Hãy hoàn tác hoặc đặt lại.','err');return}
   const full=document.createElement('canvas');full.width=w;full.height=h;full.getContext('2d').putImageData(img,0,0);
   const tw=x1-x0+1,th=y1-y0+1,out=document.createElement('canvas');out.width=tw;out.height=th;out.getContext('2d').drawImage(full,x0,y0,tw,th,0,0,tw,th);
-  imgs[edK]={orig:ed.src,src:out,w:tw,h:th,alpha:true};
+  setImg(edK,{orig:ed.src,src:out,w:tw,h:th,alpha:true});$('uc'+edK).hidden=true;
   setThumb(edK,thumbOf(imgs[edK]),'Đổi ảnh '+NAMES[edK].toLowerCase(),'Đã tách nền · '+tw+'×'+th);$('un'+edK).hidden=false;
   closeEd();status('Đã áp dụng ảnh '+NAMES[edK].toLowerCase()+' đã tách nền.','ok');render()};
 
@@ -489,6 +508,69 @@ function fillWeights(){WIDS.forEach(id=>{const s=$(id),list=WL[st.ff];let v=st[i
 const loadAll=()=>Promise.all(WIDS.map(id=>loadW(st[id])));
 $('ff').addEventListener('change',async e=>{st.ff=e.target.value;if(st.ff==='manrope'){st.it=false;$('it').checked=false}$('it').disabled=st.ff==='manrope';fillWeights();await loadAll();rq()});
 $('it').addEventListener('change',async e=>{st.it=e.target.checked;await loadAll();rq()});
+
+
+/* ---------- crop editor ---------- */
+const crCv=$('crCv'),crCtx=crCv.getContext('2d');
+let cr=null,crK='A';
+function crClamp(r,f){r.w=Math.max(16,Math.min(f.w,r.w));r.h=Math.max(16,Math.min(f.h,r.h));r.x=Math.max(0,Math.min(f.w-r.w,r.x));r.y=Math.max(0,Math.min(f.h-r.h,r.y));return r}
+function crRatioVal(){const v=$('crRatio').value;if(!v)return null;if(v==='slot'){const sw=slots()[crK][1];return sw/(st.H-FY)}return +v}
+function crFitRatio(r,ratio,f){let w=r.w,hh=w/ratio;if(hh>r.h){hh=r.h;w=hh*ratio}const cx=r.x+r.w/2,cy=r.y+r.h/2;return crClamp({x:cx-w/2,y:cy-hh/2,w,h:w/ratio},f)}
+function openCrop(k){const m=imgs[k];if(!m)return;crK=k;const f=m.full;
+  cr={f,r:m.crop?{...m.crop}:{x:0,y:0,w:f.w,h:f.h},mode:null};
+  const cs=Math.min(1,1400/Math.max(f.w,f.h));crCv.width=Math.max(1,Math.round(f.w*cs));crCv.height=Math.max(1,Math.round(f.h*cs));
+  $('crTitle').textContent='Crop · '+NAMES[k];$('crModal').hidden=false;document.body.style.overflow='hidden';crFit();crDraw()}
+function closeCrop(){$('crModal').hidden=true;document.body.style.overflow=''}
+function crFit(){const s=$('crStage'),f=cr.f,fit=Math.min(Math.max(120,s.clientWidth-24)/f.w,Math.max(120,s.clientHeight-24)/f.h);crCv.style.width=Math.round(f.w*fit)+'px';crCv.style.height=Math.round(f.h*fit)+'px'}
+function crDraw(){const f=cr.f,r=cr.r,W2=crCv.width,H2=crCv.height,s=W2/f.w;crCtx.clearRect(0,0,W2,H2);crCtx.drawImage(f.src,0,0,W2,H2);
+  crCtx.fillStyle='rgba(0,0,0,.55)';crCtx.fillRect(0,0,W2,H2);
+  crCtx.drawImage(f.src,r.x,r.y,r.w,r.h,r.x*s,r.y*s,r.w*s,r.h*s);
+  const css=crCv.getBoundingClientRect().width||W2,k=W2/css;
+  crCtx.strokeStyle='#fff';crCtx.lineWidth=2*k;crCtx.strokeRect(r.x*s,r.y*s,r.w*s,r.h*s);
+  crCtx.strokeStyle='rgba(255,255,255,.45)';crCtx.lineWidth=1*k;crCtx.beginPath();
+  for(let i=1;i<3;i++){crCtx.moveTo((r.x+r.w*i/3)*s,r.y*s);crCtx.lineTo((r.x+r.w*i/3)*s,(r.y+r.h)*s);crCtx.moveTo(r.x*s,(r.y+r.h*i/3)*s);crCtx.lineTo((r.x+r.w)*s,(r.y+r.h*i/3)*s)}crCtx.stroke();
+  crCtx.fillStyle='#fff';crCtx.strokeStyle='rgba(0,0,0,.5)';crCtx.lineWidth=1*k;
+  for(const [hx,hy] of crHandles()){const q=12*k;crCtx.fillRect(hx*s-q/2,hy*s-q/2,q,q);crCtx.strokeRect(hx*s-q/2,hy*s-q/2,q,q)}
+  $('crInfo').textContent='Vùng giữ lại: '+Math.round(r.w)+' × '+Math.round(r.h)+' px (ảnh gốc '+f.w+' × '+f.h+')'}
+function crHandles(){const r=cr.r,xm=r.x+r.w/2,ym=r.y+r.h/2,x2=r.x+r.w,y2=r.y+r.h;return[[r.x,r.y,'tl'],[xm,r.y,'t'],[x2,r.y,'tr'],[x2,ym,'r'],[x2,y2,'br'],[xm,y2,'b'],[r.x,y2,'bl'],[r.x,ym,'l']].map(a=>a)}
+function crPos(e){const b=crCv.getBoundingClientRect(),f=cr.f;return{x:(e.clientX-b.left)*f.w/b.width,y:(e.clientY-b.top)*f.h/b.height,u:f.w/b.width}}
+crCv.addEventListener('pointerdown',e=>{if(!cr)return;const p=crPos(e),R=18*p.u;let mode=null;
+  for(const [hx,hy,id] of crHandles()){if(Math.abs(p.x-hx)<=R&&Math.abs(p.y-hy)<=R){mode=id;break}}
+  const r=cr.r;if(!mode&&p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h)mode='move';
+  if(!mode){return}
+  cr.mode=mode;cr.start={x:p.x,y:p.y,r:{...r}};crCv.setPointerCapture(e.pointerId)});
+crCv.addEventListener('pointermove',e=>{if(!cr)return;const p=crPos(e);
+  if(!cr.mode){let cur='default';const R=18*p.u,r=cr.r;for(const [hx,hy,id] of crHandles()){if(Math.abs(p.x-hx)<=R&&Math.abs(p.y-hy)<=R){cur=({tl:'nwse-resize',br:'nwse-resize',tr:'nesw-resize',bl:'nesw-resize',t:'ns-resize',b:'ns-resize',l:'ew-resize',r:'ew-resize'})[id];break}}
+    if(cur==='default'&&p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h)cur='move';crCv.style.cursor=cur;return}
+  const f=cr.f,s=cr.start,dx=p.x-s.x,dy=p.y-s.y,m=cr.mode,o=s.r;let r;
+  if(m==='move'){r=crClamp({x:o.x+dx,y:o.y+dy,w:o.w,h:o.h},f)}
+  else{let l=o.x,t=o.y,rt=o.x+o.w,b=o.y+o.h;
+    if(m.includes('l'))l=Math.min(o.x+dx,rt-16);if(m.includes('r'))rt=Math.max(o.x+o.w+dx,l+16);
+    if(m.includes('t'))t=Math.min(o.y+dy,b-16);if(m.includes('b'))b=Math.max(o.y+o.h+dy,t+16);
+    l=Math.max(0,l);t=Math.max(0,t);rt=Math.min(f.w,rt);b=Math.min(f.h,b);
+    r={x:l,y:t,w:rt-l,h:b-t};const ratio=crRatioVal();
+    if(ratio){
+      if(m==='l'||m==='r'){const nh=r.w/ratio,cy=o.y+o.h/2;r.h=nh;r.y=cy-nh/2}
+      else if(m==='t'||m==='b'){const nw=r.h*ratio,cx=o.x+o.w/2;r.w=nw;r.x=cx-nw/2}
+      else{const nh=r.w/ratio;if(m.includes('t'))r.y=(o.y+o.h)-nh;r.h=nh}
+      if(r.x<0||r.y<-0.5||r.x+r.w>f.w+0.5||r.y+r.h>f.h+0.5||r.w<16||r.h<16)return}}
+  cr.r=r;crDraw()});
+['pointerup','pointercancel'].forEach(t=>crCv.addEventListener(t,()=>{if(cr)cr.mode=null}));
+$('crRatio').addEventListener('change',()=>{if(!cr)return;const ratio=crRatioVal();if(ratio)cr.r=crFitRatio(cr.r,ratio,cr.f);crDraw()});
+$('crAll').onclick=()=>{if(!cr)return;cr.r={x:0,y:0,w:cr.f.w,h:cr.f.h};const ratio=crRatioVal();if(ratio)cr.r=crFitRatio(cr.r,ratio,cr.f);crDraw()};
+window.addEventListener('resize',()=>{if(cr&&!$('crModal').hidden){crFit();crDraw()}});
+$('crA').onclick=()=>openCrop('A');$('crB').onclick=()=>openCrop('B');$('crCancel').onclick=closeCrop;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('crModal').hidden)closeCrop()});
+$('crApply').onclick=()=>{const m=imgs[crK],f=m.full,r=cr.r,full=r.x<1&&r.y<1&&r.w>f.w-2&&r.h>f.h-2;
+  if(full){m.src=f.src;m.w=f.w;m.h=f.h;m.alpha=f.alpha;m.crop=null}
+  else{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(r.w));c.height=Math.max(1,Math.round(r.h));
+    c.getContext('2d').drawImage(f.src,r.x,r.y,r.w,r.h,0,0,c.width,c.height);
+    let t={src:c,w:c.width,h:c.height,alpha:f.alpha};if(f.alpha){const tt=trimAlpha(c);if(tt.alpha)t={src:tt.src,w:tt.w,h:tt.h,alpha:true}}
+    m.src=t.src;m.w=t.w;m.h=t.h;m.alpha=t.alpha;m.crop={x:r.x,y:r.y,w:r.w,h:r.h}}
+  $('uc'+crK).hidden=!m.crop;setThumb(crK,thumbOf(m),'Đổi ảnh '+NAMES[crK].toLowerCase(),m.crop?'Đã crop · '+m.w+'×'+m.h:(m.alpha?'Đã tách nền / nền trong suốt':'Ảnh gốc'));
+  closeCrop();status(m.crop?'Đã crop ảnh '+NAMES[crK].toLowerCase()+'.':'Đã bỏ crop.','ok');render()};
+['A','B'].forEach(k=>{$('uc'+k).onclick=()=>{const m=imgs[k];if(!m)return;const f=m.full;m.src=f.src;m.w=f.w;m.h=f.h;m.alpha=f.alpha;m.crop=null;$('uc'+k).hidden=true;
+  setThumb(k,thumbOf(m),'Đổi ảnh '+NAMES[k].toLowerCase(),m.alpha?'Đã tách nền / nền trong suốt':'Ảnh gốc');render()}});
 
 /* ---------- export ---------- */
 const toBlob=(type,q)=>new Promise(r=>cv.toBlob(r,type,q));
