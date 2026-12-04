@@ -327,7 +327,7 @@ bindRange('mZoom','mZoom','oZoom',v=>v+'%');bindRange('mX','mX','oX');bindRange(
 bindRange('pScale','pScale','oPScale',v=>v+'%');bindRange('pY','pY','oPY');bindRange('nSize','nSize','oNSize');bindRange('lScale','lScale','oLScale',v=>v+'%');
 $('name').addEventListener('input',e=>{st.name=e.target.value;rq()});
 $('pMul').addEventListener('change',rq);
-const loadW=w=>document.fonts.load(fnt(w,40),'MÀU HT Apparel').catch(()=>{});
+const loadW=w=>Promise.race([document.fonts.load(`${w} 40px ${fam(w)}`,'MÀU HT Apparel').catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);
 $('nW').addEventListener('change',async e=>{st.nW=+e.target.value;await loadW(st.nW);rq()});
 $('sW').addEventListener('change',async e=>{st.sW=+e.target.value;await loadW(st.sW);rq()});
 $('showColors').addEventListener('change',e=>{st.showColors=e.target.checked;rq()});
