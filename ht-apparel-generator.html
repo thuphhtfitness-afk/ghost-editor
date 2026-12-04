@@ -245,8 +245,8 @@ canvas#cv.drag{cursor:grabbing}
 (function(){
 const $=id=>document.getElementById(id);
 const S=1200, LW=780, RX=LW, RW=S-LW, MAX_BYTES=2*1024*1024-20*1024;
-const BG_PRESETS=['#6B4A38','#8A6650','#B79B80','#D8C6AE','#EFE6D8','#8C8A87'];
-const RB_PRESETS=['#F7F4EE','#EFE6D8','#FFFFFF','#E4E2DE'];
+const BG_PRESETS=['#6B4A38','#8A6650','#B79B80','#D8C6AE','#EFE6D8','#FEFBF6','#8C8A87'];
+const RB_PRESETS=['#F7F4EE','#FEFBF6','#EFE6D8','#FFFFFF','#E4E2DE'];
 const DEF={ff:'manrope',it:false,nx:0,ny:0,lx:0,ly:0,sx:0,sy:0,mZoom:100,mX:0,mY:0,pScale:100,pY:0,nSize:42,lScale:100,bg:'#6B4A38',rb:'#F7F4EE',colors:['#F1E6A8','#9AA8C0'],showColors:true,showLabel:true,nW:600,sW:500};
 const st={...DEF,colors:[...DEF.colors],name:'MOTION TOP'};
 let model=null,prod=null,logo=null,prodHasAlpha=false,customLogo=false,prodOrig=null,ed=null;
