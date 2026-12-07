@@ -23,8 +23,9 @@ def key():
         for line in open(env):
             if line.startswith("ELEVENLABS_API_KEY="):
                 k = line.split("=", 1)[1].strip()
-    if not k:
-        sys.exit("ELEVENLABS_API_KEY not set (environment or <skill>/.env)")
+    if not k:   # a sandbox network proxy may inject the real key into the header
+        print("ELEVENLABS_API_KEY not set: sending a placeholder (works only behind a key-injecting proxy)")
+        k = "proxy-injected"
     return k
 
 
@@ -61,18 +62,23 @@ def main():
     ap.add_argument("--model", default="eleven_multilingual_v2")
     ap.add_argument("--speed", type=float, default=0.92)
     ap.add_argument("--stability", type=float, default=0.55)
+    ap.add_argument("--format", default="mp3_44100_192", help="mp3_44100_128 on the free tier")
     a = ap.parse_args()
     k = key()
-    sub = call("/v1/user/subscription", k=k)
-    left = sub.get("character_limit", 0) - sub.get("character_count", 0)
     text = open(a.script).read().strip()
-    if left < len(text) * a.takes:
+    try:        # a TTS-only key lacks user_read: skip the quota check then
+        sub = json.load(urllib.request.urlopen(urllib.request.Request("https://api.elevenlabs.io/v1/user/subscription",
+                                                                       headers={"xi-api-key": k}), timeout=60))
+        left = sub.get("character_limit", 0) - sub.get("character_count", 0)
+    except urllib.error.HTTPError:
+        left = None
+    if left is not None and left < len(text) * a.takes:
         sys.exit(f"not enough ElevenLabs characters left ({left}) for {a.takes} takes of {len(text)}")
     os.makedirs(a.out, exist_ok=True)
     for n in range(1, a.takes + 1):
         body = {"text": text, "model_id": a.model, "seed": 11 * n,
                 "voice_settings": {"stability": a.stability, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": True, "speed": a.speed}}
-        d = call(f"/v1/text-to-speech/{a.voice}/with-timestamps?output_format=mp3_44100_192", body, k)
+        d = call(f"/v1/text-to-speech/{a.voice}/with-timestamps?output_format={a.format}", body, k)
         base = os.path.join(a.out, f"take{n}")
         open(base + ".mp3", "wb").write(base64.b64decode(d["audio_base64"]))
         json.dump(d["alignment"], open(base + ".align.json", "w"))
