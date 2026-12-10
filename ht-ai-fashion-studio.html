@@ -1,0 +1,851 @@
+<title>HT AI Fashion Studio</title>
+<meta name="claude:search" content="Workspace for planning AI fashion images and motion-transfer videos for HT Apparel sportswear. Upload garment, model and motion-reference video, let Claude analyse them, build a four-layer prompt, queue jobs, keep projects and history. Generation itself waits for a server-side provider backend. Image/video studio, prompt builder, provider adapters.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: three columns. Left nav / central workspace / right context panel. Neutral black-white-grey, square corners, no gradients. */
+:root{
+  --bg:#f2f2f1; --panel:#ffffff; --sub:#f7f7f6; --ink:#111111; --mut:#6a6a68; --line:#d8d8d5; --line2:#bdbdb9;
+  --btn:#111111; --btnink:#ffffff; --ok:#2c6b4b; --warn:#8f6400; --err:#a3372c; --sel:#111111;
+  --sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e0e0e; --panel:#171717; --sub:#1d1d1d; --ink:#ececea; --mut:#9a9a96; --line:#2c2c2b; --line2:#444441;
+  --btn:#ececea; --btnink:#111111; --ok:#6fc09a; --warn:#d9a53a; --err:#e07a6e; --sel:#ececea; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e0e0e; --panel:#171717; --sub:#1d1d1d; --ink:#ececea; --mut:#9a9a96; --line:#2c2c2b; --line2:#444441;
+  --btn:#ececea; --btnink:#111111; --ok:#6fc09a; --warn:#d9a53a; --err:#e07a6e; --sel:#ececea; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);padding-block:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:200px minmax(0,1fr) 330px;min-height:100vh}
+.side{border-right:1px solid var(--line);background:var(--panel);padding:20px 0;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{padding:0 20px 22px;border-bottom:1px solid var(--line)}
+.brand b{display:block;font-size:15px;letter-spacing:.14em;font-weight:700}
+.brand span{font:11px var(--mono);color:var(--mut);letter-spacing:.06em}
+.nav{display:flex;flex-direction:column;padding:12px 0;flex:1}
+.nav button{all:unset;cursor:pointer;padding:10px 20px;font-size:13.5px;color:var(--mut);border-left:2px solid transparent;display:flex;justify-content:space-between;gap:8px}
+.nav button:hover{color:var(--ink)}
+.nav button[aria-current="true"]{color:var(--ink);border-left-color:var(--sel);background:var(--sub);font-weight:600}
+.nav button:focus-visible,.btn:focus-visible,.seg button:focus-visible,.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.nav small{font:11px var(--mono);color:var(--mut)}
+.sidefoot{padding:14px 20px 0;border-top:1px solid var(--line);font:11px/1.5 var(--mono);color:var(--mut)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--line2);margin-right:6px}
+.dot.on{background:var(--ok)}.dot.off{background:var(--err)}
+main{padding:28px 32px 80px;min-width:0;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+h1{font-size:22px;letter-spacing:-.01em;margin:0 0 4px;font-weight:700}
+.lede{color:var(--mut);margin:0 0 24px;max-width:70ch}
+.step{border-top:1px solid var(--line);padding:20px 0 22px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px}
+.step>h2{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin:3px 0 0;color:var(--mut)}
+.step>h2 em{font-style:normal;color:var(--ink)}
+.body{min-width:0;display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 150px}
+.fld>label,.lab{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+select,input[type=text],input[type=number],textarea{background:var(--panel);border:1px solid var(--line2);border-radius:2px;padding:8px 10px;width:100%;min-width:0}
+textarea{resize:vertical;min-height:84px;font:12.5px/1.55 var(--mono)}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;background:var(--btn);color:var(--btnink);padding:9px 16px;font-weight:600;font-size:13px;border-radius:2px;text-align:center}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn[disabled],.btn[aria-disabled=true]{opacity:.38;cursor:not-allowed}
+.btn.big{padding:13px 22px;font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:2px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;padding:7px 12px;font-size:13px;border-right:1px solid var(--line2)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.seg button[disabled]{opacity:.35;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{all:unset;cursor:pointer;border:1px solid var(--line2);padding:8px 12px;font-size:13px;border-radius:2px;background:var(--panel)}
+.chip[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.drop{border:1px dashed var(--line2);background:var(--panel);padding:18px;text-align:center;color:var(--mut);cursor:pointer;border-radius:2px;display:block}
+.drop:hover,.drop.over{border-color:var(--ink);color:var(--ink);background:var(--sub)}
+.drop input{display:none}
+.drop b{color:var(--ink);font-weight:600}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.th{position:relative;border:1px solid var(--line);background:var(--panel);min-width:0}
+.th img,.th video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--sub)}
+.th .cap{padding:6px 8px;font:11px var(--mono);display:flex;flex-direction:column;gap:4px;min-width:0}
+.th .cap span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.th select{padding:3px 6px;font-size:12px}
+.x{all:unset;cursor:pointer;position:absolute;top:4px;right:4px;background:var(--btn);color:var(--btnink);width:20px;height:20px;text-align:center;font-size:14px;line-height:20px;border-radius:2px}
+.note{font-size:12.5px;color:var(--mut);margin:0;max-width:75ch}
+.note b{color:var(--ink)}
+.tag{display:inline-block;font:500 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border:1px solid var(--line2);color:var(--mut);margin-right:6px;vertical-align:1px}
+.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.wait{color:var(--warn);border-color:var(--warn)}.tag.err{color:var(--err);border-color:var(--err)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.frames{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.frames figure{margin:0;flex:0 0 auto;width:92px}
+.frames img{width:92px;height:128px;object-fit:cover;display:block;border:1px solid var(--line)}
+.frames figcaption{font:10.5px var(--mono);color:var(--mut);text-align:center}
+video.prev{width:100%;max-width:340px;max-height:420px;background:#000;display:block}
+.job{border:1px solid var(--line);background:var(--panel);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.job .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:12px var(--mono)}
+.job .acts{display:flex;gap:6px;flex-wrap:wrap}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.gal .th img,.gal .th video{aspect-ratio:auto;max-height:300px;object-fit:contain}
+.right{border-left:1px solid var(--line);background:var(--panel);padding:24px 20px 60px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:13px}
+.right h3{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+.right h3:first-child{border-top:0;padding-top:0}
+.right section{margin-bottom:18px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:12.5px}
+.kv dt{color:var(--mut)}.kv dd{margin:0;overflow-wrap:anywhere}
+.rthumbs{display:flex;gap:6px;flex-wrap:wrap}
+.rthumbs figure{margin:0;width:56px}
+.rthumbs img{width:56px;height:72px;object-fit:cover;border:1px solid var(--line);display:block}
+.rthumbs figcaption{font:10px var(--mono);color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+pre.pp{margin:0;white-space:pre-wrap;word-break:break-word;font:11.5px/1.55 var(--mono);background:var(--sub);border:1px solid var(--line);padding:10px;max-height:300px;overflow:auto}
+pre.code{margin:0;white-space:pre;font:12px/1.55 var(--mono);background:var(--sub);border:1px solid var(--line);padding:12px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.tw{overflow-x:auto}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--btn);color:var(--btnink);padding:10px 16px;font-size:13px;z-index:30;max-width:90vw;border-radius:2px}
+.toast.err{background:var(--err);color:#fff}
+.neg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 16px}
+.neg label{display:flex;gap:8px;align-items:flex-start;font-size:13px;cursor:pointer}
+.status{font:12px var(--mono);color:var(--mut)}
+.pbar{height:3px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;width:40%;background:var(--ink);animation:ind 1.1s linear infinite}
+@keyframes ind{from{margin-left:-40%}to{margin-left:100%}}
+@media (prefers-reduced-motion:reduce){.pbar i{animation:none;width:100%}}
+.banner{border:1px solid var(--warn);color:var(--ink);background:var(--sub);padding:10px 12px;font-size:12.5px}
+[hidden]{display:none!important}
+@media (max-width:1180px){.app{grid-template-columns:200px minmax(0,1fr)}.right{grid-column:1/-1;position:static;height:auto;border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:780px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;height:auto;flex-direction:column;padding:12px 0 0;border-right:0;border-bottom:1px solid var(--line)}
+  .brand{padding:0 16px 10px}.nav{flex-direction:row;overflow-x:auto;padding:0}
+  .nav button{border-left:0;border-bottom:2px solid transparent;white-space:nowrap;padding:10px 14px}
+  .nav button[aria-current="true"]{border-bottom-color:var(--sel)}
+  .sidefoot{display:none}
+  main{padding:20px 16px 60px}
+  .step{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+
+<div class="app">
+<aside class="side">
+  <div class="brand"><b>HT AI STUDIO</b><span>FASHION · IMAGE / VIDEO</span></div>
+  <nav class="nav" id="nav">
+    <button data-view="image" aria-current="true">Image Studio</button>
+    <button data-view="video">Video Studio</button>
+    <button data-view="projects">My Projects <small id="nProj"></small></button>
+    <button data-view="history">Generation History <small id="nJobs"></small></button>
+    <button data-view="settings">Settings</button>
+  </nav>
+  <div class="sidefoot">
+    <div><i class="dot" id="dotClaude"></i><span id="txtClaude">Claude: đang kết nối</span></div>
+    <div><i class="dot off"></i>Backend: chưa kết nối</div>
+    <div><i class="dot" id="dotStore"></i><span id="txtStore">Lưu cục bộ</span></div>
+  </div>
+</aside>
+
+<main id="main">
+<!-- ============ IMAGE STUDIO ============ -->
+<section id="v-image">
+  <h1>Image Studio</h1>
+  <p class="lede">Từ ảnh quần áo thật tạo bộ prompt bảo toàn sản phẩm, đưa vào hàng đợi tạo ảnh người mẫu. Ảnh sản phẩm là nguồn ưu tiên cao nhất.</p>
+
+  <div class="step"><h2><em>01</em> Garment reference</h2><div class="body">
+    <div class="drop" data-drop="gar"><input type="file" accept="image/jpeg,image/png,image/webp" multiple><b>Kéo thả ảnh sản phẩm vào đây</b> hoặc bấm để chọn<br>JPG, PNG, WEBP · nhiều góc: front, back, side, detail</div>
+    <div class="thumbs" data-list="gar"></div>
+    <div class="row"><button class="btn ghost sm" id="btnGar" disabled>Phân tích sản phẩm bằng Claude</button><span class="status" id="stGar"></span></div>
+    <div class="two" id="specGrid"></div>
+    <p class="note">Bảng thông số này đi vào lớp <b>Product preservation</b> của prompt. Claude điền sẵn từ ảnh, bạn sửa lại cho đúng sản phẩm thật (màu, logo, đường may).</p>
+  </div></div>
+
+  <div class="step"><h2><em>02</em> Model &amp; scene</h2><div class="body">
+    <div class="drop" data-drop="model"><input type="file" accept="image/jpeg,image/png,image/webp"><b>Ảnh người mẫu reference</b> (không bắt buộc)</div>
+    <div class="thumbs" data-list="model"></div>
+    <div class="two">
+      <div class="fld"><span class="lab">Người mẫu</span><div class="seg" data-mode="model"><button data-v="keep">Giữ reference</button><button data-v="new">Tạo mới</button></div></div>
+      <div class="fld"><span class="lab">Background</span><div class="seg" data-mode="bg"><button data-v="keep">Giữ nguyên</button><button data-v="change">Thay đổi</button></div></div>
+      <div class="fld"><span class="lab">Pose</span><div class="seg" data-mode="pose"><button data-v="keep">Giữ nguyên</button><button data-v="new">Pose mới</button></div></div>
+    </div>
+    <p class="note" id="modeNote"></p>
+  </div></div>
+
+  <div class="step"><h2><em>03</em> Concept</h2><div class="body">
+    <div class="chips" id="outTypes"></div>
+    <div class="row">
+      <div class="fld"><label for="ratio">Tỷ lệ</label><select id="ratio"></select></div>
+      <div class="fld"><label for="count">Số lượng ảnh</label><select id="count"></select></div>
+      <div class="fld"><label for="seed">Seed (tuỳ chọn)</label><input type="text" id="seed" placeholder="để trống = ngẫu nhiên" inputmode="numeric"></div>
+    </div>
+  </div></div>
+
+  <div class="step"><h2><em>04</em> Creative direction</h2><div class="body">
+    <div class="two" id="crGrid"></div>
+    <div class="fld" id="bgRefWrap" hidden><span class="lab">Background reference</span>
+      <div class="drop" data-drop="bgref"><input type="file" accept="image/jpeg,image/png,image/webp"><b>Ảnh background tham chiếu</b></div>
+      <div class="thumbs" data-list="bgref"></div></div>
+    <div class="fld"><label for="custom">Custom prompt</label><input type="text" id="custom" placeholder="vd: tay vuốt tóc, ánh nắng chiều ấm, giữ nguyên logo ngực"></div>
+  </div></div>
+
+  <div class="step"><h2><em>05</em> Prompt engine</h2><div class="body">
+    <div class="row"><span class="status" id="pState"></span><button class="btn ghost sm" id="pReset" hidden>Quay lại prompt tự động</button></div>
+    <textarea id="prompt" rows="14" spellcheck="false" aria-label="Prompt"></textarea>
+    <div class="lab">Negative prompt</div>
+    <div class="neg" id="negBox"></div>
+    <input type="text" id="negExtra" placeholder="thêm negative prompt riêng…">
+  </div></div>
+
+  <div class="step"><h2><em>06</em> Generate</h2><div class="body">
+    <div class="row"><div class="fld"><label for="prov">Provider (adapter)</label><select id="prov"></select></div></div>
+    <p class="note" id="provNote"></p>
+    <div class="row"><button class="btn big" id="btnGen">Đưa vào hàng đợi tạo ảnh</button><span class="status" id="stGen"></span></div>
+    <div class="banner"><span class="tag wait">chờ backend</span>Artifact chạy trong sandbox và không gọi được API nhà cung cấp hay giữ API key. Job được lưu cùng spec đầy đủ, bạn tải spec xuống để backend chạy, hoặc chạy prompt ở công cụ ngoài rồi <b>Gắn kết quả</b> vào job để xem, tải và dùng lại cho Video Studio. Ứng dụng không tạo ảnh giả.</div>
+    <div id="jobsImage" class="body"></div>
+    <div class="lab">Output gallery</div>
+    <div class="gal" id="galImage"></div>
+  </div></div>
+</section>
+
+<!-- ============ VIDEO STUDIO ============ -->
+<section id="v-video" hidden>
+  <h1>Video Studio</h1>
+  <p class="lede">Garment + model + video chuyển động tham chiếu. Claude phân tích chuyển động từ các keyframe, bạn duyệt mô tả rồi đưa job sang provider hỗ trợ motion transfer.</p>
+
+  <div class="step"><h2><em>01</em> Garment reference</h2><div class="body">
+    <p class="note">Dùng chung ảnh sản phẩm và thông số đã nhập ở Image Studio.</p>
+    <div class="thumbs" data-list="gar2"></div>
+    <div class="row"><button class="btn ghost sm" data-goto="image">Mở Image Studio để thêm ảnh sản phẩm</button></div>
+  </div></div>
+
+  <div class="step"><h2><em>02</em> Model reference</h2><div class="body">
+    <div class="drop" data-drop="vmodel"><input type="file" accept="image/jpeg,image/png,image/webp"><b>Ảnh người mẫu mặc sản phẩm</b></div>
+    <div class="thumbs" data-list="vmodel"></div>
+    <div class="row"><button class="btn ghost sm" id="btnPickOut">Chọn từ ảnh đã tạo ở Image Studio</button><button class="btn ghost sm" id="btnUseModel" hidden>Dùng ảnh model của Image Studio</button></div>
+    <div class="gal" id="pickOut" hidden></div>
+  </div></div>
+
+  <div class="step"><h2><em>03</em> Motion reference</h2><div class="body">
+    <div class="drop" data-drop="motion"><input type="file" accept="video/mp4,video/webm,video/quicktime"><b>Kéo thả video chuyển động</b> · MP4, WEBM, MOV<br>Chỉ lấy chuyển động và camera. Trang phục, người, bối cảnh của video này không được sao chép.</div>
+    <div id="motionBox" hidden class="body">
+      <video class="prev" id="motionVid" controls playsinline muted></video>
+      <div class="row"><span class="status" id="motionMeta"></span><button class="btn ghost sm" id="btnMotionRm">Gỡ video</button></div>
+      <div class="frames" id="frames"></div>
+      <div class="row"><button class="btn" id="btnMotion" disabled>Phân tích chuyển động</button><span class="status" id="stMotion"></span></div>
+    </div>
+    <p class="note"><span class="tag ok">thật</span>Keyframe được tách ngay trên trình duyệt. <span class="tag wait">giới hạn</span>Claude đọc các ảnh tĩnh nên chỉ suy ra chuyển động. Đây không phải pose tracking từng khung hình, và mô tả cần bạn duyệt lại.</p>
+    <div class="two" id="moGrid" hidden></div>
+  </div></div>
+
+  <div class="step"><h2><em>04</em> Video settings</h2><div class="body">
+    <div class="two">
+      <div class="fld"><label for="vRatio">Aspect ratio</label><select id="vRatio"></select></div>
+      <div class="fld"><label for="vDur">Duration (giây)</label><input type="number" id="vDur" min="2" max="15" step="1"></div>
+      <div class="fld"><label for="vRes">Resolution</label><select id="vRes"></select></div>
+      <div class="fld"><label for="vQual">Output quality</label><select id="vQual"></select></div>
+      <div class="fld"><label for="vCam">Camera movement</label><select id="vCam"></select></div>
+      <div class="fld"><label for="vInt">Motion intensity: <span id="vIntV"></span></label><input type="range" id="vInt" min="0" max="100" step="5"></div>
+      <div class="fld"><label for="vBg">Background</label><select id="vBg"></select></div>
+      <div class="fld"><label for="vLight">Lighting / style</label><select id="vLight"></select></div>
+    </div>
+    <p class="note" id="vLimitNote"></p>
+  </div></div>
+
+  <div class="step"><h2><em>05</em> Prompt engine</h2><div class="body">
+    <div class="row"><span class="status" id="vpState"></span><button class="btn ghost sm" id="vpReset" hidden>Quay lại prompt tự động</button></div>
+    <textarea id="vprompt" rows="16" spellcheck="false" aria-label="Video prompt"></textarea>
+    <div class="lab">Negative prompt</div>
+    <div class="neg" id="vnegBox"></div>
+    <input type="text" id="vnegExtra" placeholder="thêm negative prompt riêng…">
+  </div></div>
+
+  <div class="step"><h2><em>06</em> Generate</h2><div class="body">
+    <div class="row"><div class="fld"><label for="vprov">Provider / pipeline</label><select id="vprov"></select></div></div>
+    <div id="vprovNote" class="note"></div>
+    <div class="row"><button class="btn big" id="btnVGen">Đưa vào hàng đợi tạo video</button><span class="status" id="stVGen"></span></div>
+    <div class="banner"><span class="tag wait">chờ backend</span>Motion transfer cần model video chạy phía server. Ở đây job được lưu với garment, model, video tham chiếu, mô tả chuyển động và prompt. Không có video giả nào được tạo.</div>
+    <div id="jobsVideo" class="body"></div>
+    <div class="lab">Output gallery</div>
+    <div class="gal" id="galVideo"></div>
+  </div></div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="v-projects" hidden>
+  <h1>My Projects</h1>
+  <p class="lede">Lưu toàn bộ trạng thái làm việc (ảnh reference, thông số, prompt) trong trình duyệt này.</p>
+  <div class="row"><div class="fld"><label for="projName">Tên dự án</label><input type="text" id="projName"></div><button class="btn" id="btnSave">Lưu dự án</button><button class="btn ghost" id="btnNew">Dự án mới</button></div>
+  <p class="note">Dữ liệu nằm trong IndexedDB của trình duyệt này, không đồng bộ giữa các thiết bị.</p>
+  <div id="projList" class="body" style="margin-top:18px"></div>
+</section>
+
+<!-- ============ HISTORY ============ -->
+<section id="v-history" hidden>
+  <h1>Generation History</h1>
+  <p class="lede">Mọi job đã đưa vào hàng đợi, mới nhất trước.</p>
+  <div id="histList" class="body"></div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section id="v-settings" hidden>
+  <h1>Settings</h1>
+  <p class="lede">Trạng thái tích hợp, provider adapter và hợp đồng API cho backend.</p>
+  <div class="step"><h2>Chức năng</h2><div class="body tw"><table id="capTable"></table></div></div>
+  <div class="step"><h2>Provider adapters</h2><div class="body">
+    <p class="note">Danh sách ứng viên để kiểm tra khi tích hợp. Khả năng và giới hạn <b>chưa được xác minh</b> trong ứng dụng này; đối chiếu tài liệu hiện hành của từng nhà cung cấp trước khi viết adapter. API key chỉ đặt ở biến môi trường của server.</p>
+    <div class="tw"><table id="provTable"></table></div>
+    <div class="lab">Adapter interface</div><pre class="code" id="ifaceCode"></pre>
+  </div></div>
+  <div class="step"><h2>Backend contract</h2><div class="body">
+    <p class="note">Backend nhận đúng file <b>job spec .json</b> mà ứng dụng xuất ra, kèm các file reference.</p>
+    <pre class="code" id="apiCode"></pre>
+    <div class="lab">Pipeline thay thế khi provider không có motion transfer trực tiếp</div>
+    <pre class="code" id="pipeCode"></pre>
+  </div></div>
+  <div class="step"><h2>Dữ liệu cục bộ</h2><div class="body"><div class="row"><button class="btn ghost" id="btnWipe">Xoá toàn bộ dữ liệu cục bộ</button><span class="status" id="stWipe"></span></div></div></div>
+</section>
+</main>
+
+<aside class="right" id="right"></aside>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const fmtB=n=>n>1e6?(n/1e6).toFixed(1)+' MB':Math.round(n/1e3)+' KB';
+const fmtT=t=>new Date(t).toLocaleString('vi-VN',{hour12:false,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+
+/* ---------- option tables ---------- */
+const OUT={
+ ecom:{n:'E-commerce product photo',d:'clean e-commerce product photo on a model, garment fully visible and evenly lit, neutral backdrop, catalogue quality',bg:'Minimalist studio',li:'Studio lighting'},
+ edit:{n:'Fashion editorial',d:'high-end fashion editorial photograph, art-directed composition, magazine quality',bg:'Minimalist studio',li:'Editorial photography'},
+ gym:{n:'Gym lifestyle',d:'authentic gym lifestyle photograph, mid-workout candid feel, modern training space',bg:'Gym',li:'Natural daylight'},
+ camp:{n:'Fitness campaign',d:'powerful fitness brand campaign image, confident athletic energy, bold composition',bg:'Gym',li:'Cinematic lighting'},
+ look:{n:'Studio lookbook',d:'studio lookbook photograph, full outfit presentation, seamless backdrop',bg:'Minimalist studio',li:'Commercial fashion photography'},
+ out:{n:'Outdoor sportswear',d:'outdoor sportswear photograph, active lifestyle in open air, natural environment',bg:'Outdoor',li:'Natural daylight'}
+};
+const RATIO_I=['1:1','3:4','4:5','9:16','16:9'], RATIO_V=['9:16','16:9','1:1'];
+const OPT={
+ gender:['Female','Male'],
+ body:['Slim athletic','Athletic toned','Curvy athletic','Muscular','Average build'],
+ hair:['Long straight dark hair','Long wavy hair','High ponytail','Braided hair','Short bob','Hair in a bun'],
+ skin:['Fair','Light','Medium','Tan','Deep'],
+ expr:['Neutral confident','Soft smile','Focused','Serene','Playful'],
+ age:['Adult 20–29','Adult 30–39','Adult 40–49'],
+ light:['Studio lighting','Natural daylight','Flash photography','Cinematic lighting','Commercial fashion photography','Editorial photography'],
+ shot:['Full body','Medium shot','Close-up'],
+ angle:['Eye-level','Low angle','High angle'],
+ bg:['Gym','Minimalist studio','Outdoor','Urban','Home workout','Custom reference image'],
+ cam:['Static camera','Tracking shot','Slow push-in','Pan','Orbit'],
+};
+const CRDEF=[['gender','Giới tính'],['age','Độ tuổi (người lớn)'],['body','Body type'],['hair','Hair style'],['skin','Skin tone'],['expr','Biểu cảm'],['light','Photography'],['shot','Camera · khung hình'],['angle','Camera · góc'],['bg','Background']];
+const NEG=[
+ ['hands','Deformed hands, extra fingers',0],['body','Distorted body proportions',0],['garm','Garment deformation',0],['color','Incorrect garment color',0],
+ ['fabric','Fabric texture inconsistency',0],['float','Floating fabric',0],['face','Face distortion',0],
+ ['move','Unnatural movement',1],['flick','Flickering',1],['temp','Temporal inconsistency',1]
+];
+const NEGTXT={hands:'deformed hands, extra fingers, fused fingers',body:'distorted body proportions',garm:'garment deformation, altered garment design, added or missing garment details',color:'incorrect garment color, color shift',fabric:'fabric texture inconsistency',float:'floating fabric, detached straps',face:'face distortion',move:'unnatural movement, sliding feet, jittery limbs',flick:'flickering',temp:'temporal inconsistency, identity drift between frames'};
+const SPEC=[['category','Loại sản phẩm'],['color','Màu sắc chính xác'],['neckline','Kiểu cổ'],['straps','Dây áo / tay'],['length','Độ dài'],['seams','Đường may / cắt'],['fabric','Chất liệu, texture'],['logo','Logo và vị trí'],['details','Chi tiết đặc trưng khác']];
+
+/* ---------- providers (adapter registry, unverified candidates) ---------- */
+const PROV={
+ image:[
+  {id:'gemini-image',name:'Gemini image (multi-reference edit)',env:'GEMINI_API_KEY',sup:{imageRef:1,edit:1,charRef:1,garmentRef:1},note:'Nhận nhiều ảnh reference trong một request: phù hợp garment + model.'},
+  {id:'flux-kontext',name:'FLUX Kontext (image edit)',env:'BFL_API_KEY',sup:{imageRef:1,edit:1,charRef:1,garmentRef:0},note:'Chỉnh sửa theo ảnh; số ảnh reference cần kiểm tra.'},
+  {id:'seedream',name:'Seedream (multi-reference)',env:'ARK_API_KEY',sup:{imageRef:1,edit:1,charRef:1,garmentRef:1},note:'Tạo ảnh với nhiều reference; cần kiểm tra độ giữ chi tiết logo.'}
+ ],
+ video:[
+  {id:'wan-animate',name:'Wan Animate (ảnh nhân vật + video chuyển động)',env:'DASHSCOPE_API_KEY hoặc FAL_KEY',sup:{i2v:1,v2v:1,motion:1},note:'Motion transfer trực tiếp: ảnh model + video driving.'},
+  {id:'runway-act',name:'Runway Act-Two (performance → nhân vật)',env:'RUNWAYML_API_SECRET',sup:{i2v:0,v2v:1,motion:1},note:'Chuyển biểu diễn từ video sang nhân vật; cần kiểm tra khả năng giữ trang phục.'},
+  {id:'kling',name:'Kling (image-to-video + motion control)',env:'KLING_ACCESS_KEY / KLING_SECRET_KEY',sup:{i2v:1,v2v:0,motion:1},note:'Image-to-video có điều khiển chuyển động; cần kiểm tra điều kiện sử dụng.'},
+  {id:'pose-i2v',name:'Pipeline: pose extraction → image-to-video',env:'tuỳ model',sup:{i2v:1,v2v:0,motion:0},note:'Thay thế: trích pose (DWPose/OpenPose) từ video, đưa làm điều kiện cho model image-to-video có pose guidance.'}
+ ]
+};
+const SUPLAB={imageRef:'image ref',edit:'edit',charRef:'character ref',garmentRef:'garment ref',i2v:'image→video',v2v:'video→video',motion:'motion transfer'};
+
+/* ---------- state ---------- */
+const S={
+ view:'image',projectId:null,projectName:'Dự án chưa đặt tên',
+ gar:[],spec:Object.fromEntries(SPEC.map(s=>[s[0],''])),model:null,bgref:null,
+ modes:{model:'new',bg:'change',pose:'new'},out:'gym',ratio:'3:4',count:2,seed:'',
+ cr:{gender:'Female',age:'Adult 20–29',body:'Athletic toned',hair:'Long straight dark hair',skin:'Light',expr:'Neutral confident',light:'Natural daylight',shot:'Full body',angle:'Eye-level',bg:'Gym'},
+ custom:'',prompt:'',pDirty:false,negOn:Object.fromEntries(NEG.map(n=>[n[0],true])),negExtra:'',prov:'gemini-image',
+ vmodel:null,motion:null,frames:[],mo:{summary:'',sequence:'',body:'',camera:'',speed:''},moDone:false,
+ vs:{ratio:'9:16',dur:5,res:'720p',qual:'High',cam:'Static camera',int:60,bg:'Gym',light:'Natural daylight'},
+ vprompt:'',vpDirty:false,vnegExtra:'',vprov:'wan-animate',
+ jobs:[],outputs:[],projects:[]
+};
+const CAP={sample:null,downloads:null,limits:null};
+
+/* ---------- storage (IndexedDB with in-memory fallback) ---------- */
+const DB={db:null,ok:false,mem:{projects:new Map(),jobs:new Map(),outputs:new Map()}};
+function idbOpen(){return new Promise(res=>{try{const r=indexedDB.open('ht-ai-studio',1);r.onupgradeneeded=()=>{['projects','jobs','outputs'].forEach(s=>r.result.createObjectStore(s,{keyPath:'id'}))};r.onsuccess=()=>{DB.db=r.result;DB.ok=true;res()};r.onerror=()=>res();r.onblocked=()=>res()}catch(e){res()}})}
+function tx(s,mode,fn){return new Promise((res,rej)=>{const t=DB.db.transaction(s,mode);const rq=fn(t.objectStore(s));t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
+const store={
+ async put(s,o){if(DB.ok){try{return await tx(s,'readwrite',x=>x.put(o))}catch(e){DB.ok=false;paintStore()}}DB.mem[s].set(o.id,o)},
+ async all(s){if(DB.ok){try{return await tx(s,'readonly',x=>x.getAll())}catch(e){}}return [...DB.mem[s].values()]},
+ async del(s,id){if(DB.ok){try{return await tx(s,'readwrite',x=>x.delete(id))}catch(e){}}DB.mem[s].delete(id)},
+ async clear(){for(const s of ['projects','jobs','outputs']){if(DB.ok){try{await tx(s,'readwrite',x=>x.clear())}catch(e){}}DB.mem[s].clear()}}
+};
+function paintStore(){$('dotStore').className='dot '+(DB.ok?'on':'off');$('txtStore').textContent=DB.ok?'Lưu cục bộ: bật':'Lưu cục bộ: tắt (chỉ trong phiên)'}
+
+/* ---------- helpers ---------- */
+let toastT;
+function toast(m,err){document.querySelectorAll('.toast').forEach(e=>e.remove());const d=document.createElement('div');d.className='toast'+(err?' err':'');d.textContent=m;d.setAttribute('role','status');document.body.appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),3800)}
+function mkFile(file){return {id:uid(),name:file.name,blob:file,url:URL.createObjectURL(file),type:file.type,size:file.size}}
+function bytesToBlobUrl(o){if(o&&o.blob&&!o.url)o.url=URL.createObjectURL(o.blob);return o}
+async function dl(name,data,mime){
+  const blob=data instanceof Blob?data:new Blob([data],{type:mime||'text/plain'});
+  try{if(CAP.downloads){await CAP.downloads.save({filename:name,data:blob});return}}catch(e){if(e&&e.code==='declined')return;toast('Không lưu được: '+(e&&e.message||e.code||'lỗi'),true);return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+function once(el,ev,ms=10000){return new Promise((res,rej)=>{const t=setTimeout(()=>{el.removeEventListener(ev,f);rej(new Error('timeout '+ev))},ms);function f(){clearTimeout(t);res()}el.addEventListener(ev,f,{once:true});el.addEventListener('error',()=>{clearTimeout(t);rej(new Error('media error'))},{once:true})})}
+async function shrink(blob,max=1024,q=.85){
+  const bmp=await createImageBitmap(blob);const k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',q));
+}
+async function extractFrames(url,n){
+  const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=url;
+  await once(v,'loadeddata',15000);
+  const d=v.duration;if(!isFinite(d)||d<=0)throw new Error('Không đọc được độ dài video');
+  const out=[];const k=Math.min(1,768/Math.max(v.videoWidth,v.videoHeight));
+  const c=document.createElement('canvas');c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);const g=c.getContext('2d');
+  for(let i=0;i<n;i++){const t=d*(i+.5)/n;v.currentTime=t;await once(v,'seeked',10000);g.drawImage(v,0,0,c.width,c.height);
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));out.push({t:+t.toFixed(2),blob,url:URL.createObjectURL(blob)})}
+  return {frames:out,duration:d,w:v.videoWidth,h:v.videoHeight};
+}
+
+/* ---------- drop zones ---------- */
+const ACC={img:['image/jpeg','image/png','image/webp'],vid:['video/mp4','video/webm','video/quicktime']};
+function setupDrops(){
+  document.querySelectorAll('.drop').forEach(el=>{
+    const key=el.dataset.drop,input=el.querySelector('input');
+    const handle=files=>{files=[...files];const kind=key==='motion'?'vid':'img';
+      const ok=files.filter(f=>ACC[kind].includes(f.type));
+      if(ok.length<files.length)toast('Một số file bị bỏ qua: chỉ nhận '+(kind==='img'?'JPG, PNG, WEBP':'MP4, WEBM, MOV'),true);
+      if(ok.length)onFiles(key,ok)};
+    el.addEventListener('click',e=>{if(e.target!==input)input.click()});
+    input.addEventListener('change',()=>{handle(input.files);input.value=''});
+    ['dragenter','dragover'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();el.classList.add('over')}));
+    ['dragleave','drop'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();el.classList.remove('over')}));
+    el.addEventListener('drop',e=>{handle(e.dataTransfer.files)});
+  });
+}
+async function onFiles(key,files){
+  if(key==='gar'){files.forEach(f=>{const o=mkFile(f);o.angle=['Front','Back','Side','Detail'][S.gar.length%4];S.gar.push(o)});S.moDone=S.moDone;}
+  else if(key==='model'){S.model=mkFile(files[0]);if(S.modes.model==='new')S.modes.model='keep'}
+  else if(key==='bgref'){S.bgref=mkFile(files[0])}
+  else if(key==='vmodel'){S.vmodel=mkFile(files[0])}
+  else if(key==='motion'){await setMotion(files[0]);return}
+  afterChange(true);
+}
+document.addEventListener('dragover',e=>e.preventDefault());
+document.addEventListener('drop',e=>{if(!e.target.closest||!e.target.closest('.drop'))e.preventDefault()});
+
+/* ---------- rendering of lists ---------- */
+function thumb(o,{angle,remove,label}){
+  const d=document.createElement('div');d.className='th';
+  const im=document.createElement('img');im.src=o.url;im.alt=o.name;d.appendChild(im);
+  const cap=document.createElement('div');cap.className='cap';
+  const sp=document.createElement('span');sp.textContent=label||o.name;sp.title=o.name;cap.appendChild(sp);
+  if(angle){const sel=document.createElement('select');['Front','Back','Side','Detail'].forEach(a=>{const op=new Option(a,a);sel.appendChild(op)});sel.value=o.angle;sel.setAttribute('aria-label','Góc chụp');sel.onchange=()=>{o.angle=sel.value;afterChange()};cap.appendChild(sel)}
+  d.appendChild(cap);
+  if(remove){const x=document.createElement('button');x.className='x';x.textContent='×';x.setAttribute('aria-label','Gỡ '+o.name);x.onclick=remove;d.appendChild(x)}
+  return d;
+}
+function renderLists(){
+  const fill=(key,arr)=>document.querySelectorAll('[data-list="'+key+'"]').forEach(box=>{box.replaceChildren(...arr)});
+  fill('gar',S.gar.map(o=>thumb(o,{angle:true,remove:()=>{S.gar=S.gar.filter(x=>x!==o);afterChange(true)}})));
+  fill('gar2',S.gar.map(o=>thumb(o,{label:o.angle+' · '+o.name})));
+  fill('model',S.model?[thumb(S.model,{remove:()=>{S.model=null;if(S.modes.model==='keep')S.modes.model='new';afterChange(true)}})]:[]);
+  fill('bgref',S.bgref?[thumb(S.bgref,{remove:()=>{S.bgref=null;afterChange(true)}})]:[]);
+  fill('vmodel',S.vmodel?[thumb(S.vmodel,{remove:()=>{S.vmodel=null;afterChange(true)}})]:[]);
+  $('btnUseModel').hidden=!S.model||S.vmodel===S.model;
+  $('btnGar').disabled=!(S.gar.length&&CAP.sample);
+}
+
+/* ---------- static form builders ---------- */
+function buildForms(){
+  $('outTypes').replaceChildren(...Object.entries(OUT).map(([k,v])=>{const b=document.createElement('button');b.className='chip';b.dataset.k=k;b.textContent=v.n;b.onclick=()=>{S.out=k;S.cr.bg=v.bg;S.cr.light=v.li;if(S.out==='ecom'&&S.ratio==='16:9')S.ratio='3:4';afterChange(true)};return b}));
+  $('ratio').replaceChildren(...RATIO_I.map(r=>new Option(r,r)));
+  $('count').replaceChildren(...[1,2,3,4].map(n=>new Option(n+' ảnh',n)));
+  $('crGrid').replaceChildren(...CRDEF.map(([k,l])=>{const w=document.createElement('div');w.className='fld';const lb=document.createElement('label');lb.htmlFor='cr_'+k;lb.textContent=l;const s=document.createElement('select');s.id='cr_'+k;OPT[k].forEach(o=>s.appendChild(new Option(o,o)));s.onchange=()=>{S.cr[k]=s.value;afterChange(true)};w.append(lb,s);return w}));
+  $('specGrid').replaceChildren(...SPEC.map(([k,l])=>{const w=document.createElement('div');w.className='fld';const lb=document.createElement('label');lb.htmlFor='sp_'+k;lb.textContent=l;const i=document.createElement('input');i.type='text';i.id='sp_'+k;i.oninput=()=>{S.spec[k]=i.value;afterChange()};w.append(lb,i);return w}));
+  const negBuild=(box,vid,extraId)=>{box.replaceChildren(...NEG.filter(n=>vid||!n[2]).map(([k,l])=>{const lb=document.createElement('label');const c=document.createElement('input');c.type='checkbox';c.checked=S.negOn[k];c.onchange=()=>{S.negOn[k]=c.checked;afterChange()};lb.append(c,document.createTextNode(l));return lb}))};
+  negBuild($('negBox'),false);negBuild($('vnegBox'),true);
+  $('prov').replaceChildren(...PROV.image.map(p=>new Option(p.name,p.id)));
+  $('vprov').replaceChildren(...PROV.video.map(p=>new Option(p.name,p.id)));
+  $('vRatio').replaceChildren(...RATIO_V.map(r=>new Option(r,r)));
+  $('vRes').replaceChildren(...['480p','720p','1080p'].map(r=>new Option(r,r)));
+  $('vQual').replaceChildren(...['Draft','Standard','High'].map(r=>new Option(r,r)));
+  $('vCam').replaceChildren(...OPT.cam.map(r=>new Option(r,r)));
+  $('vBg').replaceChildren(...OPT.bg.filter(b=>!/Custom/.test(b)).map(r=>new Option(r,r)));
+  $('vLight').replaceChildren(...OPT.light.map(r=>new Option(r,r)));
+  $('moGrid').replaceChildren(...[['summary','Tóm tắt chuyển động'],['sequence','Chuỗi hành động theo thời gian'],['body','Thân, tay, chân, hông, đầu'],['camera','Camera: chuyển động, góc, khung'],['speed','Tốc độ']].map(([k,l])=>{const w=document.createElement('div');w.className='fld';w.style.flexBasis='100%';const lb=document.createElement('label');lb.htmlFor='mo_'+k;lb.textContent=l;const t=document.createElement('textarea');t.id='mo_'+k;t.rows=k==='sequence'?5:3;t.oninput=()=>{S.mo[k]=t.value;S.moDone=true;afterChange()};w.append(lb,t);return w}));
+}
+function syncForms(){
+  document.querySelectorAll('#outTypes .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===S.out)));
+  $('ratio').value=S.ratio;$('count').value=S.count;$('seed').value=S.seed;$('custom').value=S.custom;$('negExtra').value=S.negExtra;$('vnegExtra').value=S.vnegExtra;
+  CRDEF.forEach(([k])=>$('cr_'+k).value=S.cr[k]);
+  SPEC.forEach(([k])=>{const i=$('sp_'+k);if(document.activeElement!==i)i.value=S.spec[k]});
+  document.querySelectorAll('[data-mode]').forEach(sg=>{const m=sg.dataset.mode;sg.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',String(S.modes[m]===b.dataset.v));if(m==='model'&&b.dataset.v==='keep')b.disabled=!S.model})});
+  $('bgRefWrap').hidden=!(S.modes.bg==='change'&&S.cr.bg==='Custom reference image');
+  $('modeNote').textContent=!S.model?'Chưa có ảnh người mẫu: dùng chế độ "Tạo mới". Muốn giữ người mẫu thì tải ảnh reference lên.':(S.modes.model==='keep'?'Prompt yêu cầu giữ nhận diện người mẫu từ ảnh reference.':'Người mẫu mới được mô tả bằng các lựa chọn ở bước Creative direction.');
+  $('prov').value=S.prov;
+  const p=PROV.image.find(x=>x.id===S.prov);$('provNote').textContent=p?'Cần: '+p.env+' (server-side). '+Object.keys(p.sup).filter(k=>p.sup[k]).map(k=>SUPLAB[k]).join(', ')+'. '+p.note:'';
+  const v=S.vs;$('vRatio').value=v.ratio;$('vDur').value=v.dur;$('vRes').value=v.res;$('vQual').value=v.qual;$('vCam').value=v.cam;$('vInt').value=v.int;$('vIntV').textContent=v.int+'/100';$('vBg').value=v.bg;$('vLight').value=v.light;
+  $('vprov').value=S.vprov;
+  const vp=PROV.video.find(x=>x.id===S.vprov);
+  $('vprovNote').innerHTML=vp?('Cần: <b>'+esc(vp.env)+'</b> (server-side). '+Object.keys(vp.sup).filter(k=>vp.sup[k]).map(k=>'<span class="tag">'+esc(SUPLAB[k])+'</span>').join('')+' '+esc(vp.note)+(vp.sup.motion?'':' <b>Không có motion transfer trực tiếp</b>: backend phải chạy bước trích pose từ video trước (xem Settings → Backend contract).')):'';
+  $('vLimitNote').textContent='Duration và resolution tối đa phụ thuộc provider. Giá trị ở đây là yêu cầu gửi cho backend, backend phải kiểm tra theo giới hạn của model thật.';
+  for(const k of Object.keys(S.mo)){const t=$('mo_'+k);if(t&&document.activeElement!==t)t.value=S.mo[k]}
+  $('moGrid').hidden=!S.motion;
+  $('motionBox').hidden=!S.motion;
+  $('btnMotion').disabled=!(S.frames.length&&CAP.sample);
+  $('prompt').value=S.prompt;$('vprompt').value=S.vprompt;
+  $('pState').innerHTML=S.pDirty?'<span class="tag wait">đã sửa tay</span>Prompt không còn tự cập nhật theo lựa chọn':'<span class="tag ok">tự động</span>Prompt cập nhật theo lựa chọn ở trên';
+  $('pReset').hidden=!S.pDirty;
+  $('vpState').innerHTML=S.vpDirty?'<span class="tag wait">đã sửa tay</span>Prompt không còn tự cập nhật':'<span class="tag ok">tự động</span>Prompt cập nhật theo lựa chọn ở trên';
+  $('vpReset').hidden=!S.vpDirty;
+}
+
+/* ---------- prompt engine ---------- */
+function layersPreserve(){
+  const s=S.spec,ang=[...new Set(S.gar.map(g=>g.angle.toLowerCase()))].join(', ')||'front';
+  const f=[s.category&&('garment type: '+s.category),s.color&&('exact color: '+s.color),s.neckline&&('neckline: '+s.neckline),s.straps&&('straps / sleeves: '+s.straps),s.length&&('length: '+s.length),s.seams&&('seams and cut lines: '+s.seams),s.fabric&&('fabric and texture: '+s.fabric),s.logo&&('logo: '+s.logo),s.details&&('signature details: '+s.details)].filter(Boolean);
+  return 'Use the attached garment reference photos ('+S.gar.length+' image'+(S.gar.length===1?'':'s')+': '+ang+' view) as the single highest-priority source of truth for the product. Reproduce the exact garment, not a similar one. Preserve silhouette, seam and cut lines, strap width, neckline shape, garment length, exact color, fabric texture and sheen, logo shape and logo placement.'+(f.length?' Verified specification: '+f.join('; ')+'.':'')+' Do not add, remove or restyle any design detail. Do not invent prints, pockets or trims.';
+}
+function buildImagePrompt(){
+  const c=S.cr,m=S.modes,o=OUT[S.out];
+  const subj=[];
+  if(m.model==='keep'&&S.model)subj.push('Keep the identity of the person in the model reference photo unchanged: same face, hair and body proportions.');
+  else subj.push('A '+c.age.toLowerCase()+' '+c.gender.toLowerCase()+' fitness model, '+c.body.toLowerCase()+', '+c.hair.toLowerCase()+', '+c.skin.toLowerCase()+' skin tone, '+c.expr.toLowerCase()+' expression.');
+  subj.push('The model wears the referenced garment.');
+  subj.push(m.pose==='keep'&&S.model?'Keep the pose from the model reference.':'Natural, confident pose that shows the garment clearly.');
+  const cre=[o.d+'.'];
+  cre.push(m.bg==='keep'&&S.model?'Keep the original background of the reference photo.':'Background: '+(c.bg==='Custom reference image'?(S.bgref?'match the attached background reference image':'as described in the custom prompt'):c.bg.toLowerCase())+'.');
+  cre.push('Lighting and style: '+c.light.toLowerCase()+'.');
+  if(S.custom.trim())cre.push('Additional direction: '+S.custom.trim()+'.');
+  const cam='Shot: '+c.shot.toLowerCase()+', '+c.angle.toLowerCase()+' camera. Aspect ratio '+S.ratio+'. The garment is fully visible, in focus and the logo stays legible. Realistic proportions, natural skin texture.';
+  return '[1 · PRODUCT PRESERVATION]\n'+layersPreserve()+'\n\n[2 · SUBJECT]\n'+subj.join(' ')+'\n\n[3 · CREATIVE DIRECTION]\n'+cre.join(' ')+'\n\n[4 · CAMERA & COMPOSITION]\n'+cam;
+}
+function intensityWord(n){return n<25?'subtle':n<55?'moderate':n<80?'energetic':'very energetic'}
+function buildVideoPrompt(){
+  const v=S.vs,mo=S.mo;
+  const subj='Keep the identity of the person in the model reference image unchanged (face, hair, body proportions). The person wears the referenced garment, '+(S.gar.length?'exactly as in the garment reference photos.':'exactly as in the model reference image.');
+  const motion=['Motion is transferred from the motion reference video. Use that video for movement and camera direction only. Do not copy its person, outfit or background.',
+    mo.summary&&('Movement: '+mo.summary),mo.sequence&&('Sequence: '+mo.sequence.replace(/\n+/g,' → ')),mo.body&&('Body: '+mo.body),mo.speed&&('Speed: '+mo.speed),
+    'Motion intensity '+v.int+'/100 ('+intensityWord(v.int)+').'].filter(Boolean).join(' ');
+  const cre='Background: '+v.bg.toLowerCase()+'. Lighting and style: '+v.light.toLowerCase()+'. Fabric moves naturally and keeps its exact shape, color and logo throughout.';
+  const cam='Camera: '+v.cam.toLowerCase()+(mo.camera?' (reference camera: '+mo.camera+')':'')+'. Aspect ratio '+v.ratio+', '+v.dur+' seconds, '+v.res+'. Stable framing, no flicker, identity and garment consistent in every frame.';
+  return '[1 · PRODUCT PRESERVATION]\n'+layersPreserve()+'\n\n[2 · SUBJECT]\n'+subj+'\n\n[3 · CREATIVE DIRECTION & MOTION]\n'+cre+' '+motion+'\n\n[4 · CAMERA & COMPOSITION]\n'+cam;
+}
+function negText(video,extra){const a=NEG.filter(n=>S.negOn[n[0]]&&(video||!n[2])).map(n=>NEGTXT[n[0]]);if(extra.trim())a.push(extra.trim());return a.join(', ')}
+function refreshPrompts(){
+  if(!S.pDirty)S.prompt=buildImagePrompt();
+  if(!S.vpDirty)S.vprompt=buildVideoPrompt();
+}
+
+/* ---------- Claude analysis (sample) ---------- */
+async function analyzeGarment(){
+  const imgs=S.gar.slice(0,CAP.limits?.images?.maxCount||6);
+  $('btnGar').disabled=true;$('stGar').textContent='Đang đọc ảnh sản phẩm…';
+  try{
+    const blobs=await Promise.all(imgs.map(g=>shrink(g.blob,1024)));
+    const list=imgs.map((g,i)=>'Ảnh '+(i+1)+': '+g.angle+' view').join('; ');
+    const prompt='These images show one sportswear garment for the brand HT Apparel ('+list+'). Describe ONLY what is visible, do not guess hidden details. Return JSON with string fields: category, color (specific color name plus approximate hex), neckline, straps, length, seams, fabric, logo (text and placement, or "none visible"), details (other distinctive design features, or "none"). Short English phrases.';
+    const r=await CAP.sample.json(prompt,{images:blobs,modelTier:'default'});
+    SPEC.forEach(([k])=>{if(typeof r[k]==='string')S.spec[k]=r[k]});
+    $('stGar').textContent='Đã điền thông số. Hãy kiểm tra và sửa lại.';
+  }catch(e){$('stGar').textContent=errText(e)}
+  finally{$('btnGar').disabled=false;afterChange(true)}
+}
+async function analyzeMotion(){
+  $('btnMotion').disabled=true;$('stMotion').textContent='Claude đang xem '+S.frames.length+' keyframe…';
+  try{
+    const max=CAP.limits?.images?.maxCount||8;const fr=S.frames.slice(0,max);
+    const prompt='These '+fr.length+' keyframes come in time order from one reference video of a person moving ('+fr.map((f,i)=>'frame '+(i+1)+' = '+f.t+'s').join(', ')+'; total '+(S.motion.duration||0).toFixed(1)+'s). Describe the MOVEMENT and the CAMERA only. Ignore the person\'s identity, clothing and the background. You only see still frames, so infer motion between them and say "unclear" where you cannot tell. Return JSON with string fields: summary (one sentence), sequence (one action per line, each starting with its approximate time like "0.0-1.5s: ..."), body (torso rotation, arms, legs, hips, head), camera (movement, angle, framing), speed (tempo of movement).';
+    const r=await CAP.sample.json(prompt,{images:fr.map(f=>f.blob),modelTier:'default'});
+    for(const k of Object.keys(S.mo))if(typeof r[k]==='string')S.mo[k]=r[k];
+    S.moDone=true;$('stMotion').textContent='Xong. Mô tả suy ra từ ảnh tĩnh, hãy duyệt và chỉnh trước khi tạo.';
+  }catch(e){$('stMotion').textContent=errText(e)}
+  finally{$('btnMotion').disabled=false;afterChange(true)}
+}
+function errText(e){const c=e&&e.code;return c==='not_granted'?'Bạn chưa cho phép dùng Claude.':c==='rate_limited'?'Quá nhiều yêu cầu, thử lại sau.':c==='images_unavailable'||c==='image_rejected'?'Không gửi được ảnh cho Claude: '+(e.message||c):'Lỗi: '+(e&&e.message||c||'không rõ')}
+async function setMotion(file){
+  if(S.motion)URL.revokeObjectURL(S.motion.url);
+  const o=mkFile(file);S.motion=o;S.frames=[];S.moDone=false;Object.keys(S.mo).forEach(k=>S.mo[k]='');
+  $('motionVid').src=o.url;$('motionMeta').textContent='Đang tách keyframe…';afterChange(true);
+  try{const n=Math.min(8,CAP.limits?.images?.maxCount||8);const r=await extractFrames(o.url,n);
+    S.frames=r.frames;o.duration=r.duration;o.w=r.w;o.h=r.h;
+    $('motionMeta').textContent=file.name+' · '+r.duration.toFixed(1)+'s · '+r.w+'×'+r.h+' · '+fmtB(file.size);
+  }catch(e){$('motionMeta').textContent='Không tách được keyframe: '+e.message+'. Trình duyệt có thể không đọc được codec này, thử MP4 H.264.'}
+  afterChange(true);
+}
+function renderFrames(){
+  $('frames').replaceChildren(...S.frames.map((f,i)=>{const fg=document.createElement('figure');const im=document.createElement('img');im.src=f.url;im.alt='Keyframe '+(i+1);const c=document.createElement('figcaption');c.textContent=f.t+'s';fg.append(im,c);return fg}));
+}
+
+/* ---------- jobs ---------- */
+const STAT={'awaiting-backend':['wait','Chờ backend, chưa tạo'],'done-manual':['ok','Đã gắn kết quả (thủ công)']};
+function refList(kind){
+  const r=[];
+  S.gar.forEach(g=>r.push({role:'garment',angle:g.angle,file:g.name,bytes:g.size}));
+  if(kind==='image'){if(S.model)r.push({role:'model',file:S.model.name,bytes:S.model.size,use:S.modes.model});if(S.bgref&&S.cr.bg==='Custom reference image')r.push({role:'background',file:S.bgref.name,bytes:S.bgref.size})}
+  else{if(S.vmodel)r.push({role:'model',file:S.vmodel.name,bytes:S.vmodel.size});if(S.motion)r.push({role:'motion',file:S.motion.name,bytes:S.motion.size,duration:S.motion.duration})}
+  return r;
+}
+function validate(kind){
+  const e=[];
+  if(!S.gar.length)e.push('Cần ít nhất 1 ảnh sản phẩm (Garment reference).');
+  if(kind==='image'){if(S.modes.model==='keep'&&!S.model)e.push('Chọn "Giữ reference" nhưng chưa có ảnh người mẫu.')}
+  else{if(!S.vmodel)e.push('Cần ảnh người mẫu cho video.');if(!S.motion)e.push('Cần video chuyển động tham chiếu.');if(S.motion&&!S.moDone)e.push('Chưa có mô tả chuyển động: bấm "Phân tích chuyển động" hoặc tự nhập.')}
+  return e;
+}
+async function enqueue(kind,variant){
+  const errs=validate(kind);const st=$(kind==='image'?'stGen':'stVGen');
+  if(errs.length){st.textContent=errs[0];toast(errs[0],true);return}
+  refreshPrompts();
+  const isI=kind==='image';const pv=(isI?PROV.image:PROV.video).find(p=>p.id===(isI?S.prov:S.vprov));
+  const job={id:uid(),kind,created:Date.now(),status:'awaiting-backend',provider:pv.id,providerName:pv.name,
+    prompt:isI?S.prompt:S.vprompt,negative:negText(!isI?true:false,isI?S.negExtra:S.vnegExtra),
+    params:isI?{ratio:S.ratio,count:S.count,seed:S.seed||null,concept:OUT[S.out].n,modes:S.modes,creative:S.cr}:{...S.vs,motionAnalysis:{...S.mo},motionTransfer:pv.sup.motion?'direct':'pose-extraction pipeline'},
+    refs:refList(kind),variant:variant||null,resultIds:[]};
+  if(variant){job.params.seed=String(Math.floor(Math.random()*1e9))}
+  st.textContent='Đang lưu job…';
+  S.jobs.unshift(job);await store.put('jobs',job);
+  st.textContent='Job đã vào hàng đợi, đang chờ backend. Chưa có ảnh/video được tạo.';
+  renderJobs();renderRight();
+}
+function jobSpec(j){return JSON.stringify({version:1,id:j.id,kind:j.kind,createdAt:new Date(j.created).toISOString(),provider:j.provider,prompt:j.prompt,negativePrompt:j.negative,params:j.params,references:j.refs,note:'Reference files must be uploaded by the client alongside this spec, matched by filename and role.'},null,2)}
+function jobCard(j){
+  const d=document.createElement('div');d.className='job';
+  const [cls,lab]=STAT[j.status]||['wait',j.status];
+  const top=document.createElement('div');top.className='top';
+  const l=document.createElement('span');l.innerHTML='<span class="tag '+cls+'">'+esc(lab)+'</span>'+esc(j.kind==='image'?'Ảnh':'Video')+' · '+esc(j.providerName);
+  const r=document.createElement('span');r.textContent=fmtT(j.created)+' · '+j.id;top.append(l,r);d.appendChild(top);
+  if(j.status==='awaiting-backend'){const b=document.createElement('div');b.className='pbar';b.innerHTML='<i></i>';b.setAttribute('role','progressbar');b.setAttribute('aria-label','Đang chờ backend');d.appendChild(b)}
+  const p=document.createElement('div');p.className='status';p.textContent=(j.kind==='image'?(j.params.ratio+' · '+j.params.count+' ảnh · '+j.params.concept):(j.params.ratio+' · '+j.params.dur+'s · '+j.params.res+' · '+j.params.cam))+' · '+j.refs.length+' reference';d.appendChild(p);
+  const a=document.createElement('div');a.className='acts';
+  const mk=(t,fn,ghost=true)=>{const b=document.createElement('button');b.className='btn sm'+(ghost?' ghost':'');b.textContent=t;b.onclick=fn;a.appendChild(b)};
+  mk('Tải job spec (.json)',()=>dl('ht-job-'+j.id+'.json',jobSpec(j),'application/json'));
+  mk('Tải prompt (.txt)',()=>dl('ht-prompt-'+j.id+'.txt',j.prompt+'\n\n[NEGATIVE]\n'+j.negative));
+  const lab2=document.createElement('label');lab2.className='btn sm ghost';lab2.style.cursor='pointer';lab2.textContent='Gắn kết quả';const fi=document.createElement('input');fi.type='file';fi.hidden=true;fi.accept=j.kind==='image'?'image/*':'video/*';fi.onchange=()=>{if(fi.files[0])attachResult(j,fi.files[0])};lab2.appendChild(fi);a.appendChild(lab2);
+  mk('Tạo lại',()=>enqueue(j.kind,'regenerate'));
+  mk('Biến thể',()=>enqueue(j.kind,'variation'));
+  mk('Xoá',async()=>{S.jobs=S.jobs.filter(x=>x!==j);await store.del('jobs',j.id);renderJobs();renderRight()});
+  d.appendChild(a);return d;
+}
+async function attachResult(j,file){
+  const ok=j.kind==='image'?file.type.startsWith('image/'):file.type.startsWith('video/');
+  if(!ok){toast('File không đúng loại ('+(j.kind==='image'?'ảnh':'video')+')',true);return}
+  const o={id:uid(),jobId:j.id,kind:j.kind,name:file.name,blob:file,created:Date.now()};bytesToBlobUrl(o);
+  S.outputs.unshift(o);j.status='done-manual';j.resultIds.push(o.id);
+  await store.put('outputs',{id:o.id,jobId:o.jobId,kind:o.kind,name:o.name,blob:o.blob,created:o.created});await store.put('jobs',j);
+  renderJobs();renderRight();toast('Đã gắn kết quả vào job');
+}
+function renderJobs(){
+  const f=k=>S.jobs.filter(j=>j.kind===k).map(jobCard);
+  const empty=t=>{const p=document.createElement('p');p.className='note';p.textContent=t;return p};
+  const ji=f('image'),jv=f('video');
+  $('jobsImage').replaceChildren(...(ji.length?ji:[empty('Chưa có job ảnh nào.')]));
+  $('jobsVideo').replaceChildren(...(jv.length?jv:[empty('Chưa có job video nào.')]));
+  const gal=(k,box)=>{const arr=S.outputs.filter(o=>o.kind===k).map(o=>outCard(o));$(box).replaceChildren(...(arr.length?arr:[empty('Chưa có kết quả. Gắn file kết quả vào một job để xem và tải về.')]))};
+  gal('image','galImage');gal('video','galVideo');
+  $('nJobs').textContent=S.jobs.length||'';
+  renderHist();renderPick();
+}
+function outCard(o,pick){
+  const d=document.createElement('div');d.className='th';
+  let m;if(o.kind==='video'){m=document.createElement('video');m.src=o.url;m.controls=true;m.muted=true;m.playsInline=true}else{m=document.createElement('img');m.src=o.url;m.alt=o.name}
+  d.appendChild(m);const cap=document.createElement('div');cap.className='cap';const sp=document.createElement('span');sp.textContent=o.name;cap.appendChild(sp);
+  const row=document.createElement('div');row.className='acts';row.style.display='flex';row.style.gap='4px';row.style.flexWrap='wrap';
+  const mk=(t,fn)=>{const b=document.createElement('button');b.className='btn sm ghost';b.textContent=t;b.onclick=fn;row.appendChild(b)};
+  if(pick){mk('Chọn',()=>{S.vmodel={id:o.id,name:o.name,blob:o.blob,url:o.url,type:o.blob.type,size:o.blob.size,fromOutput:true};$('pickOut').hidden=true;afterChange(true)})}
+  else{mk('Tải về',()=>dl(o.name,o.blob));if(o.kind==='image')mk('→ Video model',()=>{S.vmodel={id:o.id,name:o.name,blob:o.blob,url:o.url,type:o.blob.type,size:o.blob.size,fromOutput:true};afterChange(true);setView('video');toast('Đã dùng làm model cho Video Studio')});
+    mk('Xoá',async()=>{S.outputs=S.outputs.filter(x=>x!==o);await store.del('outputs',o.id);renderJobs()})}
+  cap.appendChild(row);d.appendChild(cap);return d;
+}
+function renderPick(){const arr=S.outputs.filter(o=>o.kind==='image');$('pickOut').replaceChildren(...arr.map(o=>outCard(o,true)))}
+function renderHist(){
+  const box=$('histList');
+  if(!S.jobs.length){const p=document.createElement('p');p.className='note';p.textContent='Chưa có job nào.';box.replaceChildren(p);return}
+  box.replaceChildren(...S.jobs.map(j=>{const c=jobCard(j);const b=document.createElement('button');b.className='btn sm ghost';b.textContent='Dùng lại prompt';b.onclick=()=>{if(j.kind==='image'){S.prompt=j.prompt;S.pDirty=true}else{S.vprompt=j.prompt;S.vpDirty=true}afterChange(true);setView(j.kind)};c.querySelector('.acts').prepend(b);const pp=document.createElement('pre');pp.className='pp';pp.textContent=j.prompt;c.appendChild(pp);return c}));
+}
+
+/* ---------- projects ---------- */
+function snapshot(){
+  const strip=o=>o?{id:o.id,name:o.name,blob:o.blob,type:o.type,size:o.size,angle:o.angle,duration:o.duration,w:o.w,h:o.h}:null;
+  return {id:S.projectId||uid(),name:$('projName').value.trim()||S.projectName,saved:Date.now(),
+    data:{gar:S.gar.map(strip),spec:S.spec,model:strip(S.model),bgref:strip(S.bgref),modes:S.modes,out:S.out,ratio:S.ratio,count:S.count,seed:S.seed,cr:S.cr,custom:S.custom,prompt:S.prompt,pDirty:S.pDirty,negOn:S.negOn,negExtra:S.negExtra,prov:S.prov,
+      vmodel:strip(S.vmodel),motion:strip(S.motion),mo:S.mo,moDone:S.moDone,vs:S.vs,vprompt:S.vprompt,vpDirty:S.vpDirty,vnegExtra:S.vnegExtra,vprov:S.vprov}};
+}
+async function saveProject(){
+  try{const p=snapshot();S.projectId=p.id;S.projectName=p.name;await store.put('projects',p);toast('Đã lưu dự án "'+p.name+'"');await loadProjects();renderProjects()}
+  catch(e){toast('Không lưu được dự án: '+e.message,true)}
+}
+async function loadProjects(){S.projects=(await store.all('projects')).sort((a,b)=>b.saved-a.saved);$('nProj').textContent=S.projects.length||''}
+function revokeAll(){[...S.gar,S.model,S.bgref,S.vmodel,S.motion].forEach(o=>{if(o&&o.url&&!o.fromOutput)try{URL.revokeObjectURL(o.url)}catch(e){}})}
+async function openProject(p){
+  revokeAll();const d=p.data;const rev=o=>o?bytesToBlobUrl({...o,url:null}):null;
+  Object.assign(S,{gar:d.gar.map(rev),spec:d.spec,model:rev(d.model),bgref:rev(d.bgref),modes:d.modes,out:d.out,ratio:d.ratio,count:d.count,seed:d.seed,cr:d.cr,custom:d.custom,prompt:d.prompt,pDirty:d.pDirty,negOn:d.negOn,negExtra:d.negExtra,prov:d.prov,vmodel:rev(d.vmodel),motion:rev(d.motion),mo:d.mo,moDone:d.moDone,vs:d.vs,vprompt:d.vprompt,vpDirty:d.vpDirty,vnegExtra:d.vnegExtra,vprov:d.vprov,projectId:p.id,projectName:p.name,frames:[]});
+  $('projName').value=p.name;
+  if(S.motion){$('motionVid').src=S.motion.url;$('motionMeta').textContent=S.motion.name+' · đang tách keyframe…';
+    try{const r=await extractFrames(S.motion.url,Math.min(8,CAP.limits?.images?.maxCount||8));S.frames=r.frames;$('motionMeta').textContent=S.motion.name+' · '+r.duration.toFixed(1)+'s · '+fmtB(S.motion.size)}catch(e){$('motionMeta').textContent='Không tách được keyframe'}}
+  afterChange(true);setView('image');toast('Đã mở dự án "'+p.name+'"');
+}
+function renderProjects(){
+  const box=$('projList');
+  if(!S.projects.length){const p=document.createElement('p');p.className='note';p.textContent='Chưa có dự án nào được lưu.';box.replaceChildren(p);return}
+  box.replaceChildren(...S.projects.map(p=>{
+    const d=document.createElement('div');d.className='job';
+    const t=document.createElement('div');t.className='top';const a=document.createElement('b');a.textContent=p.name;const b=document.createElement('span');b.textContent='lưu '+fmtT(p.saved)+' · '+p.data.gar.length+' ảnh sản phẩm'+(p.data.motion?' · có video':'');t.append(a,b);
+    const ac=document.createElement('div');ac.className='acts';
+    const o=document.createElement('button');o.className='btn sm';o.textContent='Mở';o.onclick=()=>openProject(p);
+    const x=document.createElement('button');x.className='btn sm ghost';x.textContent='Xoá';x.onclick=async()=>{await store.del('projects',p.id);await loadProjects();renderProjects()};
+    ac.append(o,x);d.append(t,ac);return d}));
+}
+
+/* ---------- right panel ---------- */
+function renderRight(){
+  const v=S.view==='video';
+  const refs=v?[...S.gar.map(g=>[g.url,g.angle]),S.vmodel&&[S.vmodel.url,'model'],...S.frames.slice(0,3).map(f=>[f.url,'motion '+f.t+'s'])].filter(Boolean):[...S.gar.map(g=>[g.url,g.angle]),S.model&&[S.model.url,'model'],S.bgref&&[S.bgref.url,'bg']].filter(Boolean);
+  const thumbs=refs.length?'<div class="rthumbs">'+refs.map(([u,l])=>'<figure><img src="'+esc(u)+'" alt=""><figcaption>'+esc(l)+'</figcaption></figure>').join('')+'</div>':'<p class="note">Chưa chọn reference nào.</p>';
+  const kv=v?[['Ratio',S.vs.ratio],['Duration',S.vs.dur+'s'],['Resolution',S.vs.res],['Camera',S.vs.cam],['Intensity',S.vs.int+'/100'],['Provider',(PROV.video.find(p=>p.id===S.vprov)||{}).name]]:[['Concept',OUT[S.out].n],['Ratio',S.ratio],['Số ảnh',S.count],['Model',S.modes.model==='keep'?'giữ reference':'mới'],['Background',S.modes.bg==='keep'?'giữ nguyên':S.cr.bg],['Provider',(PROV.image.find(p=>p.id===S.prov)||{}).name]];
+  const mine=S.jobs.filter(j=>j.kind===(v?'video':'image'));const last=mine[0];
+  const pr=v?S.vprompt:S.prompt;
+  const neg=negText(v,v?S.vnegExtra:S.negExtra);
+  const works=[['ok','Upload, kéo thả, xem trước ảnh và video'],['ok','Tách keyframe từ video'],['ok','Claude phân tích sản phẩm và chuyển động'+(CAP.sample?'':' (chưa kết nối)')],['ok','Prompt engine 4 lớp, negative prompt'],['ok','Hàng đợi job, lịch sử, dự án, tải spec'],['wait','Tạo ảnh bằng AI: chờ backend'],['wait','Tạo video / motion transfer: chờ backend'],['wait','Tiến độ thật từ provider: chờ backend']];
+  $('right').innerHTML='<section><h3>Selected references</h3>'+thumbs+'</section>'+
+   '<section><h3>Generation settings</h3><dl class="kv">'+kv.map(([k,x])=>'<dt>'+esc(k)+'</dt><dd>'+esc(x)+'</dd>').join('')+'</dl></section>'+
+   '<section><h3>Prompt preview</h3><pre class="pp">'+esc(pr)+'</pre><p class="note" style="margin-top:6px">Negative: '+esc(neg)+'</p></section>'+
+   '<section><h3>Output information</h3>'+(last?'<dl class="kv"><dt>Job gần nhất</dt><dd>'+esc(last.id)+'</dd><dt>Trạng thái</dt><dd>'+esc((STAT[last.status]||[0,last.status])[1])+'</dd><dt>Kết quả</dt><dd>'+last.resultIds.length+' file</dd></dl>':'<p class="note">Chưa có job.</p>')+'</section>'+
+   '<section><h3>Trạng thái chức năng</h3>'+works.map(([c,t])=>'<div style="margin-bottom:4px"><span class="tag '+c+'">'+(c==='ok'?'chạy':'chờ')+'</span>'+esc(t)+'</div>').join('')+'</section>';
+}
+
+/* ---------- settings content ---------- */
+function renderSettings(){
+  $('capTable').innerHTML='<tr><th>Chức năng</th><th>Trạng thái</th><th>Ghi chú</th></tr>'+[
+   ['Upload ảnh/video, kéo thả','ok','Chạy trên trình duyệt'],
+   ['Tách keyframe video','ok','Canvas; phụ thuộc codec trình duyệt'],
+   ['Phân tích sản phẩm / chuyển động','ok','Qua Claude của người xem; suy luận từ ảnh tĩnh'],
+   ['Prompt engine + negative prompt','ok','Prompt tiếng Anh, 4 lớp, sửa tay được'],
+   ['Hàng đợi, lịch sử, dự án','ok','IndexedDB cục bộ'],
+   ['Gắn kết quả ngoài vào job','ok','Xem, tải, dùng lại cho video'],
+   ['Gọi API tạo ảnh / video','wait','Cần backend: sandbox chặn mạng ngoài và không giữ secret'],
+   ['Motion transfer thật','wait','Cần provider hỗ trợ (xem bảng adapter)'],
+   ['Tiến độ thật từ provider','wait','Cần backend polling / webhook']
+  ].map(r=>'<tr><td>'+esc(r[0])+'</td><td><span class="tag '+r[1]+'">'+(r[1]==='ok'?'hoạt động':'chờ backend')+'</span></td><td>'+esc(r[2])+'</td></tr>').join('');
+  const all=[...PROV.image.map(p=>({...p,k:'image'})),...PROV.video.map(p=>({...p,k:'video'}))];
+  $('provTable').innerHTML='<tr><th>Adapter</th><th>Loại</th><th>Khả năng (chưa xác minh)</th><th>Secret server-side</th></tr>'+all.map(p=>'<tr><td>'+esc(p.name)+'<br><span class="status">'+esc(p.id)+'</span></td><td>'+p.k+'</td><td>'+Object.keys(p.sup).filter(k=>p.sup[k]).map(k=>'<span class="tag">'+esc(SUPLAB[k])+'</span>').join('')+'</td><td class="status">'+esc(p.env)+'</td></tr>').join('');
+  $('ifaceCode').textContent=
+`interface ProviderAdapter {
+  id: string;                       // "wan-animate"
+  kind: "image" | "video";
+  capabilities: {                   // khai báo, backend từ chối job vượt khả năng
+    imageRef?: boolean; edit?: boolean; characterRef?: boolean; garmentRef?: boolean;
+    i2v?: boolean; v2v?: boolean; motionTransfer?: boolean;
+    limits?: { maxDurationSec?: number; resolutions?: string[]; maxRefs?: number };
+  };
+  validate(spec: JobSpec): string[];                  // lỗi trước khi gọi provider
+  submit(spec: JobSpec, files: RefFile[]): Promise<{ remoteId: string }>;
+  poll(remoteId: string): Promise<{ state: "queued"|"running"|"done"|"failed";
+                                   progress?: number; outputs?: OutputFile[]; error?: string }>;
+  cancel?(remoteId: string): Promise<void>;
+}`;
+  $('apiCode').textContent=
+`POST /api/jobs               multipart: spec (job-spec.json) + reference files
+                             -> 202 { jobId }
+GET  /api/jobs/:id           -> { state, progress?, outputs[], error? }
+GET  /api/jobs/:id/outputs/:n  -> binary image / video
+POST /api/uploads            tách upload lớn (video tham chiếu) nếu cần signed URL
+
+Quy tắc:
+- API key chỉ nằm trong biến môi trường server, client không bao giờ thấy.
+- Backend chọn adapter theo spec.provider và gọi validate() trước submit().
+- Queue phía server (retry, timeout, giới hạn đồng thời), trả progress nếu provider có.
+- Lỗi provider trả về nguyên văn trong error, client hiển thị.`;
+  $('pipeCode').textContent=
+`Provider không có motion transfer trực tiếp:
+ 1. video tham chiếu -> trích pose theo khung hình (DWPose / OpenPose), lưu chuỗi keypoint
+ 2. ảnh model + ảnh garment -> ảnh khung đầu mặc đúng sản phẩm (image editing, bước ảnh)
+ 3. khung đầu + chuỗi pose -> image-to-video có pose / control guidance
+ 4. (tuỳ chọn) video-to-video để làm mịn, giữ nhất quán danh tính và logo
+Kiểm tra từng bước: màu và logo của garment giữ nguyên, không có flicker giữa các khung.`;
+}
+
+/* ---------- navigation and change flow ---------- */
+function setView(v){
+  S.view=v;
+  ['image','video','projects','history','settings'].forEach(k=>$('v-'+k).hidden=k!==v);
+  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.view===v)));
+  if(v==='projects'){$('projName').value=S.projectName;loadProjects().then(renderProjects)}
+  if(v==='history')renderHist();
+  if(v==='settings')renderSettings();
+  renderRight();window.scrollTo(0,0);
+  try{history.replaceState(null,'','#'+v)}catch(e){}
+}
+let raf=0;
+function afterChange(forms){
+  refreshPrompts();
+  if(forms){renderLists();renderFrames();syncForms()}
+  else{$('prompt').value=S.prompt;$('vprompt').value=S.vprompt}
+  clearTimeout(raf);raf=setTimeout(renderRight,60);
+}
+
+function wire(){
+  document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+  document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>setView(b.dataset.goto));
+  document.querySelectorAll('[data-mode]').forEach(sg=>sg.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.modes[sg.dataset.mode]=b.dataset.v;afterChange(true)}));
+  $('ratio').onchange=e=>{S.ratio=e.target.value;afterChange(true)};
+  $('count').onchange=e=>{S.count=+e.target.value;afterChange(true)};
+  $('seed').oninput=e=>{S.seed=e.target.value.replace(/\D/g,'');afterChange()};
+  $('custom').oninput=e=>{S.custom=e.target.value;afterChange()};
+  $('negExtra').oninput=e=>{S.negExtra=e.target.value;renderRight()};
+  $('vnegExtra').oninput=e=>{S.vnegExtra=e.target.value;renderRight()};
+  $('prompt').oninput=e=>{S.prompt=e.target.value;S.pDirty=true;syncForms();renderRight()};
+  $('vprompt').oninput=e=>{S.vprompt=e.target.value;S.vpDirty=true;syncForms();renderRight()};
+  $('pReset').onclick=()=>{S.pDirty=false;afterChange(true)};
+  $('vpReset').onclick=()=>{S.vpDirty=false;afterChange(true)};
+  $('prov').onchange=e=>{S.prov=e.target.value;afterChange(true)};
+  $('vprov').onchange=e=>{S.vprov=e.target.value;afterChange(true)};
+  const vs=(id,k,num)=>$(id).addEventListener('input',e=>{let x=e.target.value;if(num)x=Math.max(+e.target.min,Math.min(+e.target.max,+x||+e.target.min));S.vs[k]=x;afterChange(true)});
+  vs('vRatio','ratio');vs('vDur','dur',true);vs('vRes','res');vs('vQual','qual');vs('vCam','cam');vs('vInt','int',true);vs('vBg','bg');vs('vLight','light');
+  $('btnGar').onclick=analyzeGarment;$('btnMotion').onclick=analyzeMotion;
+  $('btnGen').onclick=()=>enqueue('image');$('btnVGen').onclick=()=>enqueue('video');
+  $('btnMotionRm').onclick=()=>{if(S.motion)URL.revokeObjectURL(S.motion.url);S.motion=null;S.frames=[];S.moDone=false;Object.keys(S.mo).forEach(k=>S.mo[k]='');$('motionVid').removeAttribute('src');afterChange(true)};
+  $('btnPickOut').onclick=()=>{renderPick();const b=$('pickOut');b.hidden=!b.hidden;if(!b.hidden&&!b.children.length)toast('Chưa có ảnh nào được gắn kết quả ở Image Studio.',true)};
+  $('btnUseModel').onclick=()=>{S.vmodel=S.model;afterChange(true)};
+  $('btnSave').onclick=saveProject;
+  $('btnNew').onclick=()=>{revokeAll();Object.assign(S,{gar:[],model:null,bgref:null,vmodel:null,motion:null,frames:[],projectId:null,projectName:'Dự án chưa đặt tên',prompt:'',vprompt:'',pDirty:false,vpDirty:false,custom:'',moDone:false});S.spec=Object.fromEntries(SPEC.map(s=>[s[0],'']));Object.keys(S.mo).forEach(k=>S.mo[k]='');$('projName').value=S.projectName;afterChange(true);toast('Đã tạo dự án mới')};
+  $('btnWipe').onclick=async()=>{await store.clear();S.jobs=[];S.outputs=[];S.projects=[];renderJobs();renderProjects();$('nProj').textContent='';$('stWipe').textContent='Đã xoá dự án, job và kết quả đã lưu.';renderRight()};
+  window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['image','video','projects','history','settings'].includes(h)&&h!==S.view)setView(h)});
+}
+
+/* ---------- boot ---------- */
+async function boot(){
+  buildForms();setupDrops();wire();
+  refreshPrompts();renderLists();syncForms();renderJobs();renderRight();renderFrames();
+  const h=location.hash.slice(1);if(['image','video','projects','history','settings'].includes(h))setView(h);
+  await idbOpen();paintStore();
+  try{
+    const [jobs,outs]=await Promise.all([store.all('jobs'),store.all('outputs')]);
+    S.jobs=jobs.sort((a,b)=>b.created-a.created);S.outputs=outs.sort((a,b)=>b.created-a.created).map(bytesToBlobUrl);
+    await loadProjects();
+  }catch(e){}
+  renderJobs();renderRight();
+  try{
+    const c=window.claude&&window.claude.use?window.claude:null;
+    if(c){
+      c.use('downloads').then(d=>{CAP.downloads=d}).catch(()=>{});
+      const s=await c.use('sample');
+      CAP.sample=s;if(s){try{CAP.limits=await s.limits()}catch(e){}}
+    }
+  }catch(e){}
+  $('dotClaude').className='dot '+(CAP.sample?'on':'off');
+  $('txtClaude').textContent=CAP.sample?'Claude: sẵn sàng':'Claude: không khả dụng';
+  if(CAP.sample&&!(CAP.limits&&CAP.limits.images)){$('txtClaude').textContent='Claude: có, không gửi được ảnh';CAP.sample=null}
+  renderLists();syncForms();
+}
+boot();
+})();
+</script>
