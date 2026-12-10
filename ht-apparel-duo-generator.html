@@ -203,6 +203,8 @@ canvas#cv.drag{cursor:grabbing}
         <span class="lbl">3. Làm mượt viền</span>
         <div class="row"><label for="edEr">Co viền</label><input type="range" id="edEr" min="0" max="6" value="1"><output id="oEr">1</output></div>
         <div class="row"><label for="edFe">Làm mềm</label><input type="range" id="edFe" min="0" max="5" value="1"><output id="oFe">1</output></div>
+        <label class="chk"><input type="checkbox" id="edRf" checked> Làm mượt viền &amp; khử viền màu (bỏ răng cưa, viền đen/xám)</label>
+        <div class="row"><label for="edRs">Độ mượt viền</label><input type="range" id="edRs" min="1" max="5" value="2"><output id="oRs">2</output></div>
         <div class="status" id="edMsg" role="status"></div>
         <div class="inline"><button class="btn sm" id="edUndo">Hoàn tác</button><button class="btn sm" id="edReset">Đặt lại</button></div>
         <div class="row"><label for="edZoom">Zoom</label><input type="range" id="edZoom" min="100" max="400" value="100"><output id="oEdZoom">100%</output></div>
@@ -429,13 +431,39 @@ function blurM(m,w,h,r){const t=new Float32Array(w*h),o=new Uint8Array(w*h),n=2*
   for(let x=0;x<w;x++){let s=0;for(let k=-r;k<=r;k++)s+=t[Math.min(h-1,Math.max(0,k))*w+x];
     for(let y=0;y<h;y++){o[y*w+x]=Math.round(s/n);s+=t[Math.min(h-1,y+r+1)*w+x]-t[Math.max(0,y-r)*w+x]}}
   return o}
+/* edge refine: drop specks / tiny holes, smooth the contour (blur + steepen), and later pull edge colours from inside the subject */
+function refineM(m,w,h,r){const N=w*h,o=Uint8Array.from(m),lab=new Uint8Array(N),st=new Int32Array(N),lim=Math.max(60,Math.round(N*.0004));
+  const run=(want,maxSize,setTo,skipBorder)=>{lab.fill(0);for(let s=0;s<N;s++){if(lab[s]||((o[s]>127)!==want))continue;
+    let a=0,c=0,border=false;st[a++]=s;lab[s]=1;
+    while(c<a){const i=st[c++],x=i%w,y=(i/w)|0;if(x===0||y===0||x===w-1||y===h-1)border=true;
+      if(x>0&&!lab[i-1]&&((o[i-1]>127)===want)){lab[i-1]=1;st[a++]=i-1}
+      if(x<w-1&&!lab[i+1]&&((o[i+1]>127)===want)){lab[i+1]=1;st[a++]=i+1}
+      if(y>0&&!lab[i-w]&&((o[i-w]>127)===want)){lab[i-w]=1;st[a++]=i-w}
+      if(y<h-1&&!lab[i+w]&&((o[i+w]>127)===want)){lab[i+w]=1;st[a++]=i+w}}
+    if(a<=maxSize&&!(skipBorder&&border))for(let k=0;k<a;k++)o[st[k]]=setTo}};
+  run(true,lim,0,false);run(false,Math.round(lim*.7),255,true);
+  let t=blurM(o,w,h,r);t=blurM(t,w,h,r);
+  for(let i=0;i<N;i++){let v=(t[i]/255-.5)/.18+.5;v=v<0?0:v>1?1:v;t[i]=Math.round(255*v*v*(3-2*v))}
+  return t}
+function decontam(fin,d,w,h){const N=w*h;let c=new Uint8Array(N);for(let i=0;i<N;i++)c[i]=fin[i]>=250?255:0;
+  for(let k=0;k<3;k++)c=erodeM(c,w,h);
+  const src=new Int32Array(N).fill(-1),dist=new Uint8Array(N),q=new Int32Array(N);let qh=0,qt=0;
+  for(let i=0;i<N;i++)if(c[i]){src[i]=i;q[qt++]=i}
+  while(qh<qt){const i=q[qh++];if(dist[i]>=12)continue;const x=i%w,y=(i/w)|0;
+    const nb=j=>{if(src[j]<0){src[j]=src[i];dist[j]=dist[i]+1;q[qt++]=j}};
+    if(x>0)nb(i-1);if(x<w-1)nb(i+1);if(y>0)nb(i-w);if(y<h-1)nb(i+w)}
+  const out=new Uint8ClampedArray(d);
+  for(let i=0;i<N;i++)if(!c[i]&&fin[i]>0&&src[i]>=0){const k=i*4,s=src[i]*4;out[k]=d[s];out[k+1]=d[s+1];out[k+2]=d[s+2]}
+  return out}
 function edCompose(){const{w,h,img}=ed;let m=ed.mask;const er=+$('edEr').value,fe=+$('edFe').value;
   if(er||fe){for(let k=0;k<er;k++)m=erodeM(m,w,h);if(fe)m=blurM(m,w,h,fe)}
+  if($('edRf').checked)m=refineM(m,w,h,+$('edRs').value);
   const a=img.data;for(let i=0;i<w*h;i++)a[i*4+3]=m[i];edCtx.putImageData(img,0,0);ed.final=m}
-['edEr','edFe'].forEach(id=>$(id).addEventListener('input',e=>{$('o'+id.slice(2)).textContent=e.target.value;if(ed)edCompose()}));
+['edEr','edFe','edRs'].forEach(id=>$(id).addEventListener('input',e=>{$('o'+id.slice(2)).textContent=e.target.value;if(ed)edCompose()}));
 $('edTol').addEventListener('input',e=>$('oTol').textContent=e.target.value);
 $('edBr').addEventListener('input',e=>$('oBr').textContent=e.target.value);
 $('edZoom').addEventListener('input',()=>{if(ed)edUpdZoom()});
+$('edRf').addEventListener('change',()=>{if(ed)edCompose()});
 $('edBg').addEventListener('change',e=>{$('edStage').className='mstage '+e.target.value});
 const d2=(i,r)=>{const b=ed.img.data,k=i*4,dr=b[k]-r[0],dg=b[k+1]-r[1],db=b[k+2]-r[2];return dr*dr+dg*dg+db*db};
 const thr=()=>{const t=+$('edTol').value;return 3*t*t};
@@ -490,7 +518,7 @@ edCv.addEventListener('pointermove',e=>{if(!stroke)return;const p=edPos(e),dx=p.
 $('edApply').onclick=()=>{if(!ed)return;edCompose();const{w,h,final,img}=ed;
   let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(final[y*w+x]>12){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
   if(x1<0){status('Chưa còn gì để giữ lại. Hãy hoàn tác hoặc đặt lại.','err');return}
-  const full=document.createElement('canvas');full.width=w;full.height=h;full.getContext('2d').putImageData(img,0,0);
+  const full=document.createElement('canvas');full.width=w;full.height=h;let outImg=img;if($('edRf').checked){outImg=new ImageData(decontam(final,img.data,w,h),w,h)}full.getContext('2d').putImageData(outImg,0,0);
   const tw=x1-x0+1,th=y1-y0+1,out=document.createElement('canvas');out.width=tw;out.height=th;out.getContext('2d').drawImage(full,x0,y0,tw,th,0,0,tw,th);
   setImg(edK,{orig:ed.src,src:out,w:tw,h:th,alpha:true});$('uc'+edK).hidden=true;
   setThumb(edK,thumbOf(imgs[edK]),'Đổi ảnh '+NAMES[edK].toLowerCase(),'Đã tách nền · '+tw+'×'+th);$('un'+edK).hidden=false;
