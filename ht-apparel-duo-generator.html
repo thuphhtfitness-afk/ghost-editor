@@ -144,8 +144,7 @@ canvas#cv.drag{cursor:grabbing}
         <div class="row"><label for="tSize">Cỡ chữ</label><input type="range" id="tSize" min="30" max="160" value="100"><output id="oTSize">100</output></div>
         <div data-t="edit" style="display:contents">
           <label class="lbl" for="sub">Nhãn nhỏ ở giữa phía trên</label><input type="text" id="sub" maxlength="30" placeholder="VD: 2026 F/W" autocomplete="off">
-          <label class="lbl" for="brand">Dòng thương hiệu phía dưới</label><input type="text" id="brand" maxlength="30" placeholder="VD: sugar crush" autocomplete="off">
-          <div class="row"><label for="bSize">Cỡ thương hiệu</label><input type="range" id="bSize" min="24" max="120" value="46"><output id="oBSize">46</output></div>
+          <div class="lbl">Logo HT Apparel nằm ở góc dưới trái. Đổi phiên bản, cỡ và vị trí ở mục Nền &amp; logo.</div>
         </div>
         <div data-t="card" style="display:contents">
           <div class="inline"><label class="lbl" for="dot">Màu sản phẩm (chấm tròn)</label><input type="color" id="dot" value="#6B7A2E" aria-label="Màu sản phẩm"></div>
@@ -176,12 +175,12 @@ canvas#cv.drag{cursor:grabbing}
       </section>
 
       <section class="card">
-        <h2><span class="step">5</span>Nền &amp; thương hiệu</h2>
+        <h2><span class="step">5</span>Nền &amp; logo</h2>
         <span class="lbl">Màu nền</span>
         <div class="swatches" id="bgSw"></div>
         <div class="inline"><span class="lbl">Tùy chọn</span><input type="color" id="bgPick" value="#E9E8E6" aria-label="Màu nền tùy chọn">
           <label class="chk"><input type="checkbox" id="tex" checked> Vân giấy nhẹ</label></div>
-        <div id="logoGrp" data-t="helen" style="display:contents">
+        <div id="logoGrp" data-t="helen edit" style="display:contents">
         <hr style="border:0;border-top:1px solid var(--line);width:100%;margin:2px 0">
         <label class="drop" id="dropLogo">
           <div class="ph" id="phLogo">H</div><img id="thLogo" alt="" hidden>
@@ -426,7 +425,7 @@ const NAMEDEF={helen:'HELEN TOP',card:'Olive Dress',edit:'Olive Dress'};
 const TXTDEF={card:{title:'Xoxo, Gossip Girl',tSize:104},edit:{title:'“xoxo,\ngossip girls ”',tSize:72}};
 const HINT={helen:'Hai model (trước / sau) trên nền vân, logo HT Apparel và tên sản phẩm in đậm.',
  card:'Model bên trái. Bên phải: chữ thư pháp, tên sản phẩm, chấm màu, ảnh 3D và 3 ô chi tiết có chú thích.',
- edit:'Model nhỏ bên trái, ảnh cận lớn bên phải, chữ thư pháp, nhãn mùa, tên sản phẩm và thương hiệu.'};
+ edit:'Model nhỏ bên trái, ảnh cận lớn bên phải, chữ thư pháp, nhãn mùa, tên sản phẩm và logo HT Apparel.'};
 const LAY={
  helen:()=>st.count===2?{A:{x:0,y:FY,w:600,h:st.H-FY,m:'helen'},B:{x:600,y:FY,w:600,h:st.H-FY,m:'helen'}}:{A:{x:200,y:FY,w:800,h:st.H-FY,m:'helen'}},
  card:()=>({A:{x:10,y:130,w:600,h:1050,m:'fig'},P:{x:610,y:312,w:560,h:452,m:'prod'},
@@ -481,8 +480,10 @@ drawT.edit=()=>{const L=LAY.edit();
   drawTitle(40,86,'left',430);
   {const t=(st.sub||'').trim(),[ox,oy]=off('sub');if(t){ctx.fillStyle=st.nCol;ctx.font="700 22px 'HT Manrope', Manrope, sans-serif";ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,600+ox,40+oy);const w=ctx.measureText(t).width;hit.sub={x:600+ox-w/2,y:40+oy-16,w,h:32}}else delete hit.sub}
   drawName(W-40,40,'right',360);
-  {const t=(st.brand||'').trim(),[ox,oy]=off('brand');if(t){ctx.fillStyle=st.nCol;ctx.font=`800 ${st.bSize}px 'HT Garamond', Garamond, serif`;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(t,40+ox,1146+oy);const w=ctx.measureText(t).width;hit.brand={x:40+ox,y:1146+oy-st.bSize*.6,w,h:st.bSize*1.2}}else delete hit.brand}
-  delete hit.dot;delete hit.caps;delete hit.logo};
+  {const mLW=300*st.lScale/100,mLH=70*st.lScale/100;
+    if(logo){const r=Math.min(mLW/logo.w,mLH/logo.h),lw=logo.w*r,lh=logo.h*r,lx=40+st.lx,ly=1146-lh/2+st.ly;ctx.drawImage(logo.src,lx,ly,lw,lh);hit.logo={x:lx,y:ly,w:lw,h:lh}}
+    else{const fs=44*st.lScale/100;ctx.fillStyle=st.nCol;ctx.font=`800 ${fs}px 'HT Manrope', Manrope, sans-serif`;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('HT APPAREL',40+st.lx,1146+st.ly);const w=ctx.measureText('HT APPAREL').width;hit.logo={x:40+st.lx,y:1146+st.ly-fs*.6,w,h:fs*1.2}}}
+  delete hit.dot;delete hit.caps;delete hit.brand};
 function readyCheck(){const text=(st.name||'').trim();let need='';
   if(st.tpl==='helen')need=!imgs.A?'Cần ảnh mặt trước':(st.count===2&&!imgs.B)?'Cần ảnh mặt sau':'';
   else if(st.tpl==='card')need=!imgs.A?'Cần ảnh model':!imgs.P?'Cần ảnh 3D sản phẩm':'';
@@ -494,14 +495,14 @@ function readyCheck(){const text=(st.name||'').trim();let need='';
 function syncControls(){$('nSize').value=st.nSize;$('oNSize').textContent=st.nSize;$('nCol').value=st.nCol;$('bgPick').value=st.bg;$('tex').checked=st.tex;
   $('ff').value=st.ff;$('it').checked=st.it;$('it').disabled=st.ff==='manrope';$('nCase').value=st.nCase;fillWeights();$('nW').value=st.nW;mark();syncPos();syncModelUI();
   $('name').value=st.name;$('title').value=st.title;$('tf').value=st.tf;$('tSize').value=st.tSize;$('oTSize').textContent=st.tSize;
-  $('sub').value=st.sub;$('brand').value=st.brand;$('bSize').value=st.bSize;$('oBSize').textContent=st.bSize;$('dot').value=st.dot;
+  $('sub').value=st.sub;$('dot').value=st.dot;
   [0,1,2].forEach(i=>{$('cap'+(i+1)).value=st.caps[i]});$('cnt').value=st.count;$('tpl').value=st.tpl}
 function showFor(){document.querySelectorAll('[data-t]').forEach(e=>e.classList.toggle('hid',!e.dataset.t.split(' ').includes(st.tpl)));
   const vis={helen:['A',...(st.count===2?['B']:[])],card:['A','P','D1','D2','D3'],edit:['A','B']}[st.tpl];
   KEYS.forEach(k=>{$('card'+k).classList.toggle('hid',!vis.includes(k));$('hn'+k).textContent=NAMES[k];if($('th'+k).hidden)$('t'+k).firstChild.textContent='Tải ảnh '+NAMES[k].toLowerCase()});
   let n=0;document.querySelectorAll('.controls .card:not(.hid) .step').forEach(e=>{e.textContent=++n});
   $('tplHint').textContent=HINT[st.tpl]}
-function setTpl(t){const old=st.tpl;if(st.name===NAMEDEF[old])st.name=NAMEDEF[t];st.tpl=t;Object.assign(st,TDEF[t]);if(TXTDEF[t])Object.assign(st,TXTDEF[t]);st.off={};Object.assign(NAMES,TN[t]);
+function setTpl(t){const old=st.tpl;if(st.name===NAMEDEF[old])st.name=NAMEDEF[t];st.tpl=t;Object.assign(st,TDEF[t]);if(TXTDEF[t])Object.assign(st,TXTDEF[t]);st.off={};['nx','ny','lx','ly'].forEach(k=>st[k]=0);Object.assign(NAMES,TN[t]);
   syncControls();showFor();render();
   Promise.all([loadAll(),document.fonts.load("60px 'HT Script'",'Xoxo gossip').catch(()=>{}),document.fonts.load("800 40px 'HT Garamond'",'sugar crush').catch(()=>{})]).then(()=>rq())}
 function resetAll(){const t=st.tpl;st.name=NAMEDEF[t];st.count=2;st.sub='2026 F/W';st.brand='sugar crush';st.bSize=46;st.dot='#6B7A2E';st.tf='script';st.caps=CAPDEF.slice();
@@ -511,8 +512,6 @@ $('title').addEventListener('input',e=>{st.title=e.target.value;rq()});
 $('tf').addEventListener('change',e=>{st.tf=e.target.value;rq()});
 $('tSize').addEventListener('input',e=>{st.tSize=+e.target.value;$('oTSize').textContent=e.target.value;rq()});
 $('sub').addEventListener('input',e=>{st.sub=e.target.value;rq()});
-$('brand').addEventListener('input',e=>{st.brand=e.target.value;rq()});
-$('bSize').addEventListener('input',e=>{st.bSize=+e.target.value;$('oBSize').textContent=e.target.value;rq()});
 $('dot').addEventListener('input',e=>{st.dot=e.target.value;rq()});
 [1,2,3].forEach(i=>$('cap'+i).addEventListener('input',e=>{st.caps[i-1]=e.target.value;rq()}));
 $('offReset').onclick=()=>{st.off={};rq()};
@@ -522,10 +521,10 @@ let drag=null;
 const toCanvas=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*st.H/r.height}};
 function pickKey(p){const L=LAY[st.tpl]();for(const k of[...ORD[st.tpl]].reverse()){const b=L[k];if(b&&p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h)return k}return null}
 const HITKEYS={logo:['lx','ly'],name:['nx','ny'],label:['sx','sy']};
-function hitTest(p){const pad=14;const ks=st.tpl==='helen'?['logo','name']:['title','name','sub','brand','caps','dot'];
+function hitTest(p){const pad=14;const ks=st.tpl==='helen'?['logo','name']:['title','name','sub','logo','caps','dot'];
   for(const k of ks){const b=hit[k];if(b&&p.x>=b.x-pad&&p.x<=b.x+b.w+pad&&p.y>=b.y-pad&&p.y<=b.y+b.h+pad)return k}return null}
 function moveText(part,dx,dy){
-  if(st.tpl!=='helen'){const o=st.off[part]||(st.off[part]=[0,0]);o[0]+=dx;o[1]+=dy;rq();return}
+  if(st.tpl!=='helen'&&part!=='logo'){const o=st.off[part]||(st.off[part]=[0,0]);o[0]+=dx;o[1]+=dy;rq();return}
   const[kx,ky]=HITKEYS[part];const lim=Object.fromEntries(PK.map(([k,a,b])=>[k,[a,b]]));
   st[kx]=Math.max(lim[kx][0],Math.min(lim[kx][1],Math.round(st[kx]+dx)));st[ky]=Math.max(lim[ky][0],Math.min(lim[ky][1],Math.round(st[ky]+dy)));syncPos();rq()}
 cv.addEventListener('pointerdown',e=>{const p=toCanvas(e);const hk=hitTest(p);if(hk){drag={text:hk,x:p.x,y:p.y};cv.setPointerCapture(e.pointerId);cv.classList.add('drag');return}
