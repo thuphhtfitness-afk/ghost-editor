@@ -1,0 +1,455 @@
+<title>Pantone outfit video</title>
+<meta name="claude:search" content="A vertical 9:16 video template maker for outfit reels: Pantone-style colour cards float on the wall above a clip. Add one or more videos, pick card colours from presets, type your own code and name, or drop in a swatch image, then render and download the finished video. The person in the clip is cut out automatically and drawn in front of the cards. Looks like a phone preview beside a swatch-book control panel.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool for making reels
+   IDEA a Pantone swatch book: every control is a chip, the preview is the phone it ends up on
+   PICTURE the live 9:16 preview canvas with the cards composited on the clip
+   COLOUR white ground, near-black ink, the first card's colour as the accent
+   TYPE Inter Tight throughout (the cards use the same face as the printed chips)
+   LAYOUT laptop: phone preview left, swatch panel right; phone: preview, transport, then panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--mute:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#e3e3e3,#2c2c2c);--panel:light-dark(#f6f6f5,#1b1b1b);--acc:#646b52}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",Helvetica,Arial,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+.lede{color:var(--mute);margin:0 0 22px;max-width:60ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:880px){.grid{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:start}.stage{position:sticky;top:16px}}
+.phone{position:relative;width:100%;max-width:420px;margin:0 auto;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#222;box-shadow:0 0 0 8px light-dark(#141414,#2a2a2a)}
+.phone canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.drop{position:absolute;inset:auto 14px 14px 14px;background:rgba(0,0,0,.62);color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;text-align:center}
+.phone.over{box-shadow:0 0 0 8px var(--acc)}
+.transport{display:flex;gap:10px;align-items:center;max-width:420px;margin:14px auto 0}
+.transport input[type=range]{flex:1}
+.time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute);white-space:nowrap}
+button,.btn{font:600 15px/1 "Inter Tight",Helvetica,Arial,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:11px 16px;min-height:44px;cursor:pointer}
+button:hover,.btn:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+.round{width:44px;padding:0;display:grid;place-items:center;flex:none}
+.panel{display:grid;gap:18px}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.sec h2{font-size:19px;margin:0 0 12px;letter-spacing:-.01em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.clips{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.clips li{display:flex;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px}
+.clips .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.clips .d{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.clips button{min-height:36px;padding:6px 10px;font-size:13px}
+.empty{color:var(--mute);font-size:15px;margin:0 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-bottom:12px}
+.chip{background:var(--bg);border-radius:6px;box-shadow:0 0 0 1px var(--line);padding:8px;display:grid;gap:8px}
+.chip .sw{height:96px;border-radius:2px;background-size:cover;background-position:center;position:relative}
+.chip .sw small{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:2px 6px;border-radius:6px}
+.chip label{font-size:13px;color:var(--mute);display:grid;gap:3px}
+.chip input,.chip select,.sec select{font:16px "Inter Tight",Helvetica,Arial,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.chip .two{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:end}
+.chip input[type=color]{height:42px;padding:3px}
+.chip .acts{display:flex;gap:6px;flex-wrap:wrap}
+.chip .acts button,.chip .acts .btn{min-height:36px;padding:7px 10px;font-size:13px}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px 20px}
+.sliders label{display:grid;gap:4px;font-size:14px}
+.sliders span{display:flex;justify-content:space-between}
+.sliders b{font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--acc);width:100%;min-height:28px}
+.tog{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-top:14px}
+.tog input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.status{font-size:14px;margin-top:8px;min-height:1.4em}
+.result video{width:100%;max-width:260px;border-radius:12px;margin-top:12px;display:block}
+input[type=file]{display:none}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap">
+  <h1>Pantone outfit video</h1>
+  <p class="lede">Thêm video, chọn màu cho thẻ Pantone trên tường, rồi xuất video dọc 9:16 để tải về.</p>
+  <div class="grid">
+    <div class="stage">
+      <div class="phone" id="phone">
+        <canvas id="cv" width="720" height="1280" aria-label="Xem trước video"></canvas>
+        <div class="drop" id="dropHint">Thả video vào đây hoặc bấm “Thêm video”</div>
+      </div>
+      <div class="transport">
+        <button class="round" id="playBtn" aria-label="Phát">▶</button>
+        <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Thời gian">
+        <span class="time" id="time">0:00 / 0:00</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <section class="sec">
+        <h2>Video</h2>
+        <ul class="clips" id="clips"></ul>
+        <p class="empty" id="clipsEmpty">Chưa có video. Các video sẽ được nối liền theo thứ tự trong danh sách.</p>
+        <div class="row">
+          <label class="btn" for="vidIn">+ Thêm video</label>
+          <input type="file" id="vidIn" accept="video/*" multiple>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2>Thẻ Pantone</h2>
+        <div class="cards" id="cards"></div>
+        <div class="row">
+          <button id="addCard">+ Thêm thẻ</button>
+          <button id="resetCards">Về mặc định</button>
+        </div>
+        <p class="note">Mã màu trong danh sách là màu hiển thị gần đúng trên màn hình. Có thể tự nhập mã, tên, màu hoặc tải ảnh thẻ của bạn.</p>
+      </section>
+
+      <section class="sec">
+        <h2>Bố cục</h2>
+        <div class="sliders">
+          <label><span>Cỡ thẻ <b id="vW"></b></span><input type="range" id="sW" min="18" max="42" step="1"></label>
+          <label><span>Vị trí dọc <b id="vY"></b></span><input type="range" id="sY" min="0" max="60" step="1"></label>
+          <label><span>Khoảng cách <b id="vG"></b></span><input type="range" id="sG" min="0" max="10" step="0.5"></label>
+          <label><span>Lệch ngang <b id="vX"></b></span><input type="range" id="sX" min="-30" max="30" step="1"></label>
+        </div>
+        <label class="tog"><input type="checkbox" id="shadow"> Đổ bóng nhẹ dưới thẻ</label>
+        <label class="tog"><input type="checkbox" id="occl"> <span>Người đè lên thẻ (tách layer người)<br><small class="note" id="occlNote">Tự tách người khỏi nền (MediaPipe, chạy ngay trong trình duyệt), người sẽ đè lên thẻ như video mẫu.</small></span></label>
+      </section>
+
+      <section class="sec result">
+        <h2>Xuất video</h2>
+        <div class="row">
+          <button class="primary" id="exportBtn" disabled>Xuất &amp; tải video</button>
+          <button id="cancelBtn" hidden>Huỷ</button>
+        </div>
+        <p class="note">Video được dựng trong trình duyệt theo thời gian thực (720×1280, 30 fps), giữ âm thanh gốc. Hãy để tab mở đến khi xong.</p>
+        <div class="bar"><i id="prog"></i></div>
+        <div class="status" id="status"></div>
+        <div id="out"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const W = 720, H = 1280;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const $ = id => document.getElementById(id);
+const PRESETS = [
+  {code:'17-0210 TCX', name:'Moss Green', hex:'#646b52'},
+  {code:'11-0601 TCX', name:'Bright White', hex:'#ebecf2'},
+  {code:'19-3911 TCX', name:'Black Beauty', hex:'#26262a'},
+  {code:'13-1023 TCX', name:'Peach Fuzz', hex:'#ffbe98'},
+  {code:'17-1230 TCX', name:'Mocha Mousse', hex:'#a47864'},
+  {code:'18-1750 TCX', name:'Viva Magenta', hex:'#bb2649'},
+  {code:'17-3938 TCX', name:'Very Peri', hex:'#6667ab'},
+  {code:'19-4052 TCX', name:'Classic Blue', hex:'#0f4c81'},
+  {code:'16-1546 TCX', name:'Living Coral', hex:'#ff6f61'},
+  {code:'13-0647 TCX', name:'Illuminating', hex:'#f5df4d'},
+  {code:'17-5104 TCX', name:'Ultimate Gray', hex:'#939597'},
+  {code:'18-1664 TCX', name:'Fiery Red', hex:'#ce2939'},
+  {code:'19-3923 TCX', name:'Navy Blazer', hex:'#282d3c'}
+];
+const DEF_CARDS = () => [{...PRESETS[0], brand:'PANTONE®', mode:'color'}, {...PRESETS[1], brand:'PANTONE®', mode:'color'}];
+const DEF_LAY = {w:31, y:9, g:3.5, x:0, shadow:false, occl:true};
+let cards = DEF_CARDS(), lay = {...DEF_LAY};
+try { const s = JSON.parse(localStorage.getItem('pantoneVid') || 'null'); if (s) { cards = s.cards.map(c => ({...c, mode: c.mode === 'color' ? 'color' : 'color'})); lay = {...DEF_LAY, ...s.lay}; } } catch (e) {}
+const save = () => { try { localStorage.setItem('pantoneVid', JSON.stringify({cards: cards.map(({img, ...c}) => c), lay})); } catch (e) {} };
+
+/* ---------- clips ---------- */
+let clips = [], cur = 0, playing = false, actx = null, aDest = null;
+function fmt(t){ t = Math.max(0, t || 0); return Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0'); }
+const total = () => clips.reduce((a, c) => a + (c.v.duration || 0), 0);
+const offset = i => clips.slice(0, i).reduce((a, c) => a + (c.v.duration || 0), 0);
+function ensureAudio(){
+  if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); aDest = actx.createMediaStreamDestination(); } catch (e) { actx = null; } }
+  if (actx && actx.state === 'suspended') actx.resume().catch(() => {});
+  if (actx) clips.forEach(c => { if (!c.src) { try { c.src = actx.createMediaElementSource(c.v); c.src.connect(actx.destination); c.src.connect(aDest); } catch (e) {} } });
+}
+function addFiles(files){
+  [...files].filter(f => f.type.startsWith('video/')).forEach(f => {
+    const v = document.createElement('video');
+    v.src = URL.createObjectURL(f); v.playsInline = true; v.preload = 'auto'; v.crossOrigin = 'anonymous';
+    const c = {v, name: f.name};
+    v.addEventListener('loadedmetadata', () => { renderClips(); updTime(); });
+    v.addEventListener('loadeddata', () => draw());
+    v.addEventListener('ended', () => next());
+    clips.push(c);
+  });
+  renderClips();
+}
+function next(){
+  if (cur < clips.length - 1) { clips[cur].v.pause(); cur++; clips[cur].v.currentTime = 0; if (playing) clips[cur].v.play().catch(() => {}); }
+  else { playing = false; $('playBtn').textContent = '▶'; if (rec) stopExport(true); }
+}
+function renderClips(){
+  const ul = $('clips'); ul.innerHTML = '';
+  $('clipsEmpty').hidden = clips.length > 0; $('dropHint').hidden = clips.length > 0;
+  $('exportBtn').disabled = clips.length === 0 || !!rec;
+  clips.forEach((c, i) => {
+    const li = document.createElement('li');
+    const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = (i + 1) + '. ' + c.name;
+    const d = document.createElement('span'); d.className = 'd'; d.textContent = fmt(c.v.duration);
+    li.append(nm, d);
+    [['↑', -1, 'Lên'], ['↓', 1, 'Xuống']].forEach(([t, dir, lab]) => {
+      const b = document.createElement('button'); b.textContent = t; b.setAttribute('aria-label', lab);
+      b.disabled = (i + dir < 0 || i + dir >= clips.length);
+      b.onclick = () => { stopAll(); [clips[i], clips[i + dir]] = [clips[i + dir], clips[i]]; cur = 0; renderClips(); draw(); };
+      li.append(b);
+    });
+    const x = document.createElement('button'); x.textContent = 'Xoá';
+    x.onclick = () => { stopAll(); URL.revokeObjectURL(c.v.src); clips.splice(i, 1); cur = 0; renderClips(); updTime(); draw(); };
+    li.append(x); ul.append(li);
+  });
+}
+function stopAll(){ clips.forEach(c => c.v.pause()); playing = false; $('playBtn').textContent = '▶'; }
+$('vidIn').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+const ph = $('phone');
+ph.addEventListener('dragover', e => { e.preventDefault(); ph.classList.add('over'); });
+ph.addEventListener('dragleave', () => ph.classList.remove('over'));
+ph.addEventListener('drop', e => { e.preventDefault(); ph.classList.remove('over'); addFiles(e.dataTransfer.files); });
+$('playBtn').onclick = () => {
+  if (!clips.length || rec) return;
+  ensureAudio();
+  if (playing) { stopAll(); return; }
+  if (cur === clips.length - 1 && clips[cur].v.ended) { cur = 0; clips[0].v.currentTime = 0; }
+  playing = true; $('playBtn').textContent = '❚❚'; clips[cur].v.play().catch(() => {});
+};
+$('seek').oninput = e => {
+  if (!clips.length || rec) return;
+  const t = e.target.value / 1000 * total(); let i = 0;
+  while (i < clips.length - 1 && t > offset(i + 1)) i++;
+  if (i !== cur) { clips[cur].v.pause(); cur = i; if (playing) clips[cur].v.play().catch(() => {}); }
+  clips[cur].v.currentTime = t - offset(i);
+};
+function updTime(){
+  const T = total(), t = clips.length ? offset(cur) + (clips[cur].v.currentTime || 0) : 0;
+  $('time').textContent = fmt(t) + ' / ' + fmt(T);
+  if (document.activeElement !== $('seek')) $('seek').value = T ? Math.round(t / T * 1000) : 0;
+  return {t, T};
+}
+
+/* ---------- segmentation: person layer over the cards ---------- */
+const MODEL_PARTS = ['model/model0.txt', 'model/model1.txt'];
+function b64(s){ const bin = atob(s.trim()); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+async function loadModel(base){
+  const parts = await Promise.all(MODEL_PARTS.map(p => fetch(base + p).then(r => { if (!r.ok) throw new Error('model ' + r.status); return r.text(); }).then(b64)));
+  const out = new Uint8Array(parts.reduce((a, b) => a + b.length, 0)); let o = 0;
+  parts.forEach(b => { out.set(b, o); o += b.length; });
+  return out;
+}
+const SW = 288, SH = 512;
+const segCv = document.createElement('canvas'); segCv.width = SW; segCv.height = SH; const sctx = segCv.getContext('2d', {willReadFrequently: true});
+const mCv = document.createElement('canvas'); mCv.width = SW; mCv.height = SH; const mctx = mCv.getContext('2d'); const mImg = mctx.createImageData(SW, SH);
+let seg = null, segState = 'off', mask = null, prevM = null, lastTs = 0;
+async function loadSeg(){
+  if (segState !== 'off') return;
+  segState = 'loading'; $('occlNote').textContent = 'Đang tải mô hình tách người (khoảng 26 MB, chỉ lần đầu)…';
+  try {
+    const base = new URL('.', document.baseURI).href;
+    const {FilesetResolver, ImageSegmenter} = await import(base + 'vision_bundle.mjs');
+    const fs = await FilesetResolver.forVisionTasks(base + 'wasm');
+    const model = await loadModel(base);
+    seg = await ImageSegmenter.createFromOptions(fs, {baseOptions: {modelAssetBuffer: model, delegate: 'CPU'},
+      runningMode: 'VIDEO', outputConfidenceMasks: true, outputCategoryMask: false});
+    segState = 'ready'; $('occlNote').textContent = 'Đã bật: người (cả tóc, quần áo) đè lên thẻ Pantone.';
+    draw();
+  } catch (e) { segFail(); }
+}
+function segFail(){ segState = 'fail'; seg = null; lay.occl = false; $('occl').checked = false; $('occl').disabled = true; $('occlNote').textContent = 'Không tải được bộ tách người ở chế độ xem này; thẻ sẽ nằm trên video.'; save(); }
+function segFrame(v){
+  if (!seg || v.readyState < 2) return;
+  sctx.clearRect(0, 0, SW, SH);
+  const s = Math.max(SW / v.videoWidth, SH / v.videoHeight), dw = v.videoWidth * s, dh = v.videoHeight * s;
+  sctx.drawImage(v, (SW - dw) / 2, (SH - dh) / 2, dw, dh);
+  let ts = Math.round(performance.now()); if (ts <= lastTs) ts = lastTs + 1; lastTs = ts;
+  try {
+    seg.segmentForVideo(segCv, ts, r => {
+      const bg = r.confidenceMasks[0].getAsFloat32Array(), d = mImg.data;
+      if (!prevM || prevM.length !== bg.length) prevM = new Float32Array(bg.length);
+      for (let i = 0; i < bg.length; i++) {
+        const p = 0.6 * (1 - bg[i]) + 0.4 * prevM[i]; prevM[i] = p;
+        const a = Math.min(1, Math.max(0, (p - 0.35) / 0.3));
+        d[i * 4 + 3] = a * 255;
+      }
+      mctx.putImageData(mImg, 0, 0); mask = mCv;
+    });
+  } catch (e) {}
+}
+
+/* ---------- drawing ---------- */
+const FONT = '"Inter Tight", Helvetica, Arial, sans-serif';
+function rr(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function cover(c, src, sw, sh){
+  const s = Math.max(W / sw, H / sh), dw = sw * s, dh = sh * s;
+  c.drawImage(src, (W - dw) / 2, (H - dh) / 2, dw, dh);
+}
+function drawScene(){
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#b98a5c'); g.addColorStop(1, '#8d6240');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H * .86);
+  for (let x = -4; x < W; x += 26) { ctx.fillStyle = 'rgba(40,20,5,.38)'; ctx.fillRect(x, 0, 7, H * .86); ctx.fillStyle = 'rgba(255,230,190,.12)'; ctx.fillRect(x + 8, 0, 3, H * .86); }
+  ctx.fillStyle = '#c9b49a'; ctx.fillRect(0, H * .86, W, H * .14);
+  ctx.strokeStyle = 'rgba(90,60,30,.25)'; ctx.lineWidth = 2;
+  for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.moveTo(i * 80 - 40, H); ctx.lineTo(i * 80 + 40, H * .86); ctx.stroke(); }
+  ctx.fillStyle = 'rgba(20,14,10,.5)'; ctx.beginPath(); ctx.ellipse(W / 2, H * .88, 150, 22, 0, 0, Math.PI * 2); ctx.fill();
+}
+function drawCard(c, x, y, w, card){
+  const h = w * 1.47, r = w * .03;
+  if (lay.shadow) { c.save(); c.shadowColor = 'rgba(0,0,0,.28)'; c.shadowBlur = w * .08; c.shadowOffsetY = w * .03; c.fillStyle = '#fff'; rr(c, x, y, w, h, r); c.fill(); c.restore(); }
+  if (card.mode === 'card' && card.img) {
+    c.save(); rr(c, x, y, w, h, r); c.clip();
+    const im = card.img, s = Math.max(w / im.width, h / im.height);
+    c.drawImage(im, x + (w - im.width * s) / 2, y + (h - im.height * s) / 2, im.width * s, im.height * s); c.restore(); return;
+  }
+  c.fillStyle = '#fff'; rr(c, x, y, w, h, r); c.fill();
+  const m = w * .03, sh = h * .62;
+  if (card.mode === 'swatch' && card.img) {
+    c.save(); c.beginPath(); c.rect(x + m, y + m, w - 2 * m, sh); c.clip();
+    const im = card.img, s = Math.max((w - 2 * m) / im.width, sh / im.height);
+    c.drawImage(im, x + m + (w - 2 * m - im.width * s) / 2, y + m + (sh - im.height * s) / 2, im.width * s, im.height * s); c.restore();
+  } else { c.fillStyle = card.hex; c.fillRect(x + m, y + m, w - 2 * m, sh); }
+  c.fillStyle = '#141414'; c.textBaseline = 'alphabetic';
+  const tx = x + w * .07; let ty = y + m + sh + w * .155;
+  c.font = '800 ' + (w * .1) + 'px ' + FONT; c.fillText(card.brand || '', tx, ty, w * .86);
+  c.font = '400 ' + (w * .092) + 'px ' + FONT; ty += w * .125; c.fillText(card.code || '', tx, ty, w * .86);
+  ty += w * .12; c.fillText(card.name || '', tx, ty, w * .86);
+}
+function drawCards(c){
+  const w = W * lay.w / 100, gap = W * lay.g / 100, n = cards.length;
+  const tot = n * w + (n - 1) * gap; let x = (W - tot) / 2 + W * lay.x / 100;
+  const y = H * lay.y / 100;
+  cards.forEach(cd => { drawCard(c, x, y, w, cd); x += w + gap; });
+}
+const pl = document.createElement('canvas'); pl.width = W; pl.height = H; const pc = pl.getContext('2d');
+function draw(){
+  const c = clips[cur], v = c && c.v;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  if (v && v.readyState >= 2) cover(ctx, v, v.videoWidth, v.videoHeight); else drawScene();
+  drawCards(ctx);
+  if (lay.occl && segState === 'ready' && mask && v && v.readyState >= 2) {
+    pc.globalCompositeOperation = 'copy'; pc.imageSmoothingQuality = 'high'; pc.filter = 'blur(1.5px)'; pc.drawImage(mask, 0, 0, W, H); pc.filter = 'none';
+    pc.globalCompositeOperation = 'source-in'; cover(pc, v, v.videoWidth, v.videoHeight);
+    ctx.drawImage(pl, 0, 0);
+  }
+}
+function loop(){
+  const c = clips[cur];
+  if (c && lay.occl && segState === 'ready') segFrame(c.v);
+  draw(); const {t, T} = updTime();
+  if (rec) { $('prog').style.width = (T ? t / T * 100 : 0) + '%'; }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- card editor ---------- */
+function setAcc(){ document.documentElement.style.setProperty('--acc', cards[0] && cards[0].mode === 'color' ? cards[0].hex : '#646b52'); }
+function renderCards(){
+  const box = $('cards'); box.innerHTML = '';
+  cards.forEach((cd, i) => {
+    const el = document.createElement('div'); el.className = 'chip';
+    const sw = document.createElement('div'); sw.className = 'sw';
+    if (cd.mode !== 'color' && cd.img) sw.style.backgroundImage = 'url("' + cd.img.src + '")'; else sw.style.background = cd.hex;
+    if (cd.mode !== 'color' && cd.img) { const sm = document.createElement('small'); sm.textContent = cd.mode === 'card' ? 'Ảnh cả thẻ' : 'Ảnh màu'; sw.append(sm); }
+    const pre = document.createElement('label'); pre.textContent = 'Màu có sẵn';
+    const sel = document.createElement('select'); sel.id = 'preset' + i;
+    sel.innerHTML = '<option value="">Tự chọn…</option>';
+    PRESETS.forEach((p, k) => { const o = document.createElement('option'); o.value = k; o.textContent = p.name + ' · ' + p.code; if (p.code === cd.code && p.hex === cd.hex) o.selected = true; sel.append(o); });
+    sel.onchange = () => { if (sel.value === '') return; const p = PRESETS[+sel.value]; Object.assign(cd, {code: p.code, name: p.name, hex: p.hex, mode: 'color', img: null}); upd(); };
+    pre.append(sel);
+    const two = document.createElement('div'); two.className = 'two';
+    const col = document.createElement('input'); col.type = 'color'; col.id = 'col' + i; col.value = cd.hex; col.setAttribute('aria-label', 'Màu');
+    col.oninput = () => { cd.hex = col.value; cd.mode = 'color'; sw.style.background = cd.hex; setAcc(); save(); };
+    col.onchange = upd;
+    const cl = document.createElement('label'); cl.textContent = 'Mã màu';
+    const ci = document.createElement('input'); ci.id = 'code' + i; ci.value = cd.code; ci.oninput = () => { cd.code = ci.value; save(); }; cl.append(ci);
+    two.append(col, cl);
+    const nl = document.createElement('label'); nl.textContent = 'Tên màu';
+    const ni = document.createElement('input'); ni.id = 'name' + i; ni.value = cd.name; ni.oninput = () => { cd.name = ni.value; save(); }; nl.append(ni);
+    const acts = document.createElement('div'); acts.className = 'acts';
+    [['swatch', 'Ảnh ô màu'], ['card', 'Ảnh cả thẻ']].forEach(([mode, lab]) => {
+      const l = document.createElement('label'); l.className = 'btn'; l.textContent = lab;
+      const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.id = 'img' + mode + i;
+      f.onchange = () => { const file = f.files[0]; if (!file) return; const im = new Image(); im.onload = () => { cd.img = im; cd.mode = mode; upd(); }; im.src = URL.createObjectURL(file); };
+      l.append(f); acts.append(l);
+    });
+    if (cards.length > 1) { const rm = document.createElement('button'); rm.textContent = 'Bỏ thẻ'; rm.onclick = () => { cards.splice(i, 1); upd(); }; acts.append(rm); }
+    el.append(sw, pre, two, nl, acts); box.append(el);
+  });
+  $('addCard').disabled = cards.length >= 3;
+  setAcc();
+}
+function upd(){ renderCards(); save(); draw(); }
+$('addCard').onclick = () => { if (cards.length < 3) { cards.push({...PRESETS[2], brand: 'PANTONE®', mode: 'color'}); if (cards.length === 3 && lay.w > 28) lay.w = 26; syncLay(); upd(); } };
+$('resetCards').onclick = () => { cards = DEF_CARDS(); lay = {...DEF_LAY}; syncLay(); upd(); };
+
+/* ---------- layout ---------- */
+const SL = [['sW', 'w', 'vW', v => v + '%'], ['sY', 'y', 'vY', v => v + '%'], ['sG', 'g', 'vG', v => v + '%'], ['sX', 'x', 'vX', v => (v > 0 ? '+' : '') + v + '%']];
+function syncLay(){ SL.forEach(([id, k, out, f]) => { $(id).value = lay[k]; $(out).textContent = f(lay[k]); }); $('shadow').checked = lay.shadow; $('occl').checked = lay.occl; }
+SL.forEach(([id, k, out, f]) => { $(id).oninput = e => { lay[k] = +e.target.value; $(out).textContent = f(lay[k]); save(); draw(); }; });
+$('shadow').onchange = e => { lay.shadow = e.target.checked; save(); draw(); };
+$('occl').onchange = e => { lay.occl = e.target.checked; save(); if (lay.occl) loadSeg(); draw(); };
+
+/* ---------- export ---------- */
+let rec = null, chunks = [], cancelled = false;
+function pickMime(){
+  const list = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+  return list.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+}
+$('exportBtn').onclick = async () => {
+  if (!clips.length || rec) return;
+  if (!window.MediaRecorder || !cv.captureStream) { $('status').textContent = 'Trình duyệt này không hỗ trợ ghi video. Hãy thử Chrome hoặc Edge trên máy tính.'; return; }
+  ensureAudio(); stopAll();
+  const mime = pickMime();
+  const stream = cv.captureStream(30);
+  if (aDest) aDest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+  chunks = []; cancelled = false;
+  try { rec = new MediaRecorder(stream, mime ? {mimeType: mime, videoBitsPerSecond: 8e6} : {videoBitsPerSecond: 8e6}); }
+  catch (e) { rec = null; $('status').textContent = 'Không khởi tạo được bộ ghi video.'; return; }
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => finish(mime || rec.mimeType);
+  $('out').innerHTML = ''; $('prog').style.width = '0%';
+  $('status').textContent = 'Đang dựng video… (' + fmt(total()) + ')';
+  $('exportBtn').disabled = true; $('cancelBtn').hidden = false;
+  cur = 0; clips.forEach(c => { c.v.currentTime = 0; });
+  await new Promise(r => setTimeout(r, 250));
+  rec.start(500); playing = true; $('playBtn').textContent = '❚❚';
+  clips[0].v.play().catch(() => { $('status').textContent = 'Trình duyệt chặn phát video; bấm Xuất lại.'; stopExport(false); });
+};
+$('cancelBtn').onclick = () => { cancelled = true; stopExport(false); };
+function stopExport(){ stopAll(); if (rec && rec.state !== 'inactive') rec.stop(); }
+async function finish(mime){
+  const r = rec; rec = null; $('cancelBtn').hidden = true; renderClips();
+  if (cancelled) { $('status').textContent = 'Đã huỷ.'; $('prog').style.width = '0%'; return; }
+  $('prog').style.width = '100%';
+  const ext = (mime || '').includes('mp4') ? 'mp4' : 'webm';
+  const blob = new Blob(chunks, {type: ext === 'mp4' ? 'video/mp4' : 'video/webm'});
+  const url = URL.createObjectURL(blob);
+  const v = document.createElement('video'); v.src = url; v.controls = true; v.playsInline = true;
+  $('out').innerHTML = ''; $('out').append(v);
+  const name = 'pantone-' + cards.map(c => (c.name || 'mau').toLowerCase().replace(/[^a-z0-9]+/g, '-')).join('_') + '.' + ext;
+  $('status').textContent = 'Xong · ' + (blob.size / 1048576).toFixed(1) + ' MB · ' + ext.toUpperCase();
+  const again = document.createElement('button'); again.className = 'primary'; again.textContent = 'Tải video (' + ext.toUpperCase() + ')'; again.style.marginTop = '12px';
+  again.onclick = () => offer(blob, name);
+  $('out').append(again);
+  offer(blob, name);
+}
+async function offer(blob, name){
+  let dl = null; try { dl = await window.claude?.use?.('downloads'); } catch (e) { dl = null; }
+  if (!dl) { $('status').textContent = 'Không tải trực tiếp được ở chế độ xem này. Bạn có thể phát video bên dưới; mở trang trong claude.ai để tải về.'; return; }
+  try { await dl.save({filename: name, data: blob}); $('status').textContent = 'Đã lưu ' + name; }
+  catch (e) {
+    const code = e && e.code;
+    $('status').textContent = code === 'declined' ? 'Bạn đã huỷ lưu. Bấm “Tải video” để thử lại.' : code === 'rate_limited' ? 'Đang có hộp thoại lưu khác, thử lại sau giây lát.' : 'Không lưu được: ' + ((e && e.message) || 'lỗi không rõ');
+  }
+}
+
+/* ---------- boot ---------- */
+syncLay(); renderCards(); renderClips();
+if (lay.occl) loadSeg();
+draw();
+if (document.fonts) document.fonts.load('800 30px "Inter Tight"').then(() => document.fonts.load('400 30px "Inter Tight"')).then(draw).catch(() => {});
+requestAnimationFrame(loop);
+}
+</script>
