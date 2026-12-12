@@ -195,6 +195,10 @@ function htpApprove(form) {
         'Approval Status': 'Approved',
         'Publish Status': 'Scheduled'
       }, 'chốt video');
+      if (form.template && t.has('Manual Notes')) {
+        const mn = String(t.rows[i][t.col('Manual Notes')] || '').replace(/(^|; )Template: [^;]*/g, '').replace(/^; /, '');
+        htpSetMaster_(i + 2, cid, { 'Manual Notes': (mn ? mn + '; ' : '') + 'Template: ' + form.template }, 'chốt video');
+      }
       const qid = 'Q' + Date.now().toString(36) + code;
       q.appendRow([qid, cid, form.brand || '', tg.platform, tg.account, fileId, tg.caption, form.at, 'Queued', '', '', '', '', htpNow_()]);
       out.push(cid);
@@ -205,7 +209,32 @@ function htpApprove(form) {
 
 /* ================= hàng đợi ================= */
 
+/**
+ * Phiếu chốt gửi từ artifact "Pantone outfit video" (Drive connector tạo file htp-ticket-*.json).
+ * Mỗi phiếu = 1 lần htpApprove; xong đổi tên thành htp-done-… (lỗi: htp-error-…).
+ */
+function htpPollTickets() {
+  const it = DriveApp.searchFiles("title contains 'htp-ticket-' and trashed = false");
+  let n = 0;
+  while (it.hasNext() && n < 10) {
+    const f = it.next(); n++;
+    const name = f.getName();
+    if (name.indexOf('htp-ticket-') !== 0) continue;
+    try {
+      const form = JSON.parse(f.getBlob().getDataAsString());
+      const r = htpApprove(form);
+      f.setName(name.replace('htp-ticket-', 'htp-done-'));
+      f.setDescription('Đã chốt ' + r.group + ': ' + r.contentIds.join(', ') + ' lúc ' + htpNow_());
+    } catch (e) {
+      f.setName(name.replace('htp-ticket-', 'htp-error-'));
+      f.setDescription(String(e.message || e).slice(0, 500));
+      htpLog_('(ticket)', 'TicketError', name, String(e.message || e).slice(0, 200), 'htpPollTickets');
+    }
+  }
+}
+
 function htpProcessQueue() {
+  try { htpPollTickets(); } catch (e) { Logger.log('tickets: ' + e); }
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(5000)) return;
   const started = Date.now();

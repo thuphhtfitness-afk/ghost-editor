@@ -1,23 +1,26 @@
 <title>Pantone outfit video</title>
-<meta name="claude:search" content="A vertical 9:16 video template maker for outfit reels: Pantone-style colour cards float on the wall above a clip. Add one or more videos, pick card colours from presets, type your own code and name, or drop in a swatch image, then render and download the finished video. The person in the clip is cut out automatically and drawn in front of the cards. Looks like a phone preview beside a swatch-book control panel.">
+<meta name="claude:search" content="A reel studio for vertical 9:16 videos: pick an edit template from a dropdown filtered by brand (Pantone colour cards with the person cut out in front, bold keyword captions, hook and call-to-action), add clips, render and download. A second tab approves the finished video, picks platforms, accounts, captions and a publish time and sends it to a Google Sheet content calendar queue. A third tab is a performance dashboard by content type, platform and brand, read from that Sheet.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&family=Playfair+Display:ital,wght@1,900&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday tool for making reels
+/* VOICE everyday tool for making reels, with a work dashboard tab
    IDEA a Pantone swatch book: every control is a chip, the preview is the phone it ends up on
-   PICTURE the live 9:16 preview canvas with the cards composited on the clip
-   COLOUR white ground, near-black ink, the first card's colour as the accent
-   TYPE Inter Tight throughout (the cards use the same face as the printed chips)
-   LAYOUT laptop: phone preview left, swatch panel right; phone: preview, transport, then panel */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--mute:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#e3e3e3,#2c2c2c);--panel:light-dark(#f6f6f5,#1b1b1b);--acc:#646b52}
+   PICTURE the live 9:16 preview canvas; on the dashboard, ranked bars of views per content type
+   COLOUR white ground, near-black ink, brand red #D3222A for data and actions, card colour as accent
+   TYPE Inter Tight throughout, Playfair Display 900 italic for keyword captions
+   LAYOUT laptop: phone preview left, panel right; phone: preview, transport, then panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--mute:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#e3e3e3,#2c2c2c);--panel:light-dark(#f6f6f5,#1b1b1b);--acc:#646b52;--red:light-dark(#D3222A,#ef4a50);--track:light-dark(#efe9e8,#2a2222)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",Helvetica,Arial,sans-serif;overflow-x:clip;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
-.lede{color:var(--mute);margin:0 0 22px;max-width:60ch}
+.lede{color:var(--mute);margin:0 0 18px;max-width:64ch}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:12px 6px;margin-right:14px;font-size:16px}
+.tabs button[aria-selected=true]{border-bottom-color:var(--red)}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 @media(min-width:880px){.grid{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:start}.stage{position:sticky;top:16px}}
 .phone{position:relative;width:100%;max-width:420px;margin:0 auto;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#222;box-shadow:0 0 0 8px light-dark(#141414,#2a2a2a)}
@@ -29,14 +32,19 @@ h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:
 .time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute);white-space:nowrap}
 button,.btn{font:600 15px/1 "Inter Tight",Helvetica,Arial,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:11px 16px;min-height:44px;cursor:pointer}
 button:hover,.btn:hover{border-color:var(--ink)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--red);color:#fff;border-color:var(--red)}
 button:disabled{opacity:.45;cursor:default}
 .round{width:44px;padding:0;display:grid;place-items:center;flex:none}
 .panel{display:grid;gap:18px}
 .sec{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
 .sec h2{font-size:19px;margin:0 0 12px;letter-spacing:-.01em}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.fields label,.fl{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input:not([type=range]):not([type=checkbox]):not([type=color]),select,textarea{font:16px "Inter Tight",Helvetica,Arial,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical;line-height:1.45}
 .clips{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
 .clips li{display:flex;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px}
 .clips .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
@@ -48,9 +56,8 @@ button:disabled{opacity:.45;cursor:default}
 .chip .sw{height:96px;border-radius:2px;background-size:cover;background-position:center;position:relative}
 .chip .sw small{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:2px 6px;border-radius:6px}
 .chip label{font-size:13px;color:var(--mute);display:grid;gap:3px}
-.chip input,.chip select,.sec select{font:16px "Inter Tight",Helvetica,Arial,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
 .chip .two{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:end}
-.chip input[type=color]{height:42px;padding:3px}
+.chip input[type=color]{height:42px;padding:3px;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 .chip .acts{display:flex;gap:6px;flex-wrap:wrap}
 .chip .acts button,.chip .acts .btn{min-height:36px;padding:7px 10px;font-size:13px}
 .sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px 20px}
@@ -63,15 +70,61 @@ input[type=range]{accent-color:var(--acc);width:100%;min-height:28px}
 .note{font-size:13px;color:var(--mute);margin:6px 0 0}
 .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:12px}
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
-.status{font-size:14px;margin-top:8px;min-height:1.4em}
+.status{font-size:14px;margin-top:8px;min-height:1.4em;white-space:pre-line}
+.status.err{color:var(--red)}
 .result video{width:100%;max-width:260px;border-radius:12px;margin-top:12px;display:block}
 input[type=file]{display:none}
+.pf{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px}
+.pf .hd{display:flex;gap:10px;align-items:center}
+.pf .hd input{width:20px;height:20px;accent-color:var(--red)}
+.pf .hd b{flex:1}
+.pf .hd select{width:auto}
+.pfs{display:grid;gap:10px;margin-top:12px}
+.cnt{font-size:13px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.hist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;font-size:14px}
+.hist li{display:flex;gap:8px;justify-content:space-between;border-top:1px solid var(--line);padding-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:0 0 18px}
+.kpi{border-top:2px solid var(--ink);padding-top:8px}
+.kpi b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi span{font-size:13px;color:var(--mute)}
+.dhead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:16px}
+.dhead h2{font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.02em;margin:0;max-width:40ch}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:18px}
+.chart{display:grid;gap:4px}
+.crow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) max-content max-content;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.crow.h{border-top:0;color:var(--mute);font-size:13px;padding-bottom:0}
+.crow .nm{overflow-wrap:anywhere}
+.crow .trk{height:22px;position:relative}
+.crow .trk i{position:absolute;left:0;top:3px;bottom:3px;background:var(--red);border-radius:0 4px 4px 0;min-width:2px}
+.crow .trk i.q{background:color-mix(in srgb,var(--red) 30%,var(--bg))}
+.crow .v{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:4.5em}
+.crow:hover{background:var(--panel)}
+.tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:8px 10px;border-radius:8px;max-width:260px;line-height:1.4}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13px;border-top:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td a{color:inherit}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mute);margin:6px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--red);vertical-align:-1px;margin-right:5px}
+.legend i.q{background:color-mix(in srgb,var(--red) 30%,var(--bg))}
+details summary{cursor:pointer;font-size:14px;color:var(--mute)}
+@media(max-width:600px){.crow{grid-template-columns:minmax(0,7em) minmax(0,1fr) max-content}.crow .er{display:none}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 
 <div class="wrap">
-  <h1>Pantone outfit video</h1>
-  <p class="lede">Thêm video, chọn màu cho thẻ Pantone trên tường, rồi xuất video dọc 9:16 để tải về.</p>
+  <h1>Dựng, chốt &amp; đo video</h1>
+  <p class="lede">Chọn template, dựng video dọc 9:16 rồi tải về. Chốt video để gửi vào lịch đăng của Master Content Tracker, sau đó xem hiệu quả theo từng loại content.</p>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="t-edit" aria-selected="true" data-p="p-edit">1 · Dựng video</button>
+    <button role="tab" id="t-pub" aria-selected="false" data-p="p-pub">2 · Chốt &amp; đăng</button>
+    <button role="tab" id="t-dash" aria-selected="false" data-p="p-dash">3 · Hiệu quả</button>
+  </nav>
+
+  <!-- ============ 1. EDIT ============ -->
+  <section id="p-edit" role="tabpanel">
   <div class="grid">
     <div class="stage">
       <div class="phone" id="phone">
@@ -87,6 +140,15 @@ input[type=file]{display:none}
 
     <div class="panel">
       <section class="sec">
+        <h2>Template</h2>
+        <div class="fields">
+          <label>Lọc theo brand<select id="tplBrand"><option value="">Tất cả</option><option>HTA</option><option>HPF</option></select></label>
+          <label>Template edit<select id="tplSel"></select></label>
+        </div>
+        <p class="note" id="tplNote"></p>
+      </section>
+
+      <section class="sec">
         <h2>Video</h2>
         <ul class="clips" id="clips"></ul>
         <p class="empty" id="clipsEmpty">Chưa có video. Các video sẽ được nối liền theo thứ tự trong danh sách.</p>
@@ -96,7 +158,7 @@ input[type=file]{display:none}
         </div>
       </section>
 
-      <section class="sec">
+      <section class="sec" data-tpl="pantone">
         <h2>Thẻ Pantone</h2>
         <div class="cards" id="cards"></div>
         <div class="row">
@@ -106,8 +168,8 @@ input[type=file]{display:none}
         <p class="note">Mã màu trong danh sách là màu hiển thị gần đúng trên màn hình. Có thể tự nhập mã, tên, màu hoặc tải ảnh thẻ của bạn.</p>
       </section>
 
-      <section class="sec">
-        <h2>Bố cục</h2>
+      <section class="sec" data-tpl="pantone">
+        <h2>Bố cục thẻ</h2>
         <div class="sliders">
           <label><span>Cỡ thẻ <b id="vW"></b></span><input type="range" id="sW" min="18" max="42" step="1"></label>
           <label><span>Vị trí dọc <b id="vY"></b></span><input type="range" id="sY" min="0" max="60" step="1"></label>
@@ -118,8 +180,28 @@ input[type=file]{display:none}
         <label class="tog"><input type="checkbox" id="occl"> <span>Người đè lên thẻ (tách layer người)<br><small class="note" id="occlNote">Tự tách người khỏi nền (MediaPipe, chạy ngay trong trình duyệt), người sẽ đè lên thẻ như video mẫu.</small></span></label>
       </section>
 
+      <section class="sec" data-tpl="essay">
+        <h2>Chữ keyword</h2>
+        <label class="fl"><span>Mỗi dòng dạng <b>0:03-0:06 | câu</b>, từ khoá to đặt trong *dấu sao*</span>
+          <textarea id="essayTxt" spellcheck="false"></textarea></label>
+        <p class="note">Số trong *dấu sao* dùng chữ đứng đậm, chữ thường dùng serif nghiêng. Video được chỉnh màu nhẹ cho tương phản.</p>
+      </section>
+
+      <section class="sec" data-tpl="hook">
+        <h2>Hook &amp; CTA</h2>
+        <div class="fields">
+          <label>Câu hook (đầu video)<input id="hookTxt"></label>
+          <label>Hiện hook trong (giây)<input id="hookDur" type="number" min="1" max="15" step="0.5"></label>
+          <label>CTA (3 giây cuối)<input id="ctaTxt"></label>
+          <label>Dòng phụ CTA<input id="ctaSub"></label>
+        </div>
+      </section>
+
       <section class="sec result">
         <h2>Xuất video</h2>
+        <div class="fields" style="margin-bottom:12px">
+          <label>Chất lượng<select id="qual"><option value="8">Cao · 8 Mbps (tải về, rồi kéo lên Drive)</option><option value="2">Nhẹ · 2 Mbps (gửi thẳng lên Drive khi chốt, ≤ 16 MB)</option></select></label>
+        </div>
         <div class="row">
           <button class="primary" id="exportBtn" disabled>Xuất &amp; tải video</button>
           <button id="cancelBtn" hidden>Huỷ</button>
@@ -131,13 +213,136 @@ input[type=file]{display:none}
       </section>
     </div>
   </div>
-</div>
+  </section>
 
+  <!-- ============ 2. PUBLISH ============ -->
+  <section id="p-pub" role="tabpanel" hidden>
+  <div class="grid">
+    <div class="panel">
+      <section class="sec">
+        <h2>Video đã chốt</h2>
+        <div class="fields">
+          <label>Nguồn<select id="srcSel"><option value="export">Video vừa xuất ở bước 1</option><option value="link">Link Google Drive</option></select></label>
+          <label id="linkWrap" hidden>Link Drive của video<input id="driveLink" placeholder="https://drive.google.com/file/d/…"></label>
+        </div>
+        <p class="note" id="srcNote"></p>
+      </section>
+      <section class="sec">
+        <h2>Nội dung trong lịch</h2>
+        <div class="fields">
+          <label>Content<select id="grpSel"><option value="">+ Content mới</option></select></label>
+          <label>Giờ đăng (giờ VN)<input id="pubAt" type="datetime-local"></label>
+        </div>
+        <div class="fields" id="newWrap" style="margin-top:12px">
+          <label>Brand<select id="nBrand"><option>HPF</option><option>HTA</option><option>HFA</option><option>TLG</option><option>HFI</option></select></label>
+          <label>Tiêu đề<input id="nTitle"></label>
+          <label>Loại content (Pillar)<input id="nPillar" list="pillarList"><datalist id="pillarList"></datalist></label>
+        </div>
+        <p class="note" id="grpNote">Danh sách content lấy từ tab Master khi đã tải dữ liệu ở tab Hiệu quả.</p>
+      </section>
+    </div>
+    <div class="panel">
+      <section class="sec">
+        <h2>Đăng lên kênh nào</h2>
+        <div class="pfs" id="pfs"></div>
+        <div class="row" style="margin-top:12px"><button id="copyCap">Dùng caption đầu cho các kênh còn trống</button></div>
+      </section>
+      <section class="sec">
+        <h2>Gửi</h2>
+        <button class="go" id="sendBtn">Chốt &amp; gửi vào hàng đợi</button>
+        <div class="status" id="pubStatus"></div>
+        <p class="note">Phiếu chốt được lưu vào Google Drive của bạn. Apps Script của Master Content Tracker đọc phiếu mỗi 5 phút, ghi caption, giờ và trạng thái Approved vào Master, rồi tự đăng đúng giờ.</p>
+        <ul class="hist" id="hist"></ul>
+      </section>
+    </div>
+  </div>
+  </section>
+
+  <!-- ============ 3. DASHBOARD ============ -->
+  <section id="p-dash" role="tabpanel" hidden>
+    <div class="dhead">
+      <h2 id="dTitle">Hiệu quả theo loại content</h2>
+      <div class="row"><span class="note" id="dFresh"></span><button id="reload">Tải lại</button></div>
+    </div>
+    <div class="filters">
+      <label class="fl">Brand<select id="fBrand"><option value="">Tất cả</option></select></label>
+      <label class="fl">Platform<select id="fPlat"><option value="">Tất cả</option></select></label>
+      <label class="fl">Nhóm theo<select id="fBy"><option value="pillar">Content Pillar</option><option value="template">Template edit</option><option value="platform">Platform</option><option value="brand">Brand</option></select></label>
+      <label class="fl">Mốc số liệu<select id="fMs"><option value="72h">72 giờ</option><option value="168h">7 ngày</option><option value="24h">24 giờ</option><option value="latest">Mới nhất</option></select></label>
+      <label class="fl">Tháng đăng<select id="fMonth"><option value="">Tất cả</option></select></label>
+    </div>
+    <div class="status" id="dStatus"></div>
+    <div class="kpis" id="kpis"></div>
+    <section class="sec">
+      <div class="crow h"><span>Nhóm</span><span>Views trung vị mỗi bài</span><span class="v">Views</span><span class="v er">Tương tác</span></div>
+      <div class="chart" id="chart"></div>
+      <div class="legend"><span><i></i>≥ 3 bài</span><span><i class="q"></i>1–2 bài, chưa đủ để kết luận</span></div>
+      <p class="note">Tương tác = (thích + 2×bình luận + 4×chia sẻ + 2×lưu) ÷ views, trung bình mỗi bài.</p>
+    </section>
+    <section class="sec" style="margin-top:18px">
+      <h2>Bài tốt nhất trong bộ lọc</h2>
+      <div class="scroll"><table><thead><tr><th>Content</th><th>Nhóm</th><th>Platform</th><th style="text-align:right">Views</th><th style="text-align:right">Tương tác</th></tr></thead><tbody id="top"></tbody></table></div>
+    </section>
+    <details style="margin-top:18px"><summary>Nguồn dữ liệu</summary>
+      <div class="fields" style="margin-top:10px"><label>ID Google Sheet (Master Content Tracker)<input id="sheetId"></label></div>
+      <p class="note">Đọc tab Master và Metrics bằng kết nối Google Drive của chính bạn. Số liệu Metrics do Apps Script ghi ở các mốc 24h / 72h / 7 ngày.</p>
+    </details>
+  </section>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
 const W = 720, H = 1280;
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
+const RED = '#D3222A', INK = '#0E0E10';
+
+/* ---------- tabs ---------- */
+let dashLoaded = false;
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => { x.setAttribute('aria-selected', x === b); $(x.dataset.p).hidden = x !== b; });
+  if (b.id === 't-dash' && !dashLoaded) loadSheet(false);
+  if (b.id === 't-pub') srcInfo();
+});
+
+/* ---------- templates ---------- */
+const TPLS = [
+  {id:'pantone', name:'Pantone outfit', brand:'HTA', note:'Thẻ màu Pantone trên tường, người được tách ra đứng đè lên thẻ. Hợp video phối đồ.'},
+  {id:'essay', name:'Chữ đậm keyword (HT Essay)', brand:'HPF', note:'Câu ngắn chữ trắng đậm, từ khoá to kiểu serif nghiêng, màu phim nhẹ. Hợp video HLV nói kiến thức.'},
+  {id:'hook', name:'Hook + CTA', brand:'HPF', note:'Câu hook lớn ở đầu video, dải CTA đỏ ở 3 giây cuối.'},
+  {id:'plain', name:'Chỉ ghép clip', brand:'', note:'Nối các clip, không thêm đồ hoạ.'}
+];
+const DEF_TXT = {
+  essay: '0:00-0:03 | Mỗi ngày đi *8000* bước\n0:03-0:06 | có thật sự *giảm cân*?\n0:06-0:10 | Câu trả lời nằm ở *nhịp* bước chân',
+  hook: 'Tập 3 tháng không giảm cân? Lỗi nằm ở đây', hookDur: 4, cta: 'Đặt lịch tập thử miễn phí', ctaSub: 'HT Private Fitness · nhắn tin cho page'
+};
+let st = LS('htStudio') || {};
+let tpl = st.tpl || 'pantone', txt = {...DEF_TXT, ...(st.txt || {})};
+const saveSt = () => LS('htStudio', {tpl, txt, brand: $('tplBrand').value});
+$('tplBrand').value = st.brand || '';
+function renderTplSel(){
+  const b = $('tplBrand').value, list = TPLS.filter(t => !b || !t.brand || t.brand === b);
+  if (!list.some(t => t.id === tpl)) tpl = list[0].id;
+  $('tplSel').innerHTML = list.map(t => '<option value="' + t.id + '"' + (t.id === tpl ? ' selected' : '') + '>' + esc(t.name) + (t.brand ? ' · ' + t.brand : '') + '</option>').join('');
+  applyTpl();
+}
+function applyTpl(){
+  const t = TPLS.find(x => x.id === tpl);
+  $('tplNote').textContent = t.note;
+  document.querySelectorAll('[data-tpl]').forEach(s => s.hidden = s.dataset.tpl !== tpl);
+  if (tpl === 'pantone' && lay.occl) loadSeg();
+  saveSt(); draw();
+}
+$('tplBrand').onchange = renderTplSel;
+$('tplSel').onchange = e => { tpl = e.target.value; applyTpl(); };
+$('essayTxt').value = txt.essay; $('hookTxt').value = txt.hook; $('hookDur').value = txt.hookDur; $('ctaTxt').value = txt.cta; $('ctaSub').value = txt.ctaSub;
+[['essayTxt','essay'],['hookTxt','hook'],['hookDur','hookDur'],['ctaTxt','cta'],['ctaSub','ctaSub']].forEach(([id, k]) => $(id).oninput = e => { txt[k] = k === 'hookDur' ? +e.target.value || 4 : e.target.value; saveSt(); draw(); });
+
+/* ---------- Pantone cards ---------- */
 const PRESETS = [
   {code:'17-0210 TCX', name:'Moss Green', hex:'#646b52'},
   {code:'11-0601 TCX', name:'Bright White', hex:'#ebecf2'},
@@ -156,8 +361,8 @@ const PRESETS = [
 const DEF_CARDS = () => [{...PRESETS[0], brand:'PANTONE®', mode:'color'}, {...PRESETS[1], brand:'PANTONE®', mode:'color'}];
 const DEF_LAY = {w:31, y:9, g:3.5, x:0, shadow:false, occl:true};
 let cards = DEF_CARDS(), lay = {...DEF_LAY};
-try { const s = JSON.parse(localStorage.getItem('pantoneVid') || 'null'); if (s) { cards = s.cards.map(c => ({...c, mode: c.mode === 'color' ? 'color' : 'color'})); lay = {...DEF_LAY, ...s.lay}; } } catch (e) {}
-const save = () => { try { localStorage.setItem('pantoneVid', JSON.stringify({cards: cards.map(({img, ...c}) => c), lay})); } catch (e) {} };
+try { const s = LS('pantoneVid'); if (s) { cards = s.cards.map(c => ({...c, mode: 'color'})); lay = {...DEF_LAY, ...s.lay}; } } catch (e) {}
+const save = () => LS('pantoneVid', {cards: cards.map(({img, ...c}) => c), lay});
 
 /* ---------- clips ---------- */
 let clips = [], cur = 0, playing = false, actx = null, aDest = null;
@@ -183,7 +388,7 @@ function addFiles(files){
 }
 function next(){
   if (cur < clips.length - 1) { clips[cur].v.pause(); cur++; clips[cur].v.currentTime = 0; if (playing) clips[cur].v.play().catch(() => {}); }
-  else { playing = false; $('playBtn').textContent = '▶'; if (rec) stopExport(true); }
+  else { playing = false; $('playBtn').textContent = '▶'; if (rec) stopExport(); }
 }
 function renderClips(){
   const ul = $('clips'); ul.innerHTML = '';
@@ -272,8 +477,7 @@ function segFrame(v){
       if (!prevM || prevM.length !== bg.length) prevM = new Float32Array(bg.length);
       for (let i = 0; i < bg.length; i++) {
         const p = 0.6 * (1 - bg[i]) + 0.4 * prevM[i]; prevM[i] = p;
-        const a = Math.min(1, Math.max(0, (p - 0.35) / 0.3));
-        d[i * 4 + 3] = a * 255;
+        d[i * 4 + 3] = Math.min(1, Math.max(0, (p - 0.35) / 0.3)) * 255;
       }
       mctx.putImageData(mImg, 0, 0); mask = mCv;
     });
@@ -281,12 +485,9 @@ function segFrame(v){
 }
 
 /* ---------- drawing ---------- */
-const FONT = '"Inter Tight", Helvetica, Arial, sans-serif';
+const FONT = '"Inter Tight", Helvetica, Arial, sans-serif', SERIF = '"Playfair Display", Georgia, serif';
 function rr(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
-function cover(c, src, sw, sh){
-  const s = Math.max(W / sw, H / sh), dw = sw * s, dh = sh * s;
-  c.drawImage(src, (W - dw) / 2, (H - dh) / 2, dw, dh);
-}
+function cover(c, src, sw, sh){ const s = Math.max(W / sw, H / sh), dw = sw * s, dh = sh * s; c.drawImage(src, (W - dw) / 2, (H - dh) / 2, dw, dh); }
 function drawScene(){
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#b98a5c'); g.addColorStop(1, '#8d6240');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H * .86);
@@ -323,23 +524,75 @@ function drawCards(c){
   const y = H * lay.y / 100;
   cards.forEach(cd => { drawCard(c, x, y, w, cd); x += w + gap; });
 }
+function wrap(c, text, maxW){
+  const words = String(text).split(/\s+/).filter(Boolean), lines = []; let line = '';
+  words.forEach(w => { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
+  if (line) lines.push(line); return lines;
+}
+function parseLines(s){
+  return String(s || '').split('\n').map(l => {
+    const m = l.match(/^\s*(\d+):(\d{1,2}(?:\.\d+)?)\s*-\s*(\d+):(\d{1,2}(?:\.\d+)?)\s*\|\s*(.+)$/);
+    return m ? {a: +m[1] * 60 + +m[2], b: +m[3] * 60 + +m[4], text: m[5]} : null;
+  }).filter(Boolean);
+}
+function shadowOn(c){ c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 18; c.shadowOffsetY = 2; }
+function drawEssay(c, t){
+  const ln = parseLines(txt.essay).find(l => t >= l.a && t < l.b); if (!ln) return;
+  const small = ln.text.replace(/\*[^*]+\*/g, ' ').replace(/\s+/g, ' ').trim();
+  const keys = (ln.text.match(/\*([^*]+)\*/g) || []).map(k => k.slice(1, -1)).join(' ');
+  c.save(); shadowOn(c); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  let y = H * .66;
+  if (small) { c.font = '800 40px ' + FONT; wrap(c, small, W * .84).forEach(l => { c.fillText(l, W / 2, y); y += 50; }); y += 8; }
+  if (keys) {
+    const num = /\d/.test(keys); let size = 130;
+    const f = s => (num ? '900 ' + s + 'px ' + FONT : 'italic 900 ' + s + 'px ' + SERIF);
+    c.font = f(size); while (c.measureText(keys).width > W * .88 && size > 60) { size -= 6; c.font = f(size); }
+    y += size * .78; c.fillText(keys, W / 2, y);
+    c.shadowColor = 'transparent'; const kw = Math.min(c.measureText(keys).width, W * .88);
+    c.fillStyle = RED; c.fillRect(W / 2 - kw / 2, y + 16, kw, 10);
+  }
+  c.restore();
+}
+function drawHook(c, t, T){
+  c.save(); c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  if (txt.hook && t < (txt.hookDur || 4)) {
+    c.font = '800 52px ' + FONT; const lines = wrap(c, txt.hook, W * .76), lh = 62;
+    const bh = lines.length * lh + 56, by = H * .1;
+    c.fillStyle = '#fff'; rr(c, W * .07, by, W * .86, bh, 18); c.fill();
+    c.fillStyle = RED; c.fillRect(W * .07, by, 14, bh);
+    c.fillStyle = INK; lines.forEach((l, i) => c.fillText(l, W / 2 + 6, by + 34 + lh * (i + .75)));
+  }
+  if (txt.cta && T > 4 && T - t < 3) {
+    const by = H * .76, bh = txt.ctaSub ? 170 : 120;
+    c.fillStyle = RED; c.fillRect(0, by, W, bh);
+    c.fillStyle = '#fff'; c.font = '900 50px ' + FONT; c.fillText(txt.cta, W / 2, by + 74, W * .9);
+    if (txt.ctaSub) { c.font = '600 30px ' + FONT; c.fillText(txt.ctaSub, W / 2, by + 128, W * .9); }
+  }
+  c.restore();
+}
 const pl = document.createElement('canvas'); pl.width = W; pl.height = H; const pc = pl.getContext('2d');
 function draw(){
-  const c = clips[cur], v = c && c.v;
+  const c = clips[cur], v = c && c.v, ok = v && v.readyState >= 2;
+  const t = clips.length ? offset(cur) + (v.currentTime || 0) : 1, T = total();
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-  if (v && v.readyState >= 2) cover(ctx, v, v.videoWidth, v.videoHeight); else drawScene();
-  drawCards(ctx);
-  if (lay.occl && segState === 'ready' && mask && v && v.readyState >= 2) {
-    pc.globalCompositeOperation = 'copy'; pc.imageSmoothingQuality = 'high'; pc.filter = 'blur(1.5px)'; pc.drawImage(mask, 0, 0, W, H); pc.filter = 'none';
-    pc.globalCompositeOperation = 'source-in'; cover(pc, v, v.videoWidth, v.videoHeight);
-    ctx.drawImage(pl, 0, 0);
-  }
+  if (ok) { if (tpl === 'essay') ctx.filter = 'contrast(1.08) saturate(.82) brightness(.96)'; cover(ctx, v, v.videoWidth, v.videoHeight); ctx.filter = 'none'; }
+  else if (tpl === 'pantone') drawScene();
+  else { ctx.fillStyle = '#2a2a2a'; ctx.fillRect(0, 0, W, H); }
+  if (tpl === 'pantone') {
+    drawCards(ctx);
+    if (lay.occl && segState === 'ready' && mask && ok) {
+      pc.globalCompositeOperation = 'copy'; pc.imageSmoothingQuality = 'high'; pc.filter = 'blur(1.5px)'; pc.drawImage(mask, 0, 0, W, H); pc.filter = 'none';
+      pc.globalCompositeOperation = 'source-in'; cover(pc, v, v.videoWidth, v.videoHeight);
+      ctx.drawImage(pl, 0, 0);
+    }
+  } else if (tpl === 'essay') drawEssay(ctx, ok ? t : 1);
+  else if (tpl === 'hook') drawHook(ctx, ok ? t : 1, ok ? T : 0);
 }
 function loop(){
   const c = clips[cur];
-  if (c && lay.occl && segState === 'ready') segFrame(c.v);
+  if (c && tpl === 'pantone' && lay.occl && segState === 'ready') segFrame(c.v);
   draw(); const {t, T} = updTime();
-  if (rec) { $('prog').style.width = (T ? t / T * 100 : 0) + '%'; }
+  if (rec) $('prog').style.width = (T ? t / T * 100 : 0) + '%';
   requestAnimationFrame(loop);
 }
 
@@ -383,8 +636,6 @@ function renderCards(){
 function upd(){ renderCards(); save(); draw(); }
 $('addCard').onclick = () => { if (cards.length < 3) { cards.push({...PRESETS[2], brand: 'PANTONE®', mode: 'color'}); if (cards.length === 3 && lay.w > 28) lay.w = 26; syncLay(); upd(); } };
 $('resetCards').onclick = () => { cards = DEF_CARDS(); lay = {...DEF_LAY}; syncLay(); upd(); };
-
-/* ---------- layout ---------- */
 const SL = [['sW', 'w', 'vW', v => v + '%'], ['sY', 'y', 'vY', v => v + '%'], ['sG', 'g', 'vG', v => v + '%'], ['sX', 'x', 'vX', v => (v > 0 ? '+' : '') + v + '%']];
 function syncLay(){ SL.forEach(([id, k, out, f]) => { $(id).value = lay[k]; $(out).textContent = f(lay[k]); }); $('shadow').checked = lay.shadow; $('occl').checked = lay.occl; }
 SL.forEach(([id, k, out, f]) => { $(id).oninput = e => { lay[k] = +e.target.value; $(out).textContent = f(lay[k]); save(); draw(); }; });
@@ -392,7 +643,7 @@ $('shadow').onchange = e => { lay.shadow = e.target.checked; save(); draw(); };
 $('occl').onchange = e => { lay.occl = e.target.checked; save(); if (lay.occl) loadSeg(); draw(); };
 
 /* ---------- export ---------- */
-let rec = null, chunks = [], cancelled = false;
+let rec = null, chunks = [], cancelled = false, lastExport = null;
 function pickMime(){
   const list = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
   return list.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
@@ -401,11 +652,11 @@ $('exportBtn').onclick = async () => {
   if (!clips.length || rec) return;
   if (!window.MediaRecorder || !cv.captureStream) { $('status').textContent = 'Trình duyệt này không hỗ trợ ghi video. Hãy thử Chrome hoặc Edge trên máy tính.'; return; }
   ensureAudio(); stopAll();
-  const mime = pickMime();
+  const mime = pickMime(), bps = (+$('qual').value || 8) * 1e6;
   const stream = cv.captureStream(30);
   if (aDest) aDest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
   chunks = []; cancelled = false;
-  try { rec = new MediaRecorder(stream, mime ? {mimeType: mime, videoBitsPerSecond: 8e6} : {videoBitsPerSecond: 8e6}); }
+  try { rec = new MediaRecorder(stream, mime ? {mimeType: mime, videoBitsPerSecond: bps} : {videoBitsPerSecond: bps}); }
   catch (e) { rec = null; $('status').textContent = 'Không khởi tạo được bộ ghi video.'; return; }
   rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
   rec.onstop = () => finish(mime || rec.mimeType);
@@ -415,24 +666,29 @@ $('exportBtn').onclick = async () => {
   cur = 0; clips.forEach(c => { c.v.currentTime = 0; });
   await new Promise(r => setTimeout(r, 250));
   rec.start(500); playing = true; $('playBtn').textContent = '❚❚';
-  clips[0].v.play().catch(() => { $('status').textContent = 'Trình duyệt chặn phát video; bấm Xuất lại.'; stopExport(false); });
+  clips[0].v.play().catch(() => { $('status').textContent = 'Trình duyệt chặn phát video; bấm Xuất lại.'; stopExport(); });
 };
-$('cancelBtn').onclick = () => { cancelled = true; stopExport(false); };
+$('cancelBtn').onclick = () => { cancelled = true; stopExport(); };
 function stopExport(){ stopAll(); if (rec && rec.state !== 'inactive') rec.stop(); }
+function slug(s){ return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'video'; }
 async function finish(mime){
-  const r = rec; rec = null; $('cancelBtn').hidden = true; renderClips();
+  rec = null; $('cancelBtn').hidden = true; renderClips();
   if (cancelled) { $('status').textContent = 'Đã huỷ.'; $('prog').style.width = '0%'; return; }
   $('prog').style.width = '100%';
   const ext = (mime || '').includes('mp4') ? 'mp4' : 'webm';
   const blob = new Blob(chunks, {type: ext === 'mp4' ? 'video/mp4' : 'video/webm'});
-  const url = URL.createObjectURL(blob);
-  const v = document.createElement('video'); v.src = url; v.controls = true; v.playsInline = true;
+  const base = tpl === 'pantone' ? 'pantone-' + cards.map(c => slug(c.name)).join('_') : tpl + '-' + slug(tpl === 'hook' ? txt.hook : (parseLines(txt.essay)[0] || {}).text);
+  const name = base + '.' + ext;
+  lastExport = {blob, name, type: blob.type, tpl};
+  const v = document.createElement('video'); v.src = URL.createObjectURL(blob); v.controls = true; v.playsInline = true;
   $('out').innerHTML = ''; $('out').append(v);
-  const name = 'pantone-' + cards.map(c => (c.name || 'mau').toLowerCase().replace(/[^a-z0-9]+/g, '-')).join('_') + '.' + ext;
   $('status').textContent = 'Xong · ' + (blob.size / 1048576).toFixed(1) + ' MB · ' + ext.toUpperCase();
-  const again = document.createElement('button'); again.className = 'primary'; again.textContent = 'Tải video (' + ext.toUpperCase() + ')'; again.style.marginTop = '12px';
+  const row = document.createElement('div'); row.className = 'row'; row.style.marginTop = '12px';
+  const again = document.createElement('button'); again.className = 'primary'; again.textContent = 'Tải video (' + ext.toUpperCase() + ')';
   again.onclick = () => offer(blob, name);
-  $('out').append(again);
+  const toPub = document.createElement('button'); toPub.className = 'go'; toPub.textContent = 'Chốt video này →';
+  toPub.onclick = () => $('t-pub').click();
+  row.append(again, toPub); $('out').append(row);
   offer(blob, name);
 }
 async function offer(blob, name){
@@ -445,11 +701,215 @@ async function offer(blob, name){
   }
 }
 
+/* ---------- connector (Google Drive) ---------- */
+const GD = 'Google Drive', MAX_UP = 16 * 1024 * 1024;
+let mcpP = null;
+const mcp = () => (mcpP = mcpP || Promise.resolve(window.claude?.use?.('mcp')).catch(() => null));
+function errText(e){
+  const c = e && e.code;
+  return ({
+    server_not_connected: 'Google Drive chưa được kết nối. Vào claude.ai → Settings → Connectors để thêm.',
+    needs_reauth: 'Cần kết nối lại Google Drive trong claude.ai → Settings → Connectors.',
+    not_in_manifest: 'Bạn chưa cho phép trang này dùng Google Drive.',
+    approval_required: 'Cần bạn bấm cho phép Google Drive khi claude.ai hỏi.',
+    blocked_by_policy: 'Công cụ Google Drive này không dùng được ở đây.',
+    selection_required: 'Bạn có nhiều kết nối Google Drive, hãy chọn một khi claude.ai hỏi.',
+    server_unavailable: 'Google Drive đang không phản hồi, thử lại sau ít phút.',
+    response_too_large: 'File Sheet quá lớn để đọc qua kết nối.',
+    held_export: (e && e.message) || 'Kết nối không chạy được trên trang này.'
+  })[c] || ('Lỗi ' + (c || '') + ': ' + ((e && e.message) || '')).slice(0, 240);
+}
+function pickPayload(r){
+  let p = r && r.payload;
+  if (typeof p === 'string') { try { p = JSON.parse(p); } catch (e) {} }
+  return p;
+}
+
+/* ---------- 2. publish ---------- */
+const PFS = [['TikTok', 2200], ['Instagram', 2200], ['Facebook', 5000]];
+const ACCS = ['HPF', 'HTA', 'HFA', 'TLG', 'HFI'];
+let groups = [];
+let pub = LS('htPub') || {};
+const savePub = () => LS('htPub', pub);
+$('pfs').innerHTML = PFS.map(([p, lim]) => '<div class="pf"><div class="hd"><input type="checkbox" id="on_' + p + '" aria-label="Đăng ' + p + '"><b>' + p + '</b><select id="acc_' + p + '" aria-label="Tài khoản ' + p + '">' + ACCS.map(a => '<option>' + a + '</option>').join('') + '</select></div><textarea id="cap_' + p + '" placeholder="Caption ' + p + ', kèm hashtag"></textarea><div class="cnt" id="cnt_' + p + '"></div></div>').join('');
+PFS.forEach(([p, lim]) => {
+  const cap = $('cap_' + p), cnt = () => { $('cnt_' + p).textContent = cap.value.length + ' / ' + lim; $('cnt_' + p).style.color = cap.value.length > lim ? 'var(--red)' : ''; };
+  const d = (pub.pf || {})[p] || {}; $('on_' + p).checked = !!d.on; cap.value = d.cap || ''; if (d.acc) $('acc_' + p).value = d.acc;
+  [cap, $('on_' + p), $('acc_' + p)].forEach(el => el.addEventListener('input', () => { pub.pf = pub.pf || {}; pub.pf[p] = {on: $('on_' + p).checked, cap: cap.value, acc: $('acc_' + p).value}; savePub(); cnt(); }));
+  cnt();
+});
+$('copyCap').onclick = () => {
+  const src = PFS.map(x => x[0]).find(p => $('on_' + p).checked && $('cap_' + p).value.trim()); if (!src) return;
+  PFS.forEach(([p]) => { if ($('on_' + p).checked && !$('cap_' + p).value.trim()) { $('cap_' + p).value = $('cap_' + src).value; $('cap_' + p).dispatchEvent(new Event('input')); } });
+};
+function srcInfo(){
+  const link = $('srcSel').value === 'link';
+  $('linkWrap').hidden = !link;
+  if (link) { $('srcNote').textContent = 'Dán link file video trong Google Drive của bạn (cùng tài khoản với Sheet).'; return; }
+  if (!lastExport) { $('srcNote').textContent = 'Chưa có video xuất ở bước 1. Xuất video trước, hoặc chọn “Link Google Drive”.'; return; }
+  const mb = lastExport.blob.size / 1048576;
+  $('srcNote').textContent = lastExport.name + ' · ' + mb.toFixed(1) + ' MB' + (lastExport.blob.size > MAX_UP ? ' · lớn hơn 16 MB nên không gửi thẳng được: tải về, kéo lên Drive rồi dùng “Link Google Drive”, hoặc xuất lại ở chất lượng Nhẹ.' : ' · sẽ được tải lên Google Drive khi chốt.');
+}
+$('srcSel').onchange = srcInfo;
+function nowLocal(){ const d = new Date(); d.setDate(d.getDate() + 1); const p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T20:00'; }
+$('pubAt').value = pub.at || nowLocal();
+$('pubAt').oninput = () => { pub.at = $('pubAt').value; savePub(); };
+function renderGroups(){
+  const sel = $('grpSel'), v = sel.value;
+  sel.innerHTML = '<option value="">+ Content mới</option>' + groups.map(g => '<option value="' + esc(g.id) + '">' + esc((g.date + ' · ' + g.brand + ' · ' + g.title).slice(0, 80)) + '</option>').join('');
+  sel.value = groups.some(g => g.id === v) ? v : '';
+  $('grpNote').textContent = groups.length ? groups.length + ' content chưa air trong Master.' : 'Danh sách content lấy từ tab Master khi đã tải dữ liệu ở tab Hiệu quả.';
+  grpPick();
+}
+function grpPick(){
+  const g = groups.find(x => x.id === $('grpSel').value);
+  $('newWrap').hidden = !!g;
+  if (!g) return;
+  if (g.time && /^\d{4}-\d\d-\d\d \d\d:\d\d/.test(g.time)) $('pubAt').value = g.time.slice(0, 16).replace(' ', 'T');
+  else if (g.date) $('pubAt').value = g.date.slice(0, 10) + 'T20:00';
+  PFS.forEach(([p]) => { const info = g.platforms[p]; if (info) { $('on_' + p).checked = true; if (info.caption && !$('cap_' + p).value) $('cap_' + p).value = info.caption; } $('acc_' + p).value = (info && ACCS.includes(info.account)) ? info.account : (ACCS.includes(g.brand) ? g.brand : 'HPF'); $('cap_' + p).dispatchEvent(new Event('input')); });
+}
+$('grpSel').onchange = grpPick;
+function renderHist(){
+  $('hist').innerHTML = (pub.hist || []).slice(0, 6).map(h => '<li><span>' + esc(h.what) + '</span><span class="note" style="margin:0">' + esc(h.when) + '</span></li>').join('');
+}
+renderHist();
+function driveId(s){ const m = String(s).match(/[-\w]{25,}/); return m ? m[0] : ''; }
+function setPub(t, err){ $('pubStatus').textContent = t; $('pubStatus').className = 'status' + (err ? ' err' : ''); }
+$('sendBtn').onclick = async () => {
+  const g = groups.find(x => x.id === $('grpSel').value);
+  const at = $('pubAt').value.replace('T', ' ').slice(0, 16);
+  const targets = PFS.map(x => x[0]).filter(p => $('on_' + p).checked).map(p => ({platform: p, account: $('acc_' + p).value, caption: $('cap_' + p).value.trim()}));
+  const link = $('srcSel').value === 'link';
+  const bad = !targets.length ? 'Chưa chọn kênh nào.' : targets.some(t => !t.caption) ? 'Có kênh chưa có caption.' : !/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(at) ? 'Chọn giờ đăng.' :
+    (!g && !$('nTitle').value.trim()) ? 'Nhập tiêu đề cho content mới.' :
+    link ? (!driveId($('driveLink').value) ? 'Link Drive chưa đúng.' : '') : (!lastExport ? 'Chưa có video xuất ở bước 1.' : lastExport.blob.size > MAX_UP ? 'Video lớn hơn 16 MB: tải về, kéo lên Drive rồi dùng “Link Google Drive”.' : '');
+  if (bad) return setPub(bad, true);
+  const m = await mcp();
+  if (!m) return setPub('Chế độ xem này không dùng được kết nối Google Drive. Mở trang trong claude.ai.', true);
+  $('sendBtn').disabled = true;
+  try {
+    let fileId = link ? driveId($('driveLink').value) : '';
+    if (!link) {
+      const lt = await m.listTools().catch(() => ({}));
+      if (!lt.fileArgs) throw {code: 'nofile', message: 'Chế độ xem này không gửi được file video. Tải video về, kéo lên Drive rồi dùng “Link Google Drive”.'};
+      setPub('Đang tải video lên Google Drive…');
+      const r = await m.callTool(GD, 'create_file', {title: lastExport.name, contentMimeType: lastExport.type, disableConversionToGoogleType: true,
+        base64Content: {$file: {data: lastExport.blob, name: lastExport.name, type: lastExport.type}}}, {cache: false});
+      const p = pickPayload(r) || {}; fileId = p.id || (p.file && p.file.id) || driveId(JSON.stringify(p));
+      if (!fileId) throw {code: 'noid', message: 'Đã tải lên nhưng không đọc được ID file. Kiểm tra Drive rồi dùng “Link Google Drive”.'};
+    }
+    const tplName = (TPLS.find(t => t.id === (lastExport && !link ? lastExport.tpl : tpl)) || {}).name || '';
+    const form = {group: g ? g.id : '', brand: g ? g.brand : $('nBrand').value, title: g ? g.title : $('nTitle').value.trim(), pillar: g ? g.pillar : $('nPillar').value.trim(),
+      video: 'https://drive.google.com/file/d/' + fileId + '/view', at, template: tplName, targets, source: 'pantone-video-artifact'};
+    setPub('Đang gửi phiếu chốt…');
+    const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
+    await m.callTool(GD, 'create_file', {title: 'htp-ticket-' + stamp + '.json', textContent: JSON.stringify(form, null, 1), contentMimeType: 'application/json', disableConversionToGoogleType: true}, {cache: false});
+    const what = (g ? g.id : form.brand + ' · ' + form.title) + ' → ' + targets.map(t => t.platform + ' ' + t.account).join(', ') + ' · ' + at;
+    pub.hist = [{what, when: new Date().toLocaleString('vi-VN', {hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit'})}, ...(pub.hist || [])].slice(0, 20); savePub(); renderHist();
+    setPub('Đã gửi phiếu chốt. Trong vòng 5 phút Master sẽ có dòng Approved và hàng đợi đăng lúc ' + at + '.');
+  } catch (e) { setPub(e && e.code === 'nofile' || e && e.code === 'noid' ? e.message : 'Chưa gửi được (có thể một phần đã lưu vào Drive, hãy kiểm tra trước khi gửi lại). ' + errText(e), true); }
+  $('sendBtn').disabled = false;
+};
+srcInfo();
+
+/* ---------- 3. dashboard ---------- */
+const DEF_SHEET = '1yrcb6VWzaDT0PW3eCD8U4hakbouKyOi1AO12PCsFtXo';
+$('sheetId').value = LS('htSheet') || DEF_SHEET;
+$('sheetId').onchange = () => { LS('htSheet', driveId($('sheetId').value) || DEF_SHEET); loadSheet(true); };
+let DB = null;
+const num = v => { if (typeof v === 'number') return v; let s = String(v || '').replace(/%/g, '').trim(); if (!s) return NaN; if (/,\d+$/.test(s)) s = s.replace(/\./g, '').replace(',', '.'); else s = s.replace(/[.,](?=\d{3}\b)/g, ''); return Number(s); };
+const ymd = v => { if (v instanceof Date) { const p = n => String(n).padStart(2, '0'); return v.getFullYear() + '-' + p(v.getMonth() + 1) + '-' + p(v.getDate()) + ' ' + p(v.getHours()) + ':' + p(v.getMinutes()); } return String(v || ''); };
+async function loadSheet(fresh){
+  dashLoaded = true;
+  const m = await mcp();
+  const id = LS('htSheet') || DEF_SHEET;
+  if (!m) { $('dStatus').textContent = 'Chế độ xem này không đọc được Google Drive. Mở trang trong claude.ai để xem số liệu.'; return; }
+  if (!window.XLSX) { $('dStatus').textContent = 'Không tải được bộ đọc Excel.'; return; }
+  $('dStatus').className = 'status'; $('dStatus').textContent = 'Đang đọc Master Content Tracker…';
+  try {
+    const r = await m.callTool(GD, 'download_file_content', {fileId: id, exportMimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}, {cache: fresh ? {staleTime: 0, gcTime: 36e5, refresh: true} : {staleTime: 6e5, gcTime: 36e5}});
+    const p = pickPayload(r);
+    const b = typeof p === 'string' ? p : (p && (p.content || p.base64Content || p.data));
+    if (!b) throw {code: 'shape', message: 'Không đọc được nội dung file.'};
+    const wb = XLSX.read(b, {type: 'base64', cellDates: true});
+    const rows = n => wb.Sheets[n] ? XLSX.utils.sheet_to_json(wb.Sheets[n], {defval: '', raw: true}) : [];
+    DB = {master: rows('Master'), metrics: rows('Metrics'), at: (r.cache && r.cache.storedAt) || Date.now()};
+    if (!DB.master.length) throw {code: 'shape', message: 'File không có tab Master. Kiểm tra ID Sheet ở mục Nguồn dữ liệu.'};
+    buildGroups(); fillFilters(); renderDash();
+    $('dStatus').textContent = '';
+    $('dFresh').textContent = 'Cập nhật ' + new Date(DB.at).toLocaleString('vi-VN', {hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit'});
+  } catch (e) { $('dStatus').className = 'status err'; $('dStatus').textContent = e && e.code === 'shape' ? e.message : errText(e); }
+}
+$('reload').onclick = () => loadSheet(true);
+function buildGroups(){
+  const by = {};
+  DB.master.forEach(r => {
+    const g = r['Content Group ID']; if (!g) return;
+    const x = by[g] = by[g] || {id: g, date: ymd(r['Date']).slice(0, 10), brand: r['Brand'], title: r['Content Title'], pillar: r['Content Pillar'], time: '', platforms: {}, open: false};
+    x.platforms[r['Platform']] = {status: r['Publish Status'], caption: r['Caption / Copy'], account: r['Platform Account']};
+    if (r['Scheduled Publish Time']) x.time = ymd(r['Scheduled Publish Time']);
+    if (!/Aired|Cancelled/i.test(r['Publish Status'])) x.open = true;
+  });
+  groups = Object.values(by).filter(g => g.open).sort((a, b) => a.date < b.date ? -1 : 1);
+  const pills = [...new Set(DB.master.map(r => r['Content Pillar']).filter(Boolean))];
+  $('pillarList').innerHTML = pills.map(p => '<option value="' + esc(p) + '">').join('');
+  renderGroups();
+}
+function fillFilters(){
+  const opt = (id, vals) => { const s = $(id), v = s.value; s.innerHTML = s.options[0].outerHTML + vals.map(x => '<option>' + esc(x) + '</option>').join(''); s.value = vals.includes(v) ? v : ''; };
+  opt('fBrand', [...new Set(DB.master.map(r => r['Brand']).filter(Boolean))].sort());
+  opt('fPlat', [...new Set(DB.master.map(r => r['Platform']).filter(Boolean))].sort());
+  opt('fMonth', [...new Set(DB.master.map(r => ymd(r['Date']).slice(0, 7)).filter(x => /^\d{4}-\d\d$/.test(x)))].sort().reverse());
+}
+['fBrand', 'fPlat', 'fBy', 'fMs', 'fMonth'].forEach(id => $(id).onchange = renderDash);
+const median = a => { if (!a.length) return 0; const b = [...a].sort((x, y) => x - y), h = b.length >> 1; return b.length % 2 ? b[h] : (b[h - 1] + b[h]) / 2; };
+const fmtN = n => Math.round(n).toLocaleString('vi-VN');
+const pct = n => (n * 100).toLocaleString('vi-VN', {maximumFractionDigits: 1}) + '%';
+function renderDash(){
+  if (!DB) return;
+  const fb = $('fBrand').value, fp = $('fPlat').value, by = $('fBy').value, ms = $('fMs').value, fm = $('fMonth').value;
+  const meta = {};
+  DB.master.forEach(r => { const tm = String(r['Manual Notes'] || '').match(/Template: ([^;]+)/);
+    meta[r['Content ID']] = {brand: r['Brand'], platform: r['Platform'], pillar: r['Content Pillar'] || '(chưa gắn)', title: r['Content Title'], template: tm ? tm[1].trim() : '(chưa gắn template)', month: ymd(r['Date']).slice(0, 7), status: String(r['Publish Status'] || ''), url: r['Published Post URL']}; });
+  const pass = m => m && (!fb || m.brand === fb) && (!fp || m.platform === fp) && (!fm || m.month === fm);
+  const best = {};
+  DB.metrics.forEach(r => {
+    const cid = r['Content ID'], m = meta[cid]; if (!pass(m) || r['Error']) return;
+    const msr = String(r['Milestone'] || ''), t = ymd(r['Snapshot Time']);
+    if (ms !== 'latest' && msr !== ms) return;
+    if (best[cid] && best[cid].t >= t) return;
+    const views = num(r['Views']); if (!(views > 0)) return;
+    const e = (num(r['Likes']) || 0) + 2 * (num(r['Comments']) || 0) + 4 * (num(r['Shares']) || 0) + 2 * (num(r['Saves']) || 0);
+    best[cid] = {t, views, er: e / views};
+  });
+  const posts = Object.keys(best).map(cid => ({cid, ...meta[cid], ...best[cid]}));
+  const agg = {};
+  posts.forEach(p => { const k = p[by] || '(trống)'; (agg[k] = agg[k] || {k, v: [], e: []}); agg[k].v.push(p.views); agg[k].e.push(p.er); });
+  const list = Object.values(agg).map(a => ({k: a.k, n: a.v.length, med: median(a.v), er: a.e.reduce((x, y) => x + y, 0) / a.e.length})).sort((a, b) => b.med - a.med);
+  // KPIs
+  const scope = Object.values(meta).filter(pass);
+  const aired = scope.filter(m => /Aired/i.test(m.status)).length, missed = scope.filter(m => /Missed/i.test(m.status)).length, sched = scope.filter(m => !/Cancelled/i.test(m.status)).length;
+  const allMed = median(posts.map(p => p.views)), allEr = posts.length ? posts.reduce((a, p) => a + p.er, 0) / posts.length : 0;
+  $('kpis').innerHTML = [[fmtN(allMed), 'views trung vị / bài'], [posts.length ? pct(allEr) : '–', 'tương tác trung bình'], [posts.length, 'bài có số liệu ở mốc này'], [aired + ' / ' + sched, 'đã air / trong lịch'], [missed, 'bài missed']]
+    .map(([b, s]) => '<div class="kpi"><b>' + esc(b) + '</b><span>' + esc(s) + '</span></div>').join('');
+  const byName = {pillar: 'loại content', template: 'template', platform: 'platform', brand: 'brand'}[by];
+  $('dTitle').textContent = list.length ? (list[0].n >= 3 ? list[0].k + ' đang có views trung vị cao nhất theo ' + byName : 'Chưa đủ bài để kết luận ' + byName + ' nào tốt nhất') : 'Hiệu quả theo ' + byName;
+  const max = Math.max(1, ...list.map(x => x.med));
+  $('chart').innerHTML = list.length ? list.map((x, i) => '<div class="crow" data-i="' + i + '"><span class="nm">' + esc(x.k) + '</span><span class="trk"><i class="' + (x.n < 3 ? 'q' : '') + '" style="width:' + (x.med / max * 100).toFixed(1) + '%"></i></span><span class="v">' + fmtN(x.med) + '</span><span class="v er">' + pct(x.er) + '</span></div>').join('')
+    : '<p class="empty">Không có bài nào có số liệu ở mốc và bộ lọc này.</p>';
+  $('chart').querySelectorAll('.crow').forEach(el => {
+    const x = list[+el.dataset.i];
+    el.onmousemove = e => { const t = $('tip'); t.hidden = false; t.textContent = x.k + ' · ' + x.n + ' bài · views trung vị ' + fmtN(x.med) + ' · tương tác ' + pct(x.er); t.style.left = Math.min(e.clientX + 14, innerWidth - 270) + 'px'; t.style.top = (e.clientY + 14) + 'px'; };
+    el.onmouseleave = () => { $('tip').hidden = true; };
+  });
+  $('top').innerHTML = posts.sort((a, b) => b.views - a.views).slice(0, 8).map(p => '<tr><td>' + (String(p.url).startsWith('https://') ? '<a href="' + esc(p.url) + '">' + esc(p.title || p.cid) + '</a>' : esc(p.title || p.cid)) + '<br><span class="note">' + esc(p.cid) + '</span></td><td>' + esc(p[by]) + '</td><td>' + esc(p.platform) + '</td><td class="n">' + fmtN(p.views) + '</td><td class="n">' + pct(p.er) + '</td></tr>').join('') || '<tr><td colspan="5" class="note">Chưa có dữ liệu.</td></tr>';
+}
+
 /* ---------- boot ---------- */
-syncLay(); renderCards(); renderClips();
-if (lay.occl) loadSeg();
+syncLay(); renderCards(); renderClips(); renderTplSel();
 draw();
-if (document.fonts) document.fonts.load('800 30px "Inter Tight"').then(() => document.fonts.load('400 30px "Inter Tight"')).then(draw).catch(() => {});
+if (document.fonts) Promise.all(['800 30px "Inter Tight"', '400 30px "Inter Tight"', '900 30px "Inter Tight"', 'italic 900 30px "Playfair Display"'].map(f => document.fonts.load(f))).then(draw).catch(() => {});
 requestAnimationFrame(loop);
 }
 </script>
