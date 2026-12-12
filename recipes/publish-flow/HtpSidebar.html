@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<style>
+  body{font:13px/1.4 Arial,sans-serif;color:#0E0E10;margin:12px}
+  h3{margin:0 0 10px;color:#D3222A}
+  label{display:block;font-weight:bold;margin:10px 0 3px}
+  input,select,textarea{width:100%;box-sizing:border-box;padding:6px;border:1px solid #ccc;border-radius:4px;font:inherit}
+  textarea{min-height:90px}
+  .pf{border:1px solid #e3e3e3;border-radius:6px;padding:8px;margin-top:8px}
+  .pf>div{display:flex;gap:6px;align-items:center}
+  .pf input[type=checkbox]{width:auto}
+  .muted{color:#777;font-size:12px}
+  button{background:#D3222A;color:#fff;border:0;border-radius:4px;padding:9px 14px;font-weight:bold;width:100%;margin-top:12px;cursor:pointer}
+  button.sec{background:#fff;color:#0E0E10;border:1px solid #ccc;width:auto;margin:6px 0 0;padding:4px 8px}
+  #msg{margin-top:10px;white-space:pre-wrap}
+  .err{color:#A8161E}.ok{color:#1a7f37}
+  #new{display:none}
+</style>
+</head>
+<body>
+<h3>Chốt video</h3>
+
+<label>Content trong lịch</label>
+<select id="group" onchange="pick()"></select>
+<div id="new">
+  <label>Brand</label><input id="brand" placeholder="HPF / HTA / HFA / TLG / HFI">
+  <label>Tiêu đề</label><input id="title">
+  <label>Loại content (Pillar)</label><input id="pillar" list="pillars"><datalist id="pillars"></datalist>
+</div>
+
+<label>Link video đã chốt (Google Drive)</label>
+<input id="video" placeholder="https://drive.google.com/file/d/…">
+
+<label>Giờ đăng (giờ VN)</label>
+<input id="at" placeholder="2026-12-15 20:00">
+
+<label>Đăng lên kênh nào</label>
+<div id="pfs"></div>
+<button class="sec" onclick="copyCap()">Copy caption kênh đầu sang các kênh khác</button>
+
+<button id="go" onclick="submit()">Chốt &amp; lên lịch</button>
+<div id="msg"></div>
+
+<script>
+const PFS = ['TikTok','Instagram','Facebook'];
+let D = null;
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function render(){
+  el('group').innerHTML = '<option value="">+ Content mới (chưa có trong lịch)</option>' +
+    D.groups.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.date+' · '+g.brand+' · '+g.title).slice(0,90)+'</option>').join('');
+  el('pillars').innerHTML = D.pillars.map(p=>'<option value="'+esc(p)+'">').join('');
+  const accs = D.accounts.length ? D.accounts : ['HTA','HPF'];
+  el('pfs').innerHTML = PFS.map(p=>
+    '<div class="pf"><div><input type="checkbox" id="on_'+p+'"><b style="flex:1">'+p+'</b>'+
+    '<select id="acc_'+p+'" style="width:90px">'+accs.map(a=>'<option>'+esc(a)+'</option>').join('')+'</select></div>'+
+    '<textarea id="cap_'+p+'" placeholder="Caption '+p+'"></textarea>'+
+    '<div class="muted" id="cnt_'+p+'"></div></div>').join('');
+  PFS.forEach(p=>el('cap_'+p).addEventListener('input',()=>count(p)));
+  pick();
+}
+function count(p){const n=el('cap_'+p).value.length, lim={TikTok:2200,Instagram:2200,Facebook:5000}[p];
+  el('cnt_'+p).textContent=n+'/'+lim+' ký tự'; el('cnt_'+p).className = n>lim?'err':'muted'}
+function pick(){
+  const g = D.groups.find(x=>x.id===el('group').value);
+  el('new').style.display = g ? 'none' : 'block';
+  PFS.forEach(p=>{
+    const info = g && g.platforms[p];
+    el('on_'+p).checked = !!info;
+    el('cap_'+p).value = info ? info.caption : '';
+    if (info && info.account) { const s=el('acc_'+p); if(![...s.options].some(o=>o.value===info.account)) s.add(new Option(info.account)); s.value=info.account; }
+    else if (g) el('acc_'+p).value = g.brand;
+    count(p);
+  });
+  const t = g && Object.values(g.platforms).map(x=>x.time).find(Boolean);
+  el('at').value = t || ((g ? g.date : D.today) + ' 20:00');
+}
+function copyCap(){
+  const src = PFS.find(p=>el('on_'+p).checked && el('cap_'+p).value.trim()); if(!src) return;
+  PFS.forEach(p=>{ if(p!==src && el('on_'+p).checked && !el('cap_'+p).value.trim()){ el('cap_'+p).value=el('cap_'+src).value; count(p);} });
+}
+function submit(){
+  const f = {group:el('group').value, brand:el('brand').value.trim().toUpperCase(), title:el('title').value.trim(),
+    pillar:el('pillar').value.trim(), video:el('video').value.trim(), at:el('at').value.trim(), targets:[]};
+  const g = D.groups.find(x=>x.id===f.group); if (g) f.brand = g.brand;
+  PFS.forEach(p=>{ if(el('on_'+p).checked) f.targets.push({platform:p, account:el('acc_'+p).value, caption:el('cap_'+p).value}); });
+  const bad = !f.video ? 'Thiếu link video' : !f.targets.length ? 'Chưa chọn kênh' :
+    !/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(f.at) ? 'Giờ đăng phải dạng yyyy-mm-dd hh:mm' :
+    (!g && !f.brand) ? 'Thiếu brand' : f.targets.some(t=>!t.caption.trim()) ? 'Có kênh chưa có caption' : '';
+  if (bad) return show(bad, true);
+  el('go').disabled = true; show('Đang ghi vào Master…');
+  google.script.run.withSuccessHandler(r=>{
+    el('go').disabled=false;
+    show('Đã chốt '+r.group+'\n'+r.contentIds.join(', ')+'\nĐã vào hàng đợi, đến giờ sẽ tự đăng. Xem tab Publish Queue.', false, true);
+    load();
+  }).withFailureHandler(e=>{ el('go').disabled=false; show(e.message, true); }).htpApprove(f);
+}
+function show(t, err, ok){ el('msg').textContent=t; el('msg').className = err?'err':ok?'ok':''; }
+function load(){ google.script.run.withSuccessHandler(d=>{D=d; render();}).withFailureHandler(e=>show(e.message,true)).htpSidebarData(); }
+load();
+</script>
+</body>
+</html>
