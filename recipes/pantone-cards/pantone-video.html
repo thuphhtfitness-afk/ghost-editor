@@ -1,5 +1,5 @@
 <title>Pantone outfit video</title>
-<meta name="claude:search" content="A reel studio for vertical 9:16 videos: pick an edit template from a dropdown filtered by brand (Pantone colour cards with the person cut out in front, bold keyword captions, hook and call-to-action), add clips, render and download. A second tab approves the finished video, picks platforms, accounts, captions and a publish time and sends it to a Google Sheet content calendar queue. A third tab is a performance dashboard by content type, platform and brand, read from that Sheet.">
+<meta name="claude:search" content="A reel studio for vertical 9:16 videos: pick an edit template from a dropdown filtered by brand (Pantone colour cards with the person cut out in front, bold keyword captions, hook and call-to-action, or a beat-synced fashion editorial cut that splits footage into shots, sorts them by framing and builds a timeline to the music), render and download. A second tab approves the finished video, picks platforms, accounts, captions and a publish time and sends it to a Google Sheet content calendar queue. A third tab is a performance dashboard by content type, platform and brand, read from that Sheet.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&family=Playfair+Display:ital,wght@1,900&display=swap" rel="stylesheet">
@@ -109,6 +109,33 @@ td a{color:inherit}
 .legend{display:flex;gap:14px;font-size:13px;color:var(--mute);margin:6px 0 0}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--red);vertical-align:-1px;margin-right:5px}
 .legend i.q{background:color-mix(in srgb,var(--red) 30%,var(--bg))}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.shot{background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;font-size:12px}
+.shot.off{opacity:.4}
+.shot.star{box-shadow:0 0 0 2px var(--red)}
+.shot img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;cursor:pointer;background:#222}
+.shot .meta{padding:5px 6px;display:grid;gap:4px}
+.shot select{font-size:13px;padding:3px 4px}
+.shot .bt{display:flex;gap:4px;justify-content:space-between;align-items:center}
+.shot .bt button{min-height:30px;padding:4px 8px;font-size:13px}
+.tag{display:inline-block;border-radius:4px;padding:1px 5px;color:#fff;font-weight:700;font-size:11px}
+.t-close{background:#8a3ffc}.t-medium{background:#1192e8}.t-full{background:#D3222A}.t-detail{background:#b28600}
+.slots{margin:12px 0 0;padding-left:22px;display:grid;gap:4px;font-size:14px}
+.slots li span{color:var(--mute)}
+.track{position:relative;height:74px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);margin-bottom:10px}
+.track .it{position:absolute;top:18px;bottom:0;border-right:2px solid var(--bg);cursor:pointer;color:#fff;font-size:11px;font-weight:700;padding:3px 4px;overflow:hidden;white-space:nowrap}
+.track .it.sel{outline:3px solid var(--ink);outline-offset:-3px}
+.track .bt{position:absolute;top:0;width:1px;height:14px;background:var(--mute)}
+.track .bt.h{height:7px;opacity:.6}
+.track .ph{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);pointer-events:none}
+table.tl td{font-size:13px}
+table.tl input{width:4.6em;padding:4px 6px;font-size:14px}
+table.tl td.ac{white-space:nowrap}
+table.tl td.ac button{min-height:32px;padding:4px 8px;font-size:13px}
+table.tl tr.sel td{background:var(--panel)}
+.qc{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.qc li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:4px}
+.qc .ok{color:#1a7f37;font-weight:700}.qc .wn{color:var(--red);font-weight:700}
 details summary{cursor:pointer;font-size:14px;color:var(--mute)}
 @media(max-width:600px){.crow{grid-template-columns:minmax(0,7em) minmax(0,1fr) max-content}.crow .er{display:none}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
@@ -131,11 +158,17 @@ details summary{cursor:pointer;font-size:14px;color:var(--mute)}
         <canvas id="cv" width="720" height="1280" aria-label="Xem trước video"></canvas>
         <div class="drop" id="dropHint">Thả video vào đây hoặc bấm “Thêm video”</div>
       </div>
-      <div class="transport">
+      <div class="transport std">
         <button class="round" id="playBtn" aria-label="Phát">▶</button>
         <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Thời gian">
         <span class="time" id="time">0:00 / 0:00</span>
       </div>
+      <div class="transport" data-tpl="fashion" hidden>
+        <button class="round" id="fxPlay" aria-label="Phát preview">▶</button>
+        <input type="range" id="fxSeek" min="0" max="1000" value="0" aria-label="Thời gian timeline">
+        <span class="time" id="fxTime">0:00.0 / 0:00.0</span>
+      </div>
+      <p class="note" data-tpl="fashion" hidden style="text-align:center" id="fxNow"></p>
     </div>
 
     <div class="panel">
@@ -148,7 +181,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--mute)}
         <p class="note" id="tplNote"></p>
       </section>
 
-      <section class="sec">
+      <section class="sec std">
         <h2>Video</h2>
         <ul class="clips" id="clips"></ul>
         <p class="empty" id="clipsEmpty">Chưa có video. Các video sẽ được nối liền theo thứ tự trong danh sách.</p>
@@ -197,7 +230,70 @@ details summary{cursor:pointer;font-size:14px;color:var(--mute)}
         </div>
       </section>
 
-      <section class="sec result">
+      <section class="sec" data-tpl="fashion" hidden>
+        <h2>Footage sản phẩm</h2>
+        <p class="note" style="margin:0 0 10px">Up 1 video quay liền nhiều cảnh, hoặc nhiều clip. Trang tự tìm điểm cắt cảnh, phân loại khung hình và nhận diện outfit theo màu trang phục.</p>
+        <ul class="clips" id="fxSrcs"></ul>
+        <div class="row">
+          <label class="btn" for="fxIn">+ Thêm footage</label><input type="file" id="fxIn" accept="video/*" multiple>
+          <button id="fxRescan" hidden>Phân tích lại</button>
+        </div>
+        <div class="bar"><i id="fxProg"></i></div>
+        <div class="status" id="fxScan"></div>
+      </section>
+
+      <section class="sec" data-tpl="fashion" hidden>
+        <h2>Thư viện cảnh</h2>
+        <div class="row" style="margin-bottom:10px">
+          <label class="fl" style="flex:1">Lọc<select id="fxFilter"><option value="">Tất cả loại cảnh</option><option value="close">Cận mặt</option><option value="medium">Trung</option><option value="full">Toàn thân</option><option value="detail">Detail</option></select></label>
+        </div>
+        <div class="shots" id="fxShots"><p class="empty">Chưa có cảnh. Thêm footage để bắt đầu.</p></div>
+        <p class="note">Bấm ảnh để xem cảnh. ★ ưu tiên dùng, ⊘ không dùng. Đổi loại cảnh hoặc outfit nếu máy đoán sai.</p>
+      </section>
+
+      <section class="sec" data-tpl="fashion" hidden>
+        <h2>Nhạc &amp; nhịp</h2>
+        <div class="row" style="margin-bottom:10px"><label class="btn" for="fxMusic">Chọn file nhạc</label><input type="file" id="fxMusic" accept="audio/*,video/mp4"><span class="note" id="fxMusicName" style="margin:0">Chưa có nhạc: dựng theo BPM bên dưới, video xuất không tiếng.</span></div>
+        <div class="fields">
+          <label>BPM<input id="fxBpm" type="number" min="60" max="200" step="0.1"></label>
+          <label>Nhạc bắt đầu từ (giây)<input id="fxOff" type="number" min="0" step="0.1" value="0"></label>
+          <label>Độ dài video<select id="fxLen"><option value="0">Theo cấu trúc</option><option value="10">10 giây</option><option value="12">12 giây</option><option value="15">15 giây</option></select></label>
+        </div>
+        <p class="note" id="fxBeatInfo"></p>
+      </section>
+
+      <section class="sec" data-tpl="fashion" hidden>
+        <h2>Cấu trúc dựng</h2>
+        <div class="fields">
+          <label>Cấu trúc<select id="fxPreset"><option value="ref">HTA editorial 11s · 2 outfit</option><option value="one">HTA 1 outfit · 10s</option><option value="learn">Học từ video reference</option></select></label>
+        </div>
+        <div class="row" id="fxRefRow" style="margin-top:10px" hidden><label class="btn" for="fxRef">Chọn video reference</label><input type="file" id="fxRef" accept="video/*"><span class="note" id="fxRefInfo" style="margin:0"></span></div>
+        <ol class="slots" id="fxSlots"></ol>
+      </section>
+
+      <section class="sec" data-tpl="fashion" hidden>
+        <div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Timeline</h2><div class="row"><button id="fxAuto">Tự dựng lại</button><button id="fxCopy">Copy timeline</button></div></div>
+        <div class="track" id="fxTrack"></div>
+        <div class="scroll"><table class="tl"><thead><tr><th>#</th><th>Trên timeline</th><th>Cảnh</th><th>Nguồn · đoạn cắt</th><th style="text-align:right">Dài</th><th></th></tr></thead><tbody id="fxRows"></tbody></table></div>
+        <p class="note" id="fxTotal"></p>
+      </section>
+
+      <section class="sec" data-tpl="fashion" hidden>
+        <h2>Kiểm tra trước khi xuất</h2>
+        <ul class="qc" id="fxQC"></ul>
+      </section>
+
+      <section class="sec result" data-tpl="fashion" hidden>
+        <h2>Xuất 1080 × 1920</h2>
+        <div class="fields" style="margin-bottom:12px"><label>Chất lượng<select id="fxQual"><option value="12">Cao · 12 Mbps (tải về)</option><option value="2.5">Nhẹ · 2,5 Mbps (gửi thẳng lên Drive khi chốt)</option></select></label></div>
+        <div class="row"><button class="primary" id="fxExport" disabled>Xuất &amp; tải MP4</button><button id="fxCancel" hidden>Huỷ</button></div>
+        <p class="note">Dựng theo thời gian thực trong trình duyệt, 30 fps. MP4 trên Chrome và Edge bản mới; trình duyệt khác có thể ra WebM.</p>
+        <div class="bar"><i id="fxEProg"></i></div>
+        <div class="status" id="fxStatus"></div>
+        <div id="fxOut"></div>
+      </section>
+<!--FASHION-->
+      <section class="sec result std">
         <h2>Xuất video</h2>
         <div class="fields" style="margin-bottom:12px">
           <label>Chất lượng<select id="qual"><option value="8">Cao · 8 Mbps (tải về, rồi kéo lên Drive)</option><option value="2">Nhẹ · 2 Mbps (gửi thẳng lên Drive khi chốt, ≤ 16 MB)</option></select></label>
@@ -292,6 +388,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--mute)}
 <div class="tip" id="tip" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="fashion.js"></script>
 <script>
 {
 const W = 720, H = 1280;
@@ -314,6 +411,7 @@ const TPLS = [
   {id:'pantone', name:'Pantone outfit', brand:'HTA', note:'Thẻ màu Pantone trên tường, người được tách ra đứng đè lên thẻ. Hợp video phối đồ.'},
   {id:'essay', name:'Chữ đậm keyword (HT Essay)', brand:'HPF', note:'Câu ngắn chữ trắng đậm, từ khoá to kiểu serif nghiêng, màu phim nhẹ. Hợp video HLV nói kiến thức.'},
   {id:'hook', name:'Hook + CTA', brand:'HPF', note:'Câu hook lớn ở đầu video, dải CTA đỏ ở 3 giây cuối.'},
+  {id:'fashion', name:'Fashion cut theo nhạc (editorial)', brand:'HTA', note:'Tự cắt footage thành từng cảnh, phân loại cận / trung / toàn thân / detail, ráp theo nhịp nhạc như reel outfit. Chỉ cắt thẳng, không hiệu ứng chuyển cảnh.'},
   {id:'plain', name:'Chỉ ghép clip', brand:'', note:'Nối các clip, không thêm đồ hoạ.'}
 ];
 const DEF_TXT = {
@@ -334,6 +432,9 @@ function applyTpl(){
   const t = TPLS.find(x => x.id === tpl);
   $('tplNote').textContent = t.note;
   document.querySelectorAll('[data-tpl]').forEach(s => s.hidden = s.dataset.tpl !== tpl);
+  document.querySelectorAll('.std').forEach(s => s.hidden = tpl === 'fashion');
+  if (tpl !== 'fashion' && cv.width !== W) { cv.width = W; cv.height = H; }
+  if (window.HTFashion) window.HTFashion.activate(tpl === 'fashion');
   if (tpl === 'pantone' && lay.occl) loadSeg();
   saveSt(); draw();
 }
@@ -464,6 +565,19 @@ async function loadSeg(){
     draw();
   } catch (e) { segFail(); }
 }
+let segWait = null;
+function ensureSeg(){
+  if (segState === 'ready') return Promise.resolve(true);
+  if (segState === 'fail') return Promise.resolve(false);
+  if (!segWait) segWait = new Promise(res => { const iv = setInterval(() => { if (segState === 'ready' || segState === 'fail') { clearInterval(iv); res(segState === 'ready'); } }, 200); });
+  loadSeg(); return segWait;
+}
+async function segmentStill(canvas){
+  if (!await ensureSeg()) return null;
+  let out = null, ts = Math.round(performance.now()); if (ts <= lastTs) ts = lastTs + 1; lastTs = ts;
+  try { seg.segmentForVideo(canvas, ts, r => { const c0 = r.confidenceMasks[0]; out = {w: c0.width, h: c0.height, m: r.confidenceMasks.map(x => x.getAsFloat32Array().slice())}; }); } catch (e) { out = null; }
+  return out;
+}
 function segFail(){ segState = 'fail'; seg = null; lay.occl = false; $('occl').checked = false; $('occl').disabled = true; $('occlNote').textContent = 'Không tải được bộ tách người ở chế độ xem này; thẻ sẽ nằm trên video.'; save(); }
 function segFrame(v){
   if (!seg || v.readyState < 2) return;
@@ -572,6 +686,7 @@ function drawHook(c, t, T){
 }
 const pl = document.createElement('canvas'); pl.width = W; pl.height = H; const pc = pl.getContext('2d');
 function draw(){
+  if (tpl === 'fashion') return;
   const c = clips[cur], v = c && c.v, ok = v && v.readyState >= 2;
   const t = clips.length ? offset(cur) + (v.currentTime || 0) : 1, T = total();
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
@@ -905,6 +1020,11 @@ function renderDash(){
   });
   $('top').innerHTML = posts.sort((a, b) => b.views - a.views).slice(0, 8).map(p => '<tr><td>' + (String(p.url).startsWith('https://') ? '<a href="' + esc(p.url) + '">' + esc(p.title || p.cid) + '</a>' : esc(p.title || p.cid)) + '<br><span class="note">' + esc(p.cid) + '</span></td><td>' + esc(p[by]) + '</td><td>' + esc(p.platform) + '</td><td class="n">' + fmtN(p.views) + '</td><td class="n">' + pct(p.er) + '</td></tr>').join('') || '<tr><td colspan="5" class="note">Chưa có dữ liệu.</td></tr>';
 }
+
+/* ---------- shared with fashion.js ---------- */
+window.__studio = {cv, esc, fmt, offer, segment: segmentStill, slug,
+  setExport: (blob, name) => { lastExport = {blob, name, type: blob.type, tpl: 'fashion'}; },
+  toPub: () => $('t-pub').click(), getTpl: () => tpl};
 
 /* ---------- boot ---------- */
 syncLay(); renderCards(); renderClips(); renderTplSel();
