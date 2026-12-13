@@ -14,6 +14,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",Helvetica,Arial,sans-serif;overflow-x:clip;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
@@ -121,7 +122,7 @@ td a{color:inherit}
 .tag{display:inline-block;border-radius:4px;padding:1px 5px;color:#fff;font-weight:700;font-size:11px}
 .t-close{background:#8a3ffc}.t-medium{background:#1192e8}.t-full{background:#D3222A}.t-detail{background:#b28600}
 .slots{margin:12px 0 0;padding-left:22px;display:grid;gap:4px;font-size:14px}
-.slots li span{color:var(--mute)}
+.slots li>span:last-child{color:var(--mute)}
 .track{position:relative;height:74px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);margin-bottom:10px}
 .track .it{position:absolute;top:18px;bottom:0;border-right:2px solid var(--bg);cursor:pointer;color:#fff;font-size:11px;font-weight:700;padding:3px 4px;overflow:hidden;white-space:nowrap}
 .track .it.sel{outline:3px solid var(--ink);outline-offset:-3px}
@@ -131,7 +132,8 @@ td a{color:inherit}
 table.tl td{font-size:13px}
 table.tl input{width:4.6em;padding:4px 6px;font-size:14px}
 table.tl td.ac{white-space:nowrap}
-table.tl td.ac button{min-height:32px;padding:4px 8px;font-size:13px}
+table.tl td.ac button{min-height:32px;padding:4px 7px;font-size:13px}
+table.tl td{padding:7px 4px}
 table.tl tr.sel td{background:var(--panel)}
 .qc{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
 .qc li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:4px}
@@ -388,7 +390,6 @@ details summary{cursor:pointer;font-size:14px;color:var(--mute)}
 <div class="tip" id="tip" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="fashion.js"></script>
 <script>
 {
 const W = 720, H = 1280;
@@ -433,6 +434,7 @@ function applyTpl(){
   $('tplNote').textContent = t.note;
   document.querySelectorAll('[data-tpl]').forEach(s => s.hidden = s.dataset.tpl !== tpl);
   document.querySelectorAll('.std').forEach(s => s.hidden = tpl === 'fashion');
+  $('dropHint').style.visibility = tpl === 'fashion' ? 'hidden' : '';
   if (tpl !== 'fashion' && cv.width !== W) { cv.width = W; cv.height = H; }
   if (window.HTFashion) window.HTFashion.activate(tpl === 'fashion');
   if (tpl === 'pantone' && lay.occl) loadSeg();
@@ -1033,3 +1035,4 @@ if (document.fonts) Promise.all(['800 30px "Inter Tight"', '400 30px "Inter Tigh
 requestAnimationFrame(loop);
 }
 </script>
+<script src="fashion.js"></script>

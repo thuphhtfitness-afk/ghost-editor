@@ -311,12 +311,12 @@ function autoBuild(){
   slots.forEach((slot, si) => {
     const d = slot.beats * bl, want = order.length > 1 ? order[slot.o % order.length] : null, prev = items[items.length - 1];
     let best = null;
-    FALLBACK[slot.type].forEach((ty, fi) => {
-      pool.filter(s => s.type === ty && s.b - s.a >= Math.min(d, 0.5)).forEach(s => {
+    const pick = relax => FALLBACK[relax ? 'medium' : slot.type].concat(relax ? ['detail', 'full', 'close'] : []).forEach((ty, fi) => {
+      pool.filter(s => s.type === ty && s.b - s.a >= Math.min(d, relax ? 0.4 : 0.5)).forEach(s => {
         const len = Math.min(d, s.b - s.a);
         for (let st = s.a; st + len <= s.b + 1e-6; st += 0.125) {
-          const en = st + len;
-          if (used.some(u => u.src === s.src && st < u.b + 0.3 && en > u.a - 0.3)) continue;
+          const en = st + len, ov = used.some(u => u.src === s.src && st < u.b + (relax ? 0 : 0.15) && en > u.a - (relax ? 0 : 0.15));
+          if (ov && !relax) continue;
           const mv = motionAt(s, st, st + Math.min(0.45, len)) / mScale, before = motionAt(s, st - 0.35, st) / mScale, all = motionAt(s, st, en) / mScale;
           let sc = slot.mode === 'hold' ? 1 - all : 0.6 + mv - 0.5 * before;
           sc -= fi * 1.2;
@@ -325,10 +325,14 @@ function autoBuild(){
           if (used.some(u => u.shot === s.id)) sc -= 0.8;
           if (prev && prev.shot === s.id) sc += slot.mode === 'jump' && st >= prev.in + prev.dur + 0.5 ? 1.2 : -1.5;
           if (len < d) sc -= (d - len) * 2;
+          if (ov) sc -= 3;
+          if (relax && ty !== slot.type) sc -= 1;
           if (!best || sc > best.sc) best = {sc, s, st, len};
         }
       });
     });
+    pick(false);
+    if (!best) pick(true);
     if (!best) return;
     used.push({src: best.s.src, shot: best.s.id, a: best.st, b: best.st + best.len});
     items.push({shot: best.s.id, src: best.s.src, type: slot.type, label: slot.label, mode: slot.mode, in: best.st, beats: Math.max(0.5, Math.floor(best.len / bl * 4 + 1e-6) / 4), dur: best.len});
