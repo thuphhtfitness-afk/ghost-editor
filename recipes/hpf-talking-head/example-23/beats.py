@@ -69,7 +69,7 @@ _S = [
     (12, 70.24, 71.62, "rõ ràng khi mà mọi người"),
     (12, 71.64, 72.54, "gồng hết cỡ như thế này"),
     (12, 72.56, 74.50, "thì trọng tâm của mọi người"),
-    (12, 74.52, 75.92, "cảm giác là sẽ hơi đổ về phía trước."),
+    (12, 74.52, 76.24, "cảm giác là sẽ hơi đổ về phía trước."),
     (13, B + 73.84, B + 75.36, "Và để giải quyết vấn đề này,"),
     (13, B + 75.38, B + 76.94, "chắc chắn là về lâu về dài"),
     (14, B + 76.96, B + 78.00, "thì mọi người cần phải có"),

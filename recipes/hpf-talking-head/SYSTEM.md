@@ -242,3 +242,7 @@ Chạy với `HPF_OVERLAY=overlay_human.py final.py ...`; plan theo mẫu `examp
 - Khung chia đôi "bị gù" (sửa của chủ kênh): cả hai nửa dùng ảnh chủ kênh gửi: dáng gù ở trên, dáng thẳng ở dưới, **lật ảnh để
   hai người cùng quay một hướng**. Nền trắng nên phụ đề trong đoạn đó chuyển chữ gần đen (`CAP_DARK = [(t0, t1)]`), cùng font,
   không thêm khung. plate.py đưa mtime của clip vào tên cache, dựng lại clip cùng tên không bị dùng bản cũ.
+- **Bản chốt video B (chủ kênh duyệt, 12/2026)** = example-23: chẩn đoán 0173 từ 0:20 + giải pháp/bài tập, 1:40.
+- **Để người nói hết câu, không cắt vào chữ cuối** (sửa của chủ kênh): mốc từ của ASR hay kết thúc sớm, ví dụ "trước" ASR ghi
+  hết ở 75.90 nhưng thực tế kéo tới ~76.17. Điểm kết piece đặt ở khoảng lặng SAU chữ cuối, đo bằng năng lượng âm (khung 20 ms),
+  không đặt theo `e` của từ. Kiểm tra lại trên bản xuất: chữ cuối phải tắt hẳn trước điểm cắt ≥ 0.1 s.

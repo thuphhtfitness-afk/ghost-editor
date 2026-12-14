@@ -16,7 +16,7 @@ PIECES = [
     (59.20, 63.48, 1.9),             # 9 "duỗi thẳng hết gối, đùi trước hơi gồng" coach's hands on her knees
     (63.48, 67.66, 1.9),             # 10 "để trọng tâm dồn ngược lại vào phía trước, để cơ thể cân bằng" hip-knee-ankle dots
     (67.66, 70.24, WIDE),            # 11 "Và điều này thì dẫn đến một việc là"
-    (70.24, 75.94, MED),             # 12 "gồng hết cỡ ... trọng tâm cảm giác là sẽ hơi đổ về phía trước."
+    (70.24, 76.30, MED),             # 12 "gồng hết cỡ ... trọng tâm cảm giác là sẽ hơi đổ về phía trước."
     (B + 73.80, B + 76.96, 2.8),     # 13 coach only: "Và để giải quyết vấn đề này, ... về lâu về dài"
     (B + 76.96, B + 86.90, MED),     # 14 tập cho tất cả các nhóm cơ ... cân bằng
     (C + 51.60, C + 82.45, WIDE),    # 15 one continuous take: mặt sau -> lưng trên -> RDL, hip thrust -> face pull -> "bài tập thần thánh"
