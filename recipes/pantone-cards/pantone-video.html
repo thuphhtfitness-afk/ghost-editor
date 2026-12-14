@@ -515,6 +515,7 @@ function addFiles(files){
   renderClips();
 }
 function next(){
+  if (rec && rec.state === 'offline') return;
   if (cur < clips.length - 1) { clips[cur].v.pause(); cur++; clips[cur].v.currentTime = 0; if (playing) clips[cur].v.play().catch(() => {}); }
   else { playing = false; $('playBtn').textContent = '▶'; if (rec) stopExport(); }
 }
@@ -730,10 +731,12 @@ function draw(){
   } else if (tpl === 'essay') drawEssay(ctx, ok ? t : 1);
   else if (tpl === 'hook') drawHook(ctx, ok ? t : 1, ok ? T : 0);
 }
+let lastSegT = -1;
 function loop(){
   if (rec && rec.state === 'offline') { requestAnimationFrame(loop); return; }
   const c = clips[cur];
-  if (c && tpl === 'pantone' && lay.occl && segState === 'ready') segFrame(c.v);
+  // segment only when the video has a new frame: the screen refreshes at 60 Hz or more, the footage at 30, so this halves the work in preview
+  if (c && tpl === 'pantone' && lay.occl && segState === 'ready' && (c.v.currentTime !== lastSegT || !mask)) { lastSegT = c.v.currentTime; segFrame(c.v); }
   draw(); const {t, T} = updTime();
   if (rec) $('prog').style.width = (T ? t / T * 100 : 0) + '%';
   requestAnimationFrame(loop);
@@ -804,8 +807,27 @@ async function audioCodec(sr, ch){
   return null;
 }
 /** opts: {T, frame: async t => draws the frame for time t on cv, audio: AudioBuffer|null, bps, onProg(f), cancelled()} → Blob (video/mp4) or null when cancelled */
+/** Frame rate of a source clip, measured from the decoder's own frame times (requestVideoFrameCallback). Output keeps 24/25/30 sources as they are,
+    so a 25 fps clip is not stretched onto 30 fps with a repeated frame every fifth frame (that cadence reads as stutter). 50/60 fps sources go to 30. */
+async function sourceFps(v){
+  if (!v || !v.requestVideoFrameCallback) return 30;
+  const t0 = v.currentTime, wasMuted = v.muted, times = [];
+  v.muted = true;
+  try {
+    await new Promise(res => {
+      const cb = (now, md) => { times.push(md.mediaTime); if (times.length < 14) v.requestVideoFrameCallback(cb); else res(); };
+      v.requestVideoFrameCallback(cb); v.play().catch(res); setTimeout(res, 2500);
+    });
+  } catch (e) {}
+  v.pause(); v.muted = wasMuted; v.currentTime = t0;
+  const d = []; for (let i = 1; i < times.length; i++) { const x = times[i] - times[i - 1]; if (x > 0.005) d.push(x); }
+  if (d.length < 4) return 30;
+  d.sort((a, b) => a - b); const fps = 1 / d[0];
+  return fps < 24.5 ? 24 : fps < 27 ? 25 : 30;
+}
 async function renderOffline(opts){
   const codec = await offlineSupport(); if (!codec) throw new Error('nosupport');
+  const FPS = opts.fps || 30;
   const n = Math.max(1, Math.round(opts.T * FPS)), ab = opts.audio;
   const ac = ab ? await audioCodec(ab.sampleRate, Math.min(2, ab.numberOfChannels)) : null;
   const target = new Mp4Muxer.ArrayBufferTarget();
@@ -862,7 +884,7 @@ async function clipsAudio(){
 }
 
 /* ---------- export ---------- */
-let rec = null, chunks = [], cancelled = false, lastExport = null;
+let rec = null, chunks = [], cancelled = false, lastExport = null, exportInfo = '';
 function pickMime(){
   const list = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
   return list.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
@@ -897,11 +919,12 @@ async function exportOffline(){
     if (tpl === 'pantone' && lay.occl && segState !== 'ready') await loadSeg();
     prevM = null;
     const t0 = performance.now();
-    const blob = await renderOffline({T, audio, bps: (+$('qual').value || 8) * 1e6, cancelled: () => cancelled,
+    const fps = await sourceFps(clips[0].v); exportInfo = fps + ' fps, dựng từng khung';
+    const blob = await renderOffline({T, audio, fps, bps: (+$('qual').value || 8) * 1e6, cancelled: () => cancelled,
       onProg: p => { $('prog').style.width = (p * 100).toFixed(1) + '%'; $('status').textContent = 'Đang dựng từng khung ' + Math.round(p * 100) + '% (không cần giữ máy rảnh, chỉ cần để tab mở)'; },
       frame: async t => {
         let i = 0; while (i < clips.length - 1 && t >= offset(i + 1)) i++;
-        cur = i; await seekTo(clips[i].v, t - offset(i) + 0.4 / FPS); // aim inside the source frame, not on its edge
+        cur = i; await seekTo(clips[i].v, t - offset(i) + 0.4 / fps); // aim inside the source frame, not on its edge
         if (tpl === 'pantone' && lay.occl && segState === 'ready') segFrame(clips[i].v);
         draw();
       }});
@@ -929,7 +952,8 @@ async function finish(mime){
   lastExport = {blob, name, type: blob.type, tpl};
   const v = document.createElement('video'); v.src = URL.createObjectURL(blob); v.controls = true; v.playsInline = true;
   $('out').innerHTML = ''; $('out').append(v);
-  $('status').textContent = 'Xong · ' + (blob.size / 1048576).toFixed(1) + ' MB · ' + ext.toUpperCase();
+  $('status').textContent = 'Xong · ' + (blob.size / 1048576).toFixed(1) + ' MB · ' + ext.toUpperCase() + ' · ' + (exportInfo || 'ghi theo thời gian thực (trình duyệt này không dựng từng khung được), có thể giật');
+  exportInfo = '';
   const row = document.createElement('div'); row.className = 'row'; row.style.marginTop = '12px';
   const again = document.createElement('button'); again.className = 'primary'; again.textContent = 'Tải video (' + ext.toUpperCase() + ')';
   again.onclick = () => offer(blob, name);
@@ -1156,7 +1180,7 @@ function renderDash(){
 /* ---------- shared with fashion.js ---------- */
 window.__studio = {cv, esc, fmt, offer, segment: segmentStill, slug,
   setExport: (blob, name, t) => { lastExport = {blob, name, type: blob.type, tpl: t || 'fashion'}; },
-  toPub: () => $('t-pub').click(), getTpl: () => tpl, renderOffline, offlineSupport};
+  toPub: () => $('t-pub').click(), getTpl: () => tpl, renderOffline, offlineSupport, sourceFps};
 
 /* ---------- boot ---------- */
 syncLay(); renderCards(); renderClips(); renderTplSel();

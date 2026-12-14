@@ -834,7 +834,7 @@ function showResult(blob, ext, note){
   const name = (mode === 'd2b' ? 'hta-detail-to-body-' : 'hta-fashion-') + new Date().toISOString().slice(0, 10) + '-' + Math.round(total()) + 's.' + ext;
   S.setExport(blob, name, mode);
   $('fxEProg').style.width = '100%';
-  $('fxStatus').textContent = 'Xong · 1080×1920 · 30 fps · ' + fmt2(total()) + ' · ' + (blob.size / 1048576).toFixed(1) + ' MB · ' + ext.toUpperCase() + (note || '');
+  $('fxStatus').textContent = 'Xong · 1080×1920 · ' + fmt2(total()) + ' · ' + (blob.size / 1048576).toFixed(1) + ' MB · ' + ext.toUpperCase() + (note || '');
   const v = document.createElement('video'); v.src = URL.createObjectURL(blob); v.controls = true; v.playsInline = true;
   const row = document.createElement('div'); row.className = 'row'; row.style.marginTop = '12px';
   const dl = document.createElement('button'); dl.className = 'primary'; dl.textContent = 'Tải ' + ext.toUpperCase(); dl.onclick = () => S.offer(blob, name);
@@ -859,8 +859,9 @@ async function exportOffline(){
   $('fxOut').innerHTML = ''; $('fxEProg').style.width = '0%'; $('fxExport').disabled = true;
   try {
     for (let k = 0; k < 50 && state.items.some(x => !x.el); k++) await new Promise(r => setTimeout(r, 100));
-    const T = total(), audio = await musicMix(T);
-    const blob = await S.renderOffline({T, audio, bps: (+$('fxQual').value || 12) * 1e6, cancelled: () => cancelled,
+    const T = total(), audio = await musicMix(T), first = state.items.find(x => x.el), fps = S.sourceFps && first ? await S.sourceFps(first.el) : 30;
+    if (first) await seek(first.el, first.in);
+    const blob = await S.renderOffline({T, audio, fps, bps: (+$('fxQual').value || 12) * 1e6, cancelled: () => cancelled,
       onProg: p => { $('fxEProg').style.width = (p * 100).toFixed(1) + '%'; $('fxStatus').textContent = 'Đang dựng từng khung ' + Math.round(p * 100) + '% · để tab mở cho tới khi xong'; },
       frame: async t => {
         const i = idxAt(t), x = state.items[i];
@@ -869,7 +870,7 @@ async function exportOffline(){
       }});
     state.rec = null; $('fxCancel').hidden = true; renderTimeline();
     if (!blob) { $('fxStatus').textContent = 'Đã huỷ.'; $('fxEProg').style.width = '0%'; return; }
-    showResult(blob, 'mp4');
+    showResult(blob, 'mp4', ' · ' + fps + ' fps, dựng từng khung');
   } catch (e) {
     state.rec = null; $('fxCancel').hidden = true; renderTimeline();
     $('fxStatus').textContent = 'Không dựng được video: ' + (e && e.message || e);
