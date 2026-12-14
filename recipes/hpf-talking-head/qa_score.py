@@ -12,7 +12,7 @@ dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=d
 n = int(dur // 2) + 1; cols = 10; rows = (n + cols - 1) // cols
 for name, w in (("sheet", 216), ("phone", 360)):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.video, "-vf",
-                    f"fps=1/2,scale={w}:-2,drawtext=fontfile=/root/.fonts/BeVietnamPro-SemiBold.ttf:text='%{{pts\\:hms}}':x=4:y=4:"
+                    f"fps=1/2,scale={w}:-2,drawtext=fontfile='{FONT}':text='%{{pts\\:hms}}':x=4:y=4:"
                     f"fontsize={max(12, w // 16)}:fontcolor=yellow:box=1:boxcolor=black@0.6,tile={cols if name == 'sheet' else 5}x"
                     f"{rows if name == 'sheet' else (n + 4) // 5}", "-frames:v", "1", f"{a.out}-{name}.jpg"], check=True)
 for s in a.strip:

@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 A, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
-FD = "/root/.fonts/"
+FD = os.environ.get("HPF_FONTS", os.path.expanduser("~/.fonts")).replace("\\", "/").rstrip("/") + "/"   # fonts folder (Windows: set HPF_FONTS)
 def font(n, s, w=None):
     f = ImageFont.truetype(FD + n, s)
     if w:
