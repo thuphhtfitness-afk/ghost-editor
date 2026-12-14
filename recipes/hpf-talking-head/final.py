@@ -23,7 +23,7 @@ for i, b in enumerate(br):
     inp += ["-i", b["file"]]
     t0, t1 = b["t0"], b["t0"] + b["n"] / 30
     fv.append(f"[{k}:v]setpts=PTS-STARTPTS+{t0:.6f}/TB[b{i}]")
-    fv.append(f"[{last}][b{i}]overlay=0:0:enable='between(t,{t0:.4f},{t1 - 0.001:.4f})':eof_action=pass[p{i + 1}]")
+    fv.append(f"[{last}][b{i}]overlay=0:0:enable='between(t,{t0 - 0.5 / 30:.4f},{t1 - 0.5 / 30:.4f})':eof_action=repeat[p{i + 1}]")   # half-frame window: no 1-frame plate flash between back-to-back inserts
     last = f"p{i + 1}"; k += 1
 fv.append(f"[{last}][1:v]overlay=0:0:format=auto,trim=duration={END:.4f},format=yuv420p[v]")
 

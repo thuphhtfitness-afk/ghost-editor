@@ -200,3 +200,12 @@ Chạy với `HPF_OVERLAY=overlay_human.py final.py ...`; plan theo mẫu `examp
   đang trên hình và đã được gọi tên.
 - Thiếu footage / hình giải phẫu chuẩn thì **đánh dấu thiếu**, không tự tạo. (v3 thiếu bản vẽ cơ mông lớn lớp nông.)
 - C0004 = seated cable row quay ngang, lưng hở thấy xương bả vai, HLV chạm lưng (xoay "cw").
+
+## v4 notes (12/2026)
+- Chủ kênh duyệt từng giây cảnh mẫu áo đen; ngoài các giây được duyệt thì dùng footage HLV + khách khác (0087 gập đùi sau,
+  0089 kéo dây ngồi, 0091/0092 face pull cùng một khách, new2 máy cáp, new5 chỉnh gập hông, new4 squat cùng khách).
+- **Không ngắt cụt tiếng:** đoạn giải thích của một clip chạy thành MỘT take liền (không đảo thứ tự câu để khớp hình);
+  `GAP_KEEP = 0.60`, `PAD_IN/OUT = 0.12/0.28`; để HLV nói hết ý cuối (face pull: "…bài tập thần thánh dành cho những người
+  có tình trạng gù") rồi mới vào CTA.
+- Đã sửa lỗi nháy 1 frame nền giữa hai cảnh chèn liền nhau (plate.py tính số frame từ mép đã làm tròn; final.py bật overlay
+  theo cửa sổ nửa frame, `eof_action=repeat`). Kiểm tra bằng cách so từng frame với plate ở các đoạn plate trống.
