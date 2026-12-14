@@ -169,3 +169,20 @@ Chạy với `HPF_OVERLAY=overlay_human.py final.py ...`; plan theo mẫu `examp
   tai–vai–hông–gối, `PLUMB`); đổi hình 3-5 s có lý do (cảnh rộng → cận bộ phận → HLV chỉnh tay → cảnh tập); dùng cả đoạn hậu trường
   HLV chỉnh dáng (tắt tiếng) làm hình minh hoạ; ~40-50 s; mỗi câu nói về bài tập phải có cảnh bài đó, quay ở HT nếu có.
   Video thiếu cảnh trám bắt buộc (vd. bài giãn) thì để lại, chưa dựng.
+
+## Revision notes "Dáng gù vì ngồi nhiều?" (12/2026): mặc định cho mọi video chuyên môn
+- Cấu trúc: Hook → Đánh giá → Giải thích → Bài tập → Kết luận. Mỗi shot phải cho thấy một trong bốn thứ: **vấn đề / đánh giá /
+  can thiệp của HLV / vận động**. HLV chỉ lên hình ở hook, câu chuyển ý và câu chuyên môn chính; phần còn lại lồng tiếng HLV
+  (J/L-cut) lên cảnh HLV chỉnh vai, kiểm tra lưng, hướng dẫn khách, khách tập.
+- Không gán bài tập vào một tác dụng mà lời thoại không nói. Bài chỉ để minh hoạ "tập lưng" thì **không gắn label tác dụng**.
+- Hip thrust chỉ xuất hiện khi lời nói nhắc cơ mông; bài được gọi tên thì có wide + close ở **hai lần lặp khác nhau**.
+  Không dùng hai shot gần giống nhau liền nhau, không lặp một shot để lấp thời lượng; đổi shot 2–5 s.
+- Cấm: freeze + zoompan, zoom/shake giả trên footage tĩnh, swoosh, transition cong, khung bo góc / box (`NO_BOX = True`),
+  label trôi liên tục, glow / viền dày, **logo bumper giữa video và cả outro logo cuối** (không `--append` outro), footage
+  stock/AI.
+- Chữ: không highlight vàng từng từ (`KEY = []`), không NOTES lặp lại lời nói, không thêm claim / dòng an toàn mà lời thoại
+  không có. Title chỉ ở hook, đặt vùng trống phía trên; sub `CAP_Y = 1640` để không che thân người / động tác.
+- Sub được biên tập tiếng Việt nói tự nhiên (`SUBS = [(t0, t1, "câu")]`): bỏ từ đệm (cái, thì, đấy là), câu trọn ý,
+  không đảo ngữ kiểu dịch tiếng Anh, không phóng đại ("hết bị gù" → "cải thiện dáng gù"). Giọng thu giữ nguyên.
+- Clip 0175 sau 43 s là khung trống (chỉ có tiếng): mọi đoạn lấy tiếng từ đó phải phủ B-roll hết.
+- Kết bằng montage có nghĩa (HLV hướng dẫn, khách tập, dáng đứng sau khi chỉnh) + CTA, không kết bằng talking head dài.

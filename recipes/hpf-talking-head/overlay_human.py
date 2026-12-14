@@ -55,7 +55,7 @@ def shadowed(parts, f, pad=24):
 
 
 def pill(txt, f, fill=(0, 0, 0, 150), col=WHITE, padx=26, pady=14, maxw=W - 80):
-    """rounded dark label; a line too wide for the frame wraps onto two lines (the font has no arrow glyph: use – or :)"""
+    """rounded dark label (NO_BOX: plain text with the soft caption shadow, no box); a line too wide for the frame wraps onto two lines (the font has no arrow glyph: use – or :)"""
     txt = N(txt.replace("→", "–"))
     d0 = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
     lines = [txt]
@@ -63,6 +63,13 @@ def pill(txt, f, fill=(0, 0, 0, 150), col=WHITE, padx=26, pady=14, maxw=W - 80):
         ws = txt.split()
         best = min(range(1, len(ws)), key=lambda k: max(d0.textlength(" ".join(ws[:k]), font=f), d0.textlength(" ".join(ws[k:]), font=f)))
         lines = [" ".join(ws[:best]), " ".join(ws[best:])]
+    if G("NO_BOX"):
+        ims = [shadowed([(l_, col)], f, pad=16) for l_ in lines]
+        im = Image.new("RGBA", (max(i.width for i in ims), sum(i.height for i in ims) - 16 * (len(ims) - 1)))
+        y = 0
+        for i in ims:
+            im.alpha_composite(i, ((im.width - i.width) // 2, y)); y += i.height - 16
+        return im
     asc, desc = f.getmetrics(); lh = asc + desc
     wmax = max(d0.textlength(l_, font=f) for l_ in lines)
     im = Image.new("RGBA", (int(wmax) + padx * 2, lh * len(lines) + pady * 2))
@@ -152,6 +159,14 @@ def phrases():
 
 
 PHRASES = phrases()
+# SUB_EDIT: {"auto phrase as transcribed": "subtitle as edited"} - localisation of the on-screen subtitles only (the voice
+# stays as recorded); an edited line keeps the timing of the phrase it replaces. Printed with --events for authoring.
+_SE = {N(k): v for k, v in G("SUB_EDIT", {}).items()}
+PHRASES = [(a, b, [_SE[N(" ".join(w))]] if N(" ".join(w)) in _SE else w) for a, b, w in PHRASES]
+# SUBS: [(t0, t1, "line")] in edit seconds - a fully localised subtitle track that replaces the automatic phrases
+# (whole spoken sentences split at natural pauses, sentence case, punctuation); the recorded voice is not changed.
+if G("SUBS"):
+    PHRASES = [(a, b, [N(x)]) for a, b, x in SUBS]
 
 
 def cap_img(words):
