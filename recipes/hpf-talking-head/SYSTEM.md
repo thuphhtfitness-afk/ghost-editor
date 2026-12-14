@@ -186,3 +186,17 @@ Chạy với `HPF_OVERLAY=overlay_human.py final.py ...`; plan theo mẫu `examp
   không đảo ngữ kiểu dịch tiếng Anh, không phóng đại ("hết bị gù" → "cải thiện dáng gù"). Giọng thu giữ nguyên.
 - Clip 0175 sau 43 s là khung trống (chỉ có tiếng): mọi đoạn lấy tiếng từ đó phải phủ B-roll hết.
 - Kết bằng montage có nghĩa (HLV hướng dẫn, khách tập, dáng đứng sau khi chỉnh) + CTA, không kết bằng talking head dài.
+
+## Anatomy-to-exercise + re-edit feedback (12/2026, video B v3)
+- **Sub = đúng lời HLV nói.** Chỉ bỏ từ đệm ("cái") và sửa lỗi nhận dạng; không thay từ khác (chủ kênh bắt lỗi "giúp mọi nhóm cơ"
+  khi HLV nói "để cho tất cả các nhóm cơ"). Viết `SUBS` theo giây gốc của từng piece rồi quy đổi bằng `_at`.
+- Lời thoại liền mạch: mỗi piece là một câu trọn ý (hook bắt đầu từ đầu ý, ví dụ "Thông thường thì chúng ta ở cuộc sống hiện
+  tại…"); đổi hình bằng B-roll/punch-in trên cùng clip đồng bộ tiếng, không quay lại góc nói nhiều lần.
+- Nhân vật: mẫu áo đen = nhân vật đánh giá (nghiêng, sau lưng, cận vai, tay HLV chạm/chỉnh). Ưu tiên cảnh trám có HLV chạm
+  vào mẫu áo đen, sau đó mới tới khách tập tạ; không chèn squat/tập chung để lấp chỗ.
+- Nhóm cơ được nhắc → card giải phẫu nền đen (`anatomy_plate.py`): bản vẽ chuẩn (Gray's 1918 / Bouglé 1899, public domain),
+  một màu nhấn, cơ khác xám mờ, nhãn tiếng Việt tĩnh, không glow / hologram / line bay; xuất hiện đúng lúc từ đó được nói,
+  ~1.5–3 s, rồi hard cut sang bài tập của nhóm cơ đó. Nhãn nhỏ tên bài (Romanian Deadlift, Hip Thrust, Face Pull…) chỉ khi bài
+  đang trên hình và đã được gọi tên.
+- Thiếu footage / hình giải phẫu chuẩn thì **đánh dấu thiếu**, không tự tạo. (v3 thiếu bản vẽ cơ mông lớn lớp nông.)
+- C0004 = seated cable row quay ngang, lưng hở thấy xương bả vai, HLV chạm lưng (xoay "cw").
