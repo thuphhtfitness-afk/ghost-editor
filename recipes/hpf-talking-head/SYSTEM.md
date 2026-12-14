@@ -165,3 +165,7 @@ Chạy với `HPF_OVERLAY=overlay_human.py final.py ...`; plan theo mẫu `examp
 - **Ghi chú (`NOTES`)**: ít, ngắn, nói công dụng bằng tiếng Việt trước, tên bài tiếng Anh sau.
 - **Theo chiến lược nội dung:** khách mục tiêu dân văn phòng 30+. Hook = hệ quả trong đời sống (đau, mỏi, dáng), không phải
   chuyện trong phòng tập. Cuối video: dòng an toàn (`SAFETY`) + CTA hỏi comment hoặc đặt buổi thẩm định (`CTA`), chữ trên hình, rồi outro.
+- **Nhịp cho người xem (nhận xét lần 2 của chủ kênh: "hơi chán"):** mở bằng HÌNH, không chỉ lời (vd. dừng hình + đường dọi
+  tai–vai–hông–gối, `PLUMB`); đổi hình 3-5 s có lý do (cảnh rộng → cận bộ phận → HLV chỉnh tay → cảnh tập); dùng cả đoạn hậu trường
+  HLV chỉnh dáng (tắt tiếng) làm hình minh hoạ; ~40-50 s; mỗi câu nói về bài tập phải có cảnh bài đó, quay ở HT nếu có.
+  Video thiếu cảnh trám bắt buộc (vd. bài giãn) thì để lại, chưa dựng.

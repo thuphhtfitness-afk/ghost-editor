@@ -195,8 +195,38 @@ def fit(txt, size, col, maxw=W - 90):
     return im
 
 
+def plumb(c, t, pl):
+    """posture check drawn on a frozen frame: a dashed plumb line grows up, then ear / shoulder / hip / knee dots, each with
+    a small label, appear one after another (no bounce)"""
+    u = t - pl["t0"]
+    a = fade(t, pl["t0"], pl["t1"], 0.15)
+    if a <= 0:
+        return
+    lay = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(lay)
+    x = pl["x"]; ytop, ybot = pl["top"], pl["bottom"]
+    k = min(1, u / 0.5)
+    y_now = ybot - (ybot - ytop) * k
+    yy = ybot
+    while yy > y_now:
+        d.line((x, yy, x, max(y_now, yy - 26)), fill=(255, 255, 255, 230), width=5)
+        yy -= 44
+    for i, (px, py, lab) in enumerate(pl["pts"]):
+        ui = u - 0.55 - 0.28 * i
+        if ui <= 0:
+            continue
+        al = int(255 * min(1, ui / 0.15))
+        d.ellipse((px - 17, py - 17, px + 17, py + 17), fill=GOLD[:3] + (al,), outline=(0, 0, 0, al), width=3)
+        lim = pill(lab, F_SMALL, fill=(0, 0, 0, int(150 * al / 255)))
+        lay.alpha_composite(lim, (int(px - 40 - lim.width), int(py - lim.height / 2)))
+    if a < 1:
+        lay.putalpha(lay.split()[3].point(lambda v: int(v * a)))
+    c.alpha_composite(lay)
+
+
 def frame(t):
     c = Image.new("RGBA", (W, H))
+    if G("PLUMB"):
+        plumb(c, t, PLUMB)
     ti = G("TITLE")
     in_title = ti and t < ti["until"]
     if in_title:
