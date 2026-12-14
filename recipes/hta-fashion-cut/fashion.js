@@ -830,8 +830,54 @@ function pickMime(){
   return list.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
 }
 $('fxQual').onchange = persist;
+function showResult(blob, ext, note){
+  const name = (mode === 'd2b' ? 'hta-detail-to-body-' : 'hta-fashion-') + new Date().toISOString().slice(0, 10) + '-' + Math.round(total()) + 's.' + ext;
+  S.setExport(blob, name, mode);
+  $('fxEProg').style.width = '100%';
+  $('fxStatus').textContent = 'Xong · 1080×1920 · 30 fps · ' + fmt2(total()) + ' · ' + (blob.size / 1048576).toFixed(1) + ' MB · ' + ext.toUpperCase() + (note || '');
+  const v = document.createElement('video'); v.src = URL.createObjectURL(blob); v.controls = true; v.playsInline = true;
+  const row = document.createElement('div'); row.className = 'row'; row.style.marginTop = '12px';
+  const dl = document.createElement('button'); dl.className = 'primary'; dl.textContent = 'Tải ' + ext.toUpperCase(); dl.onclick = () => S.offer(blob, name);
+  const pb = document.createElement('button'); pb.className = 'go'; pb.textContent = 'Chốt video này →'; pb.onclick = S.toPub;
+  row.append(dl, pb); $('fxOut').innerHTML = ''; $('fxOut').append(v, row);
+  S.offer(blob, name);
+}
+/** Music cut to the video length with the same 0.45s fade-out as the preview. */
+async function musicMix(T){
+  if (!state.music) return null;
+  const sr = state.music.buf.sampleRate, oc = new OfflineAudioContext(2, Math.ceil(T * sr), sr);
+  const src = oc.createBufferSource(), g = oc.createGain(); src.buffer = state.music.buf; src.connect(g); g.connect(oc.destination);
+  g.gain.setValueAtTime(1, 0); g.gain.setValueAtTime(1, Math.max(0, T - 0.45)); g.gain.linearRampToValueAtTime(0, T);
+  src.start(0, +$('fxOff').value || 0);
+  return oc.startRendering();
+}
+/* Frame-exact export: every frame is seeked and drawn at its exact time, then encoded at a constant 30 fps (see renderOffline in the page). */
+async function exportOffline(){
+  stop(); clearTimeout(prepTimer);
+  let cancelled = false; state.rec = {state: 'offline'};
+  $('fxCancel').hidden = false; $('fxCancel').onclick = () => { cancelled = true; };
+  $('fxOut').innerHTML = ''; $('fxEProg').style.width = '0%'; $('fxExport').disabled = true;
+  try {
+    for (let k = 0; k < 50 && state.items.some(x => !x.el); k++) await new Promise(r => setTimeout(r, 100));
+    const T = total(), audio = await musicMix(T);
+    const blob = await S.renderOffline({T, audio, bps: (+$('fxQual').value || 12) * 1e6, cancelled: () => cancelled,
+      onProg: p => { $('fxEProg').style.width = (p * 100).toFixed(1) + '%'; $('fxStatus').textContent = 'Đang dựng từng khung ' + Math.round(p * 100) + '% · để tab mở cho tới khi xong'; },
+      frame: async t => {
+        const i = idxAt(t), x = state.items[i];
+        if (x.el) { if (x.el.readyState < 1) await loaded(x.el); await seek(x.el, x.in + (t - startOf(i)) + 0.013); }
+        paint(x.el, x);
+      }});
+    state.rec = null; $('fxCancel').hidden = true; renderTimeline();
+    if (!blob) { $('fxStatus').textContent = 'Đã huỷ.'; $('fxEProg').style.width = '0%'; return; }
+    showResult(blob, 'mp4');
+  } catch (e) {
+    state.rec = null; $('fxCancel').hidden = true; renderTimeline();
+    $('fxStatus').textContent = 'Không dựng được video: ' + (e && e.message || e);
+  }
+}
 $('fxExport').onclick = async () => {
   if (state.rec || !state.items.length) return;
+  if (S.offlineSupport && await S.offlineSupport()) return exportOffline();
   if (!window.MediaRecorder || !cv.captureStream) { $('fxStatus').textContent = 'Trình duyệt này không ghi được video. Dùng Chrome hoặc Edge trên máy tính.'; return; }
   stop();
   const mime = pickMime(), stream = cv.captureStream(30);
@@ -846,16 +892,7 @@ $('fxExport').onclick = async () => {
     state.rec = null; $('fxCancel').hidden = true; renderTimeline();
     if (cancelled) { $('fxStatus').textContent = 'Đã huỷ.'; $('fxEProg').style.width = '0%'; return; }
     const blob = new Blob(chunks, {type: ext === 'mp4' ? 'video/mp4' : 'video/webm'});
-    const name = (mode === 'd2b' ? 'hta-detail-to-body-' : 'hta-fashion-') + new Date().toISOString().slice(0, 10) + '-' + Math.round(total()) + 's.' + ext;
-    S.setExport(blob, name, mode);
-    $('fxEProg').style.width = '100%';
-    $('fxStatus').textContent = 'Xong · 1080×1920 · ' + fmt2(total()) + ' · ' + (blob.size / 1048576).toFixed(1) + ' MB · ' + ext.toUpperCase() + (ext !== 'mp4' ? ' (trình duyệt này không ghi được MP4)' : '');
-    const v = document.createElement('video'); v.src = URL.createObjectURL(blob); v.controls = true; v.playsInline = true;
-    const row = document.createElement('div'); row.className = 'row'; row.style.marginTop = '12px';
-    const dl = document.createElement('button'); dl.className = 'primary'; dl.textContent = 'Tải ' + ext.toUpperCase(); dl.onclick = () => S.offer(blob, name);
-    const pb = document.createElement('button'); pb.className = 'go'; pb.textContent = 'Chốt video này →'; pb.onclick = S.toPub;
-    row.append(dl, pb); $('fxOut').innerHTML = ''; $('fxOut').append(v, row);
-    S.offer(blob, name);
+    showResult(blob, ext, ' · ghi theo thời gian thực (trình duyệt này không có WebCodecs), có thể giật nếu máy yếu');
   };
   $('fxOut').innerHTML = ''; $('fxEProg').style.width = '0%'; $('fxStatus').textContent = 'Đang dựng ' + fmt2(total()) + '…';
   $('fxExport').disabled = true;

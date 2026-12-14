@@ -310,7 +310,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--mute)}
         <h2>Xuất 1080 × 1920</h2>
         <div class="fields" style="margin-bottom:12px"><label>Chất lượng<select id="fxQual"><option value="12">Cao · 12 Mbps (tải về)</option><option value="2.5">Nhẹ · 2,5 Mbps (gửi thẳng lên Drive khi chốt)</option></select></label></div>
         <div class="row"><button class="primary" id="fxExport" disabled>Xuất &amp; tải MP4</button><button id="fxCancel" hidden>Huỷ</button></div>
-        <p class="note">Dựng theo thời gian thực trong trình duyệt, 30 fps. MP4 trên Chrome và Edge bản mới; trình duyệt khác có thể ra WebM.</p>
+        <p class="note">Dựng từng khung chính xác, đủ 30 fps, MP4 H.264 (Chrome, Edge bản mới). Máy chậm thì xuất lâu hơn chứ không mất khung. Để tab mở cho tới khi xong.</p>
         <div class="bar"><i id="fxEProg"></i></div>
         <div class="status" id="fxStatus"></div>
         <div id="fxOut"></div>
@@ -411,6 +411,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--mute)}
 <div class="tip" id="tip" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="mp4-muxer.js"></script>
 <script>
 {
 const W = 720, H = 1280;
@@ -730,6 +731,7 @@ function draw(){
   else if (tpl === 'hook') drawHook(ctx, ok ? t : 1, ok ? T : 0);
 }
 function loop(){
+  if (rec && rec.state === 'offline') { requestAnimationFrame(loop); return; }
   const c = clips[cur];
   if (c && tpl === 'pantone' && lay.occl && segState === 'ready') segFrame(c.v);
   draw(); const {t, T} = updTime();
@@ -783,6 +785,82 @@ SL.forEach(([id, k, out, f]) => { $(id).oninput = e => { lay[k] = +e.target.valu
 $('shadow').onchange = e => { lay.shadow = e.target.checked; save(); draw(); };
 $('occl').onchange = e => { lay.occl = e.target.checked; save(); if (lay.occl) loadSeg(); draw(); };
 
+/* ---------- frame-exact offline render ----------
+   Each output frame is drawn at its exact time (seek, then draw) and encoded with WebCodecs (H.264 + AAC/Opus) into an MP4 with a constant 30 fps.
+   Nothing depends on how fast the machine plays video, so slow decoding makes the export take longer instead of dropping frames. */
+const FPS = 30;
+async function offlineSupport(){
+  if (!window.VideoEncoder || !window.VideoFrame || !window.Mp4Muxer) return null;
+  for (const codec of ['avc1.640028', 'avc1.4d0028', 'avc1.42002a']) {
+    try { const r = await VideoEncoder.isConfigSupported({codec, width: W, height: H, bitrate: 8e6, framerate: FPS}); if (r.supported) return codec; } catch (e) {}
+  }
+  return null;
+}
+async function audioCodec(sr, ch){
+  if (!window.AudioEncoder || !window.AudioData) return null;
+  for (const [c, m] of [['mp4a.40.2', 'aac'], ['opus', 'opus']]) {
+    try { const r = await AudioEncoder.isConfigSupported({codec: c, sampleRate: sr, numberOfChannels: ch, bitrate: 160000}); if (r.supported) return {codec: c, mux: m}; } catch (e) {}
+  }
+  return null;
+}
+/** opts: {T, frame: async t => draws the frame for time t on cv, audio: AudioBuffer|null, bps, onProg(f), cancelled()} → Blob (video/mp4) or null when cancelled */
+async function renderOffline(opts){
+  const codec = await offlineSupport(); if (!codec) throw new Error('nosupport');
+  const n = Math.max(1, Math.round(opts.T * FPS)), ab = opts.audio;
+  const ac = ab ? await audioCodec(ab.sampleRate, Math.min(2, ab.numberOfChannels)) : null;
+  const target = new Mp4Muxer.ArrayBufferTarget();
+  const muxer = new Mp4Muxer.Muxer({target, fastStart: 'in-memory', firstTimestampBehavior: 'offset',
+    video: {codec: 'avc', width: W, height: H, frameRate: FPS},
+    audio: ac ? {codec: ac.mux, sampleRate: ab.sampleRate, numberOfChannels: Math.min(2, ab.numberOfChannels)} : undefined});
+  let err = null;
+  const ve = new VideoEncoder({output: (c, m) => muxer.addVideoChunk(c, m), error: e => { err = e; }});
+  ve.configure({codec, width: W, height: H, bitrate: opts.bps || 12e6, framerate: FPS, latencyMode: 'quality', avc: {format: 'avc'}});
+  for (let i = 0; i < n; i++) {
+    if (opts.cancelled && opts.cancelled()) { try { ve.close(); } catch (e) {} return null; }
+    if (err) throw err;
+    await opts.frame(i / FPS);
+    const vf = new VideoFrame(cv, {timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS)});
+    ve.encode(vf, {keyFrame: i % (FPS * 2) === 0}); vf.close();
+    while (ve.encodeQueueSize > 6) await new Promise(r => setTimeout(r, 4));
+    if (opts.onProg) opts.onProg((i + 1) / n);
+  }
+  await ve.flush(); ve.close();
+  if (ac) {
+    const ch = Math.min(2, ab.numberOfChannels), sr = ab.sampleRate, len = Math.min(ab.length, Math.round(opts.T * sr));
+    const ae = new AudioEncoder({output: (c, m) => muxer.addAudioChunk(c, m), error: e => { err = e; }});
+    ae.configure({codec: ac.codec, sampleRate: sr, numberOfChannels: ch, bitrate: 160000});
+    const step = 4096, chans = [...Array(ch)].map((_, k) => ab.getChannelData(k));
+    for (let o = 0; o < len; o += step) {
+      const m = Math.min(step, len - o), buf = new Float32Array(m * ch);
+      for (let k = 0; k < ch; k++) buf.set(chans[k].subarray(o, o + m), k * m);
+      const ad = new AudioData({format: 'f32-planar', sampleRate: sr, numberOfFrames: m, numberOfChannels: ch, timestamp: Math.round(o * 1e6 / sr), data: buf});
+      ae.encode(ad); ad.close();
+    }
+    await ae.flush(); ae.close();
+  }
+  if (err) throw err;
+  muxer.finalize();
+  return new Blob([target.buffer], {type: 'video/mp4'});
+}
+const seekTo = (v, t) => new Promise(res => {
+  t = Math.max(0, Math.min(t, (v.duration || t + 1) - 0.001));
+  if (Math.abs(v.currentTime - t) < 1e-4 && v.readyState >= 2) return res();
+  let done = false; const f = () => { if (done) return; done = true; v.removeEventListener('seeked', f); res(); };
+  v.addEventListener('seeked', f); v.currentTime = t; setTimeout(f, 5000);
+});
+/** Original sound of the clips, laid end to end; null when no clip has an audio track the browser can decode. */
+async function clipsAudio(){
+  const sr = 48000, T = total(); if (!T) return null;
+  const oc = new OfflineAudioContext(2, Math.ceil(T * sr), sr); let any = false;
+  for (let i = 0; i < clips.length; i++) {
+    try {
+      const buf = await oc.decodeAudioData(await (await fetch(clips[i].v.src)).arrayBuffer());
+      const s = oc.createBufferSource(); s.buffer = buf; s.connect(oc.destination); s.start(offset(i), 0, clips[i].v.duration); any = true;
+    } catch (e) {}
+  }
+  return any ? oc.startRendering() : null;
+}
+
 /* ---------- export ---------- */
 let rec = null, chunks = [], cancelled = false, lastExport = null;
 function pickMime(){
@@ -791,6 +869,7 @@ function pickMime(){
 }
 $('exportBtn').onclick = async () => {
   if (!clips.length || rec) return;
+  if (await offlineSupport()) return exportOffline();
   if (!window.MediaRecorder || !cv.captureStream) { $('status').textContent = 'Trình duyệt này không hỗ trợ ghi video. Hãy thử Chrome hoặc Edge trên máy tính.'; return; }
   ensureAudio(); stopAll();
   const mime = pickMime(), bps = (+$('qual').value || 8) * 1e6;
@@ -809,7 +888,34 @@ $('exportBtn').onclick = async () => {
   rec.start(500); playing = true; $('playBtn').textContent = '❚❚';
   clips[0].v.play().catch(() => { $('status').textContent = 'Trình duyệt chặn phát video; bấm Xuất lại.'; stopExport(); });
 };
-$('cancelBtn').onclick = () => { cancelled = true; stopExport(); };
+async function exportOffline(){
+  stopAll(); cancelled = false; rec = {state: 'offline'};
+  $('out').innerHTML = ''; $('prog').style.width = '0%'; $('exportBtn').disabled = true; $('cancelBtn').hidden = false;
+  $('status').textContent = 'Đang chuẩn bị âm thanh…';
+  try {
+    const T = total(), audio = await clipsAudio();
+    if (tpl === 'pantone' && lay.occl && segState !== 'ready') await loadSeg();
+    prevM = null;
+    const t0 = performance.now();
+    const blob = await renderOffline({T, audio, bps: (+$('qual').value || 8) * 1e6, cancelled: () => cancelled,
+      onProg: p => { $('prog').style.width = (p * 100).toFixed(1) + '%'; $('status').textContent = 'Đang dựng từng khung ' + Math.round(p * 100) + '% (không cần giữ máy rảnh, chỉ cần để tab mở)'; },
+      frame: async t => {
+        let i = 0; while (i < clips.length - 1 && t >= offset(i + 1)) i++;
+        cur = i; await seekTo(clips[i].v, t - offset(i) + 0.4 / FPS); // aim inside the source frame, not on its edge
+        if (tpl === 'pantone' && lay.occl && segState === 'ready') segFrame(clips[i].v);
+        draw();
+      }});
+    if (!blob) { rec = null; finish(''); return; }
+    chunks = [blob]; rec = null;
+    console.info('offline render', ((performance.now() - t0) / 1000).toFixed(1) + 's');
+    finish('video/mp4');
+  } catch (e) {
+    rec = null; $('cancelBtn').hidden = true; renderClips();
+    $('status').textContent = 'Không dựng được video: ' + (e && e.message || e);
+  }
+  cur = 0; clips.forEach(c => { c.v.currentTime = 0; }); draw();
+}
+$('cancelBtn').onclick = () => { cancelled = true; if (rec && rec.state === 'offline') return; stopExport(); };
 function stopExport(){ stopAll(); if (rec && rec.state !== 'inactive') rec.stop(); }
 function slug(s){ return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'video'; }
 async function finish(mime){
@@ -1050,7 +1156,7 @@ function renderDash(){
 /* ---------- shared with fashion.js ---------- */
 window.__studio = {cv, esc, fmt, offer, segment: segmentStill, slug,
   setExport: (blob, name, t) => { lastExport = {blob, name, type: blob.type, tpl: t || 'fashion'}; },
-  toPub: () => $('t-pub').click(), getTpl: () => tpl};
+  toPub: () => $('t-pub').click(), getTpl: () => tpl, renderOffline, offlineSupport};
 
 /* ---------- boot ---------- */
 syncLay(); renderCards(); renderClips(); renderTplSel();
