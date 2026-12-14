@@ -136,7 +136,7 @@ BROLL = [   # (t0, t1, clip, clip second, zoom, x, y[, rotation])
     # 2 HOOK: coach on camera for "cuộc sống hiện tại ... ngồi nhiều", then the black-dress model
     (_at(2, 29.60), _at(2, 34.24), "raw/0173.mp4", 29.60, 2.1, 0.55, 0.50),         # joined posture dots + red plumb line
     (_at(2, 34.24), _at(2, 36.66), "raw/0173.mp4", 34.24, 2.8, 0.556, 0.433),      # close on shoulders
-    (_at(2, 36.66), _end(2), "raw_splitA.mp4", 0.0, 1.0, 0.5, 0.5),                # "trông dáng đứng bị gù": hunch photo / the model (synced)
+    (_at(2, 36.66), _end(2), "raw_splitA.mp4", 0.0, 1.0, 0.5, 0.5),                # "trông dáng đứng bị gù": owner photo, hunched above / upright (mirrored) below
     (_at(3), _end(3), "raw_splitB.mp4", 0.0, 1.0, 0.5, 0.5),                       # "Và khi mà bị gù như thế này" (synced)
     # 1 coach only (piece framing), 2 coach-guided training (fewer inserts than v4)
     (_at(14), _at(14, B + 78.26), "raw/0174.mp4", 6.4, 1.5, 0.50, 0.45),             # approved: coach behind the model

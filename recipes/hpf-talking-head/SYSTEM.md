@@ -239,3 +239,6 @@ Chạy với `HPF_OVERLAY=overlay_human.py final.py ...`; plan theo mẫu `examp
   thay cho tai–vai ở các đoạn đó. Nhiều chuỗi chấm: `CHAINS = [dict(...), ...]`; `track.py` nhận thêm start/dur để bám trên plate.
 - Phụ đề > 36 ký tự bị tự thu nhỏ: tách thành 2 nhịp theo thời gian từng từ.
 - Còn thiếu: bản vẽ chuẩn xương chậu nhìn nghiêng và cơ đùi trước nhìn nghiêng (không tự vẽ).
+- Khung chia đôi "bị gù" (sửa của chủ kênh): cả hai nửa dùng ảnh chủ kênh gửi: dáng gù ở trên, dáng thẳng ở dưới, **lật ảnh để
+  hai người cùng quay một hướng**. Nền trắng nên phụ đề trong đoạn đó chuyển chữ gần đen (`CAP_DARK = [(t0, t1)]`), cùng font,
+  không thêm khung. plate.py đưa mtime của clip vào tên cache, dựng lại clip cùng tên không bị dùng bản cũ.

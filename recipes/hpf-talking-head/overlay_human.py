@@ -34,7 +34,7 @@ CAP_Y = G("CAP_Y", 1470)
 _cache = {}
 
 
-def shadowed(parts, f, pad=24):
+def shadowed(parts, f, pad=24, shadow=(0, 0, 0, 170)):
     """parts = [(text, colour)] on one line; soft shadow, no glow, no stroke"""
     parts = [(N(t), c) for t, c in parts]
     d0 = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
@@ -46,7 +46,7 @@ def shadowed(parts, f, pad=24):
     ds, d = ImageDraw.Draw(sh), ImageDraw.Draw(im)
     x = pad
     for (t, c), tw in zip(parts, widths):
-        ds.text((x, pad + 3), t, font=f, fill=(0, 0, 0, 170))
+        ds.text((x, pad + 3), t, font=f, fill=shadow)
         d.text((x, pad), t, font=f, fill=c)
         x += tw
     sh = sh.filter(ImageFilter.GaussianBlur(5))
@@ -169,8 +169,9 @@ if G("SUBS"):
     PHRASES = [(a, b, [N(x)]) for a, b, x in SUBS]
 
 
-def cap_img(words):
-    key = ("cap", tuple(words))
+def cap_img(words, dark=False):
+    """dark=True: near-black caption with a faint light shadow, for a white still under the caption (CAP_DARK windows)"""
+    key = ("cap", tuple(words), dark)
     if key in _cache:
         return _cache[key]
     txt = " ".join(words)
@@ -183,8 +184,8 @@ def cap_img(words):
                     hot[j] = True
     parts = []
     for i, (w, h) in enumerate(zip(words, hot)):
-        parts.append((w + (" " if i < len(words) - 1 else ""), GOLD if h else WHITE))
-    im = shadowed(parts, F_CAP)
+        parts.append((w + (" " if i < len(words) - 1 else ""), GOLD if h else ((24, 24, 24, 255) if dark else WHITE)))
+    im = shadowed(parts, F_CAP, shadow=(255, 255, 255, 120) if dark else (0, 0, 0, 170))
     if im.width > W - 60:
         im = im.resize((W - 60, int(im.height * (W - 60) / im.width)), Image.LANCZOS)
     _cache[key] = im
@@ -321,7 +322,8 @@ def frame(t):
     if not (in_title and ti.get("hide_caps")):
         for s0, s1, ws in PHRASES:
             if s0 <= t < s1:
-                paste(c, cap_img(ws), W / 2, CAP_Y, 1)
+                dk = any(a_ <= t < b_ for a_, b_ in G("CAP_DARK", []))
+                paste(c, cap_img(ws, dk), W / 2, CAP_Y, 1)
                 break
     wm = G("WATERMARK")
     if wm and t < TOTAL / 30 + 0.3:

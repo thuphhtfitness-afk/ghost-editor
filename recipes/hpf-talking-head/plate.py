@@ -108,7 +108,8 @@ for k, br_ in enumerate(BROLL):
     rot = br_[7] if len(br_) > 7 else None
     t0, t1 = to_edit(o0), to_edit(o1)
     n = round(t1 * FPS) - round(t0 * FPS)      # from rounded edges: back-to-back inserts leave no 1-frame gap
-    out = f"build/broll/{k:02d}_{os.path.basename(src)}_{ss}_{n}_{bz}_{bx}_{by}_{rot}.mp4"
+    out = (f"build/broll/{k:02d}_{os.path.basename(src)}_{ss}_{n}_{bz}_{bx}_{by}_{rot}"
+           f"_{int(os.path.getmtime(src))}.mp4")   # mtime: a rebuilt clip with the same name is not served from cache
     cut(src, ss, n, crop_expr(src, bz, bx, by, rot), out)
     brs.append({"file": out, "t0": round(t0 * FPS) / FPS, "n": n})
 json.dump(brs, open("build/broll.json", "w"), indent=1)

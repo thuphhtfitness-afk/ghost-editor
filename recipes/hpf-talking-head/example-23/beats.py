@@ -107,3 +107,5 @@ _S = [
 SFX = ([(0.0, "sfx/riser.wav", -14)] + [(c["t0"] + 0.3, "sfx/click.wav", -14) for c in CHAINS]
        + [(F(t) - 0.02, "sfx/shutter.wav", -7) for t in (58.59, 67.31, 69.07, 78.19)])
 SUBS = [(E(i, a), E(i, b) + 0.02, t) for i, a, b, t in _S]
+# split frame (both stills on white: hunched above, upright below, same direction): captions in near-black there
+CAP_DARK = [(float(_at(2, 36.66)[1:]), _PE(3))]
