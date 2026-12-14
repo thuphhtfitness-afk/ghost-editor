@@ -33,7 +33,8 @@ fa.append(f"[3:a]aformat=sample_rates=48000:channel_layouts=mono,volume={bed_db}
 fa.append("[bd0][sc]sidechaincompress=threshold=0.015:ratio=6:attack=25:release=450:makeup=1[bd]")
 mix = ["[vo]", "[bd]"]
 for i, (t, name, db) in enumerate(ev["sfx"]):
-    f = "audio/click.wav" if name == "@click" else f"{S}/library/sfx/{name}.wav"
+    f = ("audio/click.wav" if name == "@click" else name if name.endswith(".wav")     # a reel-local file, e.g. sfx/shutter.wav
+         else f"{S}/library/sfx/{name}.wav")
     inp += ["-i", f]
     fa.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=mono,volume={db}dB,adelay={int(t * 1000)}[s{i}]")
     mix.append(f"[s{i}]"); k += 1

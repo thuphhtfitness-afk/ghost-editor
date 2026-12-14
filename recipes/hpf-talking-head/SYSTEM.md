@@ -209,3 +209,20 @@ Chạy với `HPF_OVERLAY=overlay_human.py final.py ...`; plan theo mẫu `examp
   có tình trạng gù") rồi mới vào CTA.
 - Đã sửa lỗi nháy 1 frame nền giữa hai cảnh chèn liền nhau (plate.py tính số frame từ mép đã làm tròn; final.py bật overlay
   theo cửa sổ nửa frame, `eof_action=repeat`). Kiểm tra bằng cách so từng frame với plate ở các đoạn plate trống.
+
+## v5 notes (12/2026, owner feedback on v4)
+- **Mở đầu = âm intro + vào thẳng ý chính.** Cắt câu dẫn ("Thông thường thì chúng ta ở…"), hook bắt đầu đúng âm đầu của
+  "cuộc sống hiện tại…" (tìm bằng năng lượng âm, ASR lệch); `PRE_ROLL = 1.3` giữ khung đầu + tiêu đề trong lúc chạy âm intro
+  (riser từ video tham chiếu 2 của chủ kênh). Khi có `PRE_ROLL`, `timeline()` của plan bắt đầu từ `PRE_ROLL` (như example-14).
+- **Đường nối các điểm dáng đứng kiểu video tham chiếu 1:** `CHAIN` trong beats (overlay_human `chain()`): đường dọi đỏ mảnh
+  dọc khung, chấm tròn trắng (tai → cổ → vai → hông) nối dần bằng đường trắng mảnh, nhãn nhỏ; vẽ TRÊN footage đang chạy và
+  bám theo người bằng `track.py` (template match), không đứng hình. Không đặt chấm dưới y ~1600 (đè phụ đề).
+- **"Bị gù" → chia đôi khung:** trên = ảnh minh hoạ dáng gù chủ kênh gửi, dưới = mẫu áo đen nghiêng đầu (clip dựng sẵn
+  `vstack`, phụ đề nằm ở nửa dưới trên footage).
+- **Ít cảnh trám hơn:** câu chuyển ý cho HLV nói trên hình (crop chặt chỉ HLV khi khung rộng có mẫu chưa duyệt), chỉ chèn
+  cảnh đúng nội dung câu.
+- **Giải phẫu ưu tiên vẽ lên cơ thể** (như ref 1): `onbody.py` dán bản Gray409 lên lưng trần của khách (chỉ trên vùng da, tóc/dây/áo
+  vẫn ở trên), bám người theo template match, một màu nhấn cho cơ được nhắc. Card nền đen chỉ dùng khi không có footage
+  góc đúng (đùi sau, ngực).
+- **Gọi tên bài tập → tiếng chụp ảnh (shutter)** đúng lúc nhãn tên bài hiện. `SFX = [(t, "sfx/x.wav", dB)]` trong beats;
+  final.py nhận đường dẫn .wav tại reel. Mức: intro -4 dB, shutter -5 dB (nghe rõ trên giọng, không át).

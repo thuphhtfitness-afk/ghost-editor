@@ -238,10 +238,63 @@ def plumb(c, t, pl):
     c.alpha_composite(lay)
 
 
+def chain(c, t, pl):
+    """reference-1 style posture check ON moving footage: a thin red vertical line, then white ring dots (ear, neck,
+    shoulder, ...) joined one by one by a thin white line. pl["track"] = per-frame (dx, dy) of the body in the clip that
+    starts at pl["clip_t0"] (tools/track.py), so the marks stay on the body. No glow, no bounce."""
+    a = fade(t, pl["t0"], pl["t1"], 0.12)
+    if a <= 0:
+        return
+    u = t - pl["t0"]
+    tr = pl.get("track") or [(0, 0)]
+    k = min(len(tr) - 1, max(0, int(round((t - pl.get("clip_t0", pl["t0"])) * 30))))
+    dx, dy = tr[k]
+    lay = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(lay)
+    sh = Image.new("RGBA", (W, H)); ds = ImageDraw.Draw(sh)
+    if pl.get("plumb_x") is not None:
+        x = pl["plumb_x"] + dx; g = min(1, u / 0.3)
+        d.line((x, 0, x, H * g), fill=(230, 40, 40, 255), width=5)
+    pts = [(px + dx, py + dy, lab) for px, py, lab in pl["pts"]]
+    seg = pl.get("seg", 0.22)
+    for i, (px, py, lab) in enumerate(pts):
+        ui = u - 0.3 - seg * i
+        if ui <= 0:
+            break
+        if i:
+            qx, qy, _ = pts[i - 1]; g = min(1, ui / seg)
+            ex, ey = qx + (px - qx) * g, qy + (py - qy) * g
+            ds.line((qx, qy + 2, ex, ey + 2), fill=(0, 0, 0, 140), width=4)
+            d.line((qx, qy, ex, ey), fill=(255, 255, 255, 255), width=4)
+            if g < 1:
+                break
+    for i, (px, py, lab) in enumerate(pts):
+        ui = u - 0.3 - seg * max(0, i - 1) - (seg if i else 0)
+        if ui <= 0:
+            break
+        al = int(255 * min(1, ui / 0.1))
+        ds.ellipse((px - 17, py - 15, px + 17, py + 19), outline=(0, 0, 0, int(al * 0.55)), width=4)
+        d.ellipse((px - 16, py - 16, px + 16, py + 16), fill=(0, 0, 0, int(al * 0.25)), outline=(255, 255, 255, al), width=4)
+        d.ellipse((px - 6, py - 6, px + 6, py + 6), fill=(255, 255, 255, al))
+        if lab:
+            lim = shadowed([(lab, (255, 255, 255, 255))], F_SMALL, pad=10)
+            if al < 255:
+                lim.putalpha(lim.split()[3].point(lambda v: int(v * al / 255)))
+            side = pl.get("label_side", -1)
+            lx = px - 30 - lim.width if side < 0 else px + 30
+            lay.alpha_composite(lim, (int(lx), int(py - lim.height / 2)))
+    sh = sh.filter(ImageFilter.GaussianBlur(2))
+    sh.alpha_composite(lay); lay = sh
+    if a < 1:
+        lay.putalpha(lay.split()[3].point(lambda v: int(v * a)))
+    c.alpha_composite(lay)
+
+
 def frame(t):
     c = Image.new("RGBA", (W, H))
     if G("PLUMB"):
         plumb(c, t, PLUMB)
+    if G("CHAIN"):
+        chain(c, t, CHAIN)
     ti = G("TITLE")
     in_title = ti and t < ti["until"]
     if in_title:
@@ -280,7 +333,7 @@ def frame(t):
 
 if __name__ == "__main__":
     if sys.argv[1] == "--events":
-        print(json.dumps({"total": TOTAL, "end": END, "sfx": [], "words": [(round(p[0], 2), " ".join(p[2])) for p in PHRASES]},
+        print(json.dumps({"total": TOTAL, "end": END, "sfx": [list(x) for x in G("SFX", [])], "words": [(round(p[0], 2), " ".join(p[2])) for p in PHRASES]},
                          ensure_ascii=False))
     elif sys.argv[1] == "--still":
         ts = [float(x) for x in sys.argv[2].split(",")]
