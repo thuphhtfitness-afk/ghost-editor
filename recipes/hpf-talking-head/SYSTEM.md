@@ -154,3 +154,14 @@ Duyệt sheet trước khi render: không đồ hoạ nào chạm mặt ở shot
 - **Đồ hoạ chuyển động làm bằng code** (intro, biểu đồ, giải thích nguyên lý) khi footage không có: dựng bằng xilo-opus-video
   ở 1080x1920 (`render(t)` + `render.py`), rồi đưa vào reel như một dòng `BROLL` (file mp4). Ở môi trường này đặt
   `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers`.
+
+## Kiểu "người thật dựng" (mặc định từ 12/2026, sửa của chủ kênh: video cũ "hơi AI edit")
+
+Chạy với `HPF_OVERLAY=overlay_human.py final.py ...`; plan theo mẫu `example-15/16/17`.
+- **Chuyển cảnh:** cắt thẳng; khung hình giữ nguyên trong một đoạn (không nhảy xa/gần ở mỗi lần cắt lặng, `GAP_KEEP = 0.45` giữ hơi thở).
+  Chỉ đẩy cận khi lời nói nhắc tới một bộ phận, vào đúng chỗ đó trên người thật (`FOCUS = {piece: (x, y)}`). Không flash, không whoosh, không SFX.
+- **Chữ:** một font (Be Vietnam Pro), trắng + một màu nhấn vàng. Phụ đề theo cụm 2-7 chữ, ngắt ở chỗ ngừng và trước hư từ
+  (thì, là, và, mà...), từ khoá tô vàng (`KEY`). Không tiêu đề mục ghim, không nảy, không gõ chữ. Tiêu đề mở đầu 2 dòng hiện thẳng.
+- **Ghi chú (`NOTES`)**: ít, ngắn, nói công dụng bằng tiếng Việt trước, tên bài tiếng Anh sau.
+- **Theo chiến lược nội dung:** khách mục tiêu dân văn phòng 30+. Hook = hệ quả trong đời sống (đau, mỏi, dáng), không phải
+  chuyện trong phòng tập. Cuối video: dòng an toàn (`SAFETY`) + CTA hỏi comment hoặc đặt buổi thẩm định (`CTA`), chữ trên hình, rồi outro.

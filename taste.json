@@ -486,8 +486,48 @@
      "hpf-talking-head"
     ]
    }
+  },
+  {
+   "id": "video-h-i-ai-edit",
+   "say": "video hơi AI edit, các vid AI same same: do transition và cách edit text; muốn edit thật hơn như người thật edit",
+   "from": "user",
+   "kind": "default",
+   "origin": "correction",
+   "source": [],
+   "reels": [
+    "posture-0173-0175"
+   ],
+   "first": "2026-12-14",
+   "last": "2026-12-14",
+   "times": 1,
+   "active": true,
+   "when": {
+    "style": [
+     "hpf-talking-head"
+    ]
+   }
+  },
+  {
+   "id": "video-ph-i-match-master",
+   "say": "video phải match master plan / target audience, không orient quá vào tệp đã biết tập",
+   "from": "user",
+   "kind": "check",
+   "origin": "correction",
+   "source": [],
+   "reels": [
+    "posture-0173-0175"
+   ],
+   "first": "2026-12-14",
+   "last": "2026-12-14",
+   "times": 1,
+   "active": true,
+   "when": {
+    "style": [
+     "hpf-talking-head"
+    ]
+   }
   }
  ],
  "reels": [],
- "updated": "2026-11-20"
+ "updated": "2026-12-14"
 }

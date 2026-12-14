@@ -8,7 +8,8 @@ bed = sys.argv[sys.argv.index("--bed") + 1] if "--bed" in sys.argv else "audio/b
 CRF = int(sys.argv[sys.argv.index("--crf") + 1]) if "--crf" in sys.argv else 15
 bed_db = float(sys.argv[sys.argv.index("--bed-db") + 1]) if "--bed-db" in sys.argv else -17
 os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-ev = json.loads(subprocess.run([sys.executable, f"{HERE}/overlay.py", "--events"], capture_output=True, text=True, check=True).stdout)
+OV = os.environ.get("HPF_OVERLAY", "overlay.py")   # overlay_human.py: the "edited by a person" look
+ev = json.loads(subprocess.run([sys.executable, f"{HERE}/{OV}", "--events"], capture_output=True, text=True, check=True).stdout)
 END = ev["end"]
 br = json.load(open("build/broll.json"))
 
@@ -43,7 +44,7 @@ cmd = ["ffmpeg", "-v", "error", "-stats", "-y"] + inp + ["-filter_complex", ";".
        "-c:v", "libx264", "-preset", "slow", "-crf", str(CRF), "-profile:v", "high", "-level", "4.2", "-maxrate", "20M",
        "-bufsize", "30M", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
        "-movflags", "+faststart", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2", out]
-gen = subprocess.Popen([sys.executable, f"{HERE}/overlay.py", "--frames"], stdout=subprocess.PIPE)
+gen = subprocess.Popen([sys.executable, f"{HERE}/{OV}", "--frames"], stdout=subprocess.PIPE)
 r = subprocess.run(cmd, stdin=gen.stdout)
 gen.wait()
 if r.returncode == 0 and "--append" in sys.argv:          # the channel's own outro clip after the reel

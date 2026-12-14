@@ -66,16 +66,16 @@ lst = []
 for i, (a, b, es, n, z, pi) in enumerate(tl):
     out = f"build/seg/{a:.3f}_{n}_{z}.mp4"
     lst.append(out)
-    cx, cy = (FACE if z > 1 else (0.5, 0.5))
+    cx, cy = (globals().get("FOCUS", {}).get(pi, FACE) if z > 1 else (0.5, 0.5))   # FOCUS: per-piece framing point
     src, la = source_of(a)
-    out = f"build/seg/{os.path.basename(src)}_{la:.3f}_{n}_{z}.mp4"
+    out = f"build/seg/{os.path.basename(src)}_{la:.3f}_{n}_{z}_{cx}_{cy}.mp4"
     lst[-1] = out
     cut(src, la, n, crop_expr(src, z, cx, cy), out)
 PRE = round(globals().get("PRE_ROLL", 0) * FPS)
 if PRE:                                    # lead-in: the first piece's first frame held, silent (b-roll covers it)
     a0, _b0, _es0, _n0, z0, _p0 = tl[0]
     src, la = source_of(a0)
-    cx, cy = (FACE if z0 > 1 else (0.5, 0.5))
+    cx, cy = (globals().get("FOCUS", {}).get(0, FACE) if z0 > 1 else (0.5, 0.5))
     pre = f"build/seg/pre_{PRE}_{os.path.basename(src)}_{la:.3f}.mp4"
     cut(src, la, 1, crop_expr(src, z0, cx, cy), pre + ".1.mp4")
     if not os.path.exists(pre):
