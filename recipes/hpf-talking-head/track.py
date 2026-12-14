@@ -1,7 +1,8 @@
-"""per-frame (dx, dy) of a patch in a clip, relative to frame 0; smoothed. usage: track.py clip.mp4 x y w h out.json"""
+"""per-frame (dx, dy) of a patch in a clip, relative to frame 0; smoothed. usage: track.py clip.mp4 x y w h out.json [start_s dur_s]"""
 import sys, json, subprocess, numpy as np, cv2
 clip, x, y, w, h, out = sys.argv[1], *map(int, sys.argv[2:6]), sys.argv[6]
-raw = subprocess.run(["ffmpeg", "-v", "error", "-i", clip, "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
+cut = ["-ss", sys.argv[7], "-t", sys.argv[8]] if len(sys.argv) > 8 else []
+raw = subprocess.run(["ffmpeg", "-v", "error", *cut, "-i", clip, "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
 fr = np.frombuffer(raw, np.uint8).reshape(-1, 1920, 1080)
 tpl = fr[0, y:y + h, x:x + w]; dx = dy = 0; res = []
 for g in fr:

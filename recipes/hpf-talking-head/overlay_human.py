@@ -295,6 +295,8 @@ def frame(t):
         plumb(c, t, PLUMB)
     if G("CHAIN"):
         chain(c, t, CHAIN)
+    for ch in G("CHAINS", []):                # several posture checks in one reel
+        chain(c, t, ch)
     ti = G("TITLE")
     in_title = ti and t < ti["until"]
     if in_title:

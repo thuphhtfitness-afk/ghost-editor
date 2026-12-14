@@ -226,3 +226,16 @@ Chạy với `HPF_OVERLAY=overlay_human.py final.py ...`; plan theo mẫu `examp
   góc đúng (đùi sau, ngực).
 - **Gọi tên bài tập → tiếng chụp ảnh (shutter)** đúng lúc nhãn tên bài hiện. `SFX = [(t, "sfx/x.wav", dB)]` trong beats;
   final.py nhận đường dẫn .wav tại reel. Mức: intro -4 dB, shutter -5 dB (nghe rõ trên giọng, không át).
+
+## v6 notes (12/2026): full diagnosis + solution in one reel
+- Chủ kênh muốn cả phần **giải thích / chẩn đoán** của 0173 (từ 0:20: duỗi gối → ngồi nhiều → gù → xương chậu → trọng tâm
+  dồn gót → duỗi gối, đùi trước gồng → trọng tâm đổ trước) rồi mới tới giải pháp + bài tập. Cắt ở cuối câu trọn ý (75.94),
+  bỏ câu bị ngắt giữa chừng và phần nói chuyện ngoài lề.
+- **SFX chèn dưới giọng, không dừng hình, không tắt tiếng người nói** (`PRE_ROLL = 0`); intro -14 dB, click khi hiện chấm -14 dB,
+  shutter khi gọi tên bài -7 dB: luôn thấp hơn giọng ~15 dB.
+- Phần chẩn đoán chỉ có một take đồng bộ: đổi khung theo từng câu bằng piece riêng (zoom + `FOCUS` vào bộ phận được nói:
+  ngực, xương chậu, chân, gót), câu chuyển ý để rộng thấy HLV; đoạn HLV chạm gối mẫu giữ nguyên.
+- Chấm nối chỉ đặt khi khớp thấy rõ và người đứng yên/nghiêng: mẫu hay xoay lưng nên dùng cận chân (hông–gối–cổ chân, gót chân)
+  thay cho tai–vai ở các đoạn đó. Nhiều chuỗi chấm: `CHAINS = [dict(...), ...]`; `track.py` nhận thêm start/dur để bám trên plate.
+- Phụ đề > 36 ký tự bị tự thu nhỏ: tách thành 2 nhịp theo thời gian từng từ.
+- Còn thiếu: bản vẽ chuẩn xương chậu nhìn nghiêng và cơ đùi trước nhìn nghiêng (không tự vẽ).
