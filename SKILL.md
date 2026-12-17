@@ -408,7 +408,9 @@ Only the user's own feedback is `from: user` (quoted "you said"); a rule you lea
 - Filter the script by the speaker's own timeline: one reel = one continuous stretch of the source.
   - Split into separate reels where the talk runs long (over about 2 minutes) or the idea changes.
   - Don't stitch pieces from different parts of the timeline into one reel; within a stretch, only cut hesitations, numbering, names and swearing.
-  - The hook comes from the opening lines of that stretch, not from a line lifted from later.
+  - The hook audio is the stretch's own opening, not a line lifted from later; the hook text on screen may sum up the stretch.
+  - In a noisy room (speech only ~12 dB over the floor) the default pause threshold cuts quiet words mid-syllable;
+    lower it (pauses.py ratio 0.2 instead of 0.3) and check the render's transcript for missing words.
   - Send the filtered script (stretch, main idea, hook) for approval before building.
 - Titles and hook text: short, hook the viewer in the first 3 seconds, in correct Vietnamese grammar.
   - No English grammar or word order, no inversion (đảo ngữ), and no English words where a plain Vietnamese word exists.
