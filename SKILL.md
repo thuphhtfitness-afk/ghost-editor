@@ -405,6 +405,13 @@ Only the user's own feedback is `from: user` (quoted "you said"); a rule you lea
   - Pasting the previous reel's scenes where the script doesn't call for them still reads as "the same edit".
   - Reusing the house's look is the point.
 
+- Filter the script by the speaker's own timeline: one reel = one continuous stretch of the source.
+  - Split into separate reels where the talk runs long (over about 2 minutes) or the idea changes.
+  - Don't stitch pieces from different parts of the timeline into one reel; within a stretch, only cut hesitations, numbering, names and swearing.
+  - The hook comes from the opening lines of that stretch, not from a line lifted from later.
+  - Send the filtered script (stretch, main idea, hook) for approval before building.
+- Titles and hook text: short, hook the viewer in the first 3 seconds, in correct Vietnamese grammar.
+  - No English grammar or word order, no inversion (đảo ngữ), and no English words where a plain Vietnamese word exists.
 - Cut every hesitation and blank, not just long pauses (the user: "bỏ những đoạn ờ... ờ, bỏ những đoạn ậm ờ, cắt phần tiếng bị blank").
   - Split at every silence of 0.25 s or more (RMS pause list), keeping 0.07 s on each side; drop pieces shorter than 0.25 s.
   - Whisper hides "ờ" fillers inside stretched words (a word lasting 0.7 s or more is the tell), so the transcript alone misses them.
