@@ -54,8 +54,9 @@ Nguyên tắc chiến lược đi kèm:
 - **Tiếng Việt hầu như không dùng đảo ngữ như tiếng Anh.** Câu kiểu "POV: coach HPF hướng dẫn bạn cách lat pull down không vào vai" là cấu trúc dịch từ tiếng Anh, đọc gượng.
 - **Viết như người Việt nói:** chủ ngữ, rồi vấn đề, rồi kết quả.
   - Sai (kiểu dịch): "POV: coach HPF hướng dẫn bạn cách kéo xô không vào vai"
-  - Đúng: "Kéo xô mà chỉ thấy mỏi vai? Coach chỉnh 1 điểm là vào lưng"
-  - Đúng: "Cùng là leg curl, cách nào mới vào đùi sau?"
+  - Đúng: "POV: Tập kéo xô mà toàn mỏi vai"
+  - Đúng: "Tập kéo xô bị mỏi vai thì phải làm sao?"
+  - Đúng: "Hai cách tập leg curl, cách nào đúng?"
 - **Câu so sánh** nên ngắn và đối xứng: "Cách 1 vào lưng. Cách 2 vào đùi sau. Bạn đoán cách nào đúng?"
 - **Khi dùng AI để viết:**
   - đưa cho AI 3–5 câu mẫu đúng giọng ở trên;
@@ -139,8 +140,8 @@ Chỉ dùng hook đạt **từ 8 điểm trở lên**.
 
 | # | Ngày | Tuyến | Hook (chữ 0–3s) | Nội dung: vấn đề → Coach sửa + vì sao → kết quả |
 |---|---|---|---|---|
-| 1 | 24/12 | Sửa bài POV | "Cùng là leg curl, cách nào mới vào đùi sau?" | Cảnh so sánh ở đầu, để người xem đoán. Coach chỉ ra hông nhấc lên nên lưng gánh. Chỉnh xong, khách thấy đùi sau làm việc. Kết bằng cảnh khách tập đúng. |
-| 2 | 25/12 | Sửa bài POV | "Kéo xô mà chỉ thấy mỏi vai?" | Khách nói thấy vào cầu vai. Coach chỉnh vai và khuỷu. Khách xác nhận đã thấy vào lưng. |
+| 1 | 24/12 | Sửa bài POV | "Hai cách tập leg curl, cách nào đúng?" | Cảnh so sánh ở đầu, để người xem đoán. Coach chỉ ra hông nhấc lên nên lưng gánh. Chỉnh xong, khách thấy đùi sau làm việc. Kết bằng cảnh khách tập đúng. |
+| 2 | 25/12 | Sửa bài POV | "POV: Tập kéo xô mà toàn mỏi vai" | Khách nói thấy vào cầu vai. Coach chỉnh vai và khuỷu. Khách xác nhận đã thấy vào lưng. |
 | 3 | 26/12 | Khám body | "Ngồi 9 tiếng/ngày, vai bạn có nhô ra thế này?" | Coach thẩm định tư thế khách văn phòng, chỉ ra vai nhô và ngực bó, giải thích vì sao gây mỏi gáy. Gợi ý hướng tập. CTA đặt lịch khám body. |
 | 4 | 27/12 | Talking head | "Chiều nào cũng phải xoa gáy mới làm việc tiếp được?" | Dựng lại từ video Xếp hạng (bản đã duyệt): Coach giải thích vì sao xoa bóp chỉ đỡ tạm, và cần sửa gốc ở tư thế, sức mạnh, căng thẳng. Có thẻ an toàn. |
 | 5 | 28/12 | Giải thích | "Đau lưng dưới mà chỉ lo tập lưng?" | Phiên bản 2 của bài thắng nhất T12 (cơ mông). Coach kiểm tra mông yếu trên khách, giải thích ngắn, cho 1 bài test. Khách thấy khác ngay. |
