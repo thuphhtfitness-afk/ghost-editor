@@ -1,4 +1,4 @@
-# HPF: Bàn giao content + SOP + Lịch gợi ý đến 10/01/2027
+# HPF: SOP hướng dẫn content + Lịch gợi ý đến 10/01/2027
 
 Mục đích của tài liệu: từ 10/01, nhân sự tự lên ý tưởng, tự quay và tự edit content HPF mà không lệch định hướng. Hạn nộp content để duyệt là **05/01**.
 
@@ -9,7 +9,7 @@ Tài liệu dựa trên 3 nguồn:
 
 ---
 
-## PHẦN A. NHỮNG GÌ BÀN GIAO
+## PHẦN A. ĐỊNH HƯỚNG & NGUYÊN TẮC CONTENT
 
 ### A1. Định hướng (không được lệch)
 - **Tệp khách:** người trưởng thành 27–40+, dân văn phòng, quản lý, chủ doanh nghiệp. Họ ít thời gian, sẵn sàng trả tiền cho chất lượng.
@@ -77,7 +77,7 @@ Nguyên tắc chiến lược đi kèm:
 - **Cần tránh:** content hashtag #congaitapta, "dáng nữ tính", kỹ thuật tập mông. Nhóm này ra view nhưng kéo tệp nữ trẻ và người đang tự tập.
 - **Công thức đang thắng:** triệu chứng đời sống + một nguyên nhân bất ngờ ("có khi do…"), sau đó Coach chỉ ra và sửa.
 
-### A6. Tài sản và quyền truy cập cần bàn giao (checklist)
+### A6. Tài liệu & quyền truy cập cần có (checklist)
 - [ ] File master plan và tài liệu này
 - [ ] Master Content Tracker (sheet HTA + HPF): cách nhập lịch, trạng thái, link bài
 - [ ] Lịch content HPF (sheet nguồn "Trang tính1")
@@ -125,7 +125,7 @@ Chỉ dùng hook đạt **từ 8 điểm trở lên**.
 6. Không chẩn đoán, không hứa chữa khỏi, có consent của khách?
 7. Có CTA (comment tình trạng, inbox, đặt lịch khám body) và không kết cụt?
 
-### B-3. Lịch bàn giao
+### B-3. Mốc thời gian
 
 | Thời gian | Việc |
 |---|---|
