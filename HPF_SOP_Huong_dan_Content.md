@@ -174,34 +174,37 @@ Chỉ dùng hook đạt **từ 8 điểm trở lên**.
 
 ---
 
-## PHẦN C. GỢI Ý CONTENT HPF 24/12 → 10/01 (~1 bài/ngày)
+## PHẦN C. GỢI Ý CONTENT HPF 24/12 → 10/01 (~1 bài/ngày, đã chỉnh khớp Phần D)
 
-| # | Ngày | Tuyến | Hook (chữ 0–3s) | Nội dung: vấn đề → Coach sửa + vì sao → kết quả |
-|---|---|---|---|---|
-| 1 | 24/12 | Sửa bài POV | "Hai cách tập leg curl, cách nào đúng?" | Cảnh so sánh ở đầu, để người xem đoán. Coach chỉ ra hông nhấc lên nên lưng gánh. Chỉnh xong, khách thấy đùi sau làm việc. Kết bằng cảnh khách tập đúng. |
-| 2 | 25/12 | Sửa bài POV | "POV: Tập kéo xô mà toàn mỏi vai" | Khách nói thấy vào cầu vai. Coach chỉnh vai và khuỷu. Khách xác nhận đã thấy vào lưng. |
-| 3 | 26/12 | Khám body | "Ngồi 9 tiếng/ngày, vai bạn có nhô ra thế này?" | Coach thẩm định tư thế khách văn phòng, chỉ ra vai nhô và ngực bó, giải thích vì sao gây mỏi gáy. Gợi ý hướng tập. CTA đặt lịch khám body. |
-| 4 | 27/12 | Talking head | "Chiều nào cũng phải xoa gáy mới làm việc tiếp được?" | Dựng lại từ video Xếp hạng (bản đã duyệt): Coach giải thích vì sao xoa bóp chỉ đỡ tạm, và cần sửa gốc ở tư thế, sức mạnh, căng thẳng. Có thẻ an toàn. |
-| 5 | 28/12 | Giải thích | "Đau lưng dưới mà chỉ lo tập lưng?" | Phiên bản 2 của bài thắng nhất T12 (cơ mông). Coach kiểm tra mông yếu trên khách, giải thích ngắn, cho 1 bài test. Khách thấy khác ngay. |
-| 6 | 29/12 | Transformation | "6 tuần trước anh ấy không cúi buộc dây giày nổi" *(chỉ dùng nếu có case thật)* | Baseline → Coach can thiệp gì → kết quả có số đo. Cần consent. |
-| 7 | 30/12 | Khám body | "Lên cầu thang đau gối, lỗi chưa chắc ở gối" | Coach kiểm tra bàn chân và hông khách (nối tiếp bài bàn chân bẹt, 10 share), giải thích chuỗi bàn chân → gối → hông. |
-| 8 | 31/12 | Talking head | "Năm nay lại hứa đi tập rồi bỏ sau 2 tuần?" | Coach tư vấn tại phòng tập: vì sao người bận rộn bỏ tập (lịch, đau, không thấy kết quả) và Coach giải quyết thế nào. Hook theo mục tiêu năm mới. |
-| 9 | 01/01 | Storytelling (ads) | "Một chủ doanh nghiệp 42 tuổi, và lần đầu anh ấy nghe cơ thể mình" | Câu chuyện khách thật: vấn đề, quyết định đi tập với Coach, thay đổi. Dùng cho retargeting. |
-| 10 | 02/01 | Sửa bài POV | "Squat mà gối cứ chụm vào trong?" | So sánh ở đầu. Coach chỉnh và giải thích vì sao gối chụm, nối với đau gối khi leo cầu thang. Khách làm lại đúng. |
-| 11 | 03/01 | Kid | Bé ở hook: "Con ngồi học cả ngày, lưng bắt đầu khom?" | Mở bằng thông điệp cho bố mẹ, liệt kê 3 dấu hiệu, chèn đoạn tập ngắn (không chèn full), CTA khám tư thế cho con. |
-| 12 | 04/01 | Giải thích | "Đi bộ dốc hay HIIT: với gối đang đau, Coach chọn thế nào?" | **Làm lại TH-05 theo đúng công thức:** khách đau gối muốn giảm cân → Coach đánh giá khớp, nhịp tim, lịch sinh hoạt rồi **chọn cho từng người** → kết quả: giảm được mà gối không đau. Bỏ ý "tự chọn cái nào ít ảnh hưởng". |
-| 13 | 05/01 | Khám body | "Tê tay khi ngồi máy tính lâu?" | Coach thẩm định tư thế cổ, vai, cổ tay. Không chẩn đoán; nếu tê kéo dài thì khuyên đi khám. Có thẻ an toàn. CTA khám body. |
-| 14 | 06/01 | Sửa bài POV | "Tập bụng mà chỉ thấy mỏi cổ?" | So sánh crunch sai/đúng, Coach chỉnh, khách cảm nhận bụng. |
-| 15 | 07/01 | Talking head | "Bận đến mức chỉ có 30 phút nghỉ trưa?" | Phiên bản 2 bài nghỉ trưa T12: Coach thiết kế buổi 30–45 phút cho quản lý bận rộn, quay trong buổi tập thật. |
-| 16 | 08/01 | Giải thích | "Ăn ít mà bụng vẫn không giảm?" | So sánh 2 khách: chỉ ăn ít so với có tập sức mạnh và Coach theo dõi. Không hứa con số. |
-| 17 | 09/01 | Transformation | Case khách văn phòng hết mỏi gáy sau X tuần | Baseline → can thiệp → kết quả + lời khách. Cần consent. |
-| 18 | 10/01 | Khám body | "Đứng khoá gối: bạn có đang đứng thế này?" | Phiên bản 2 bài khoá gối T12, thêm cảnh Coach chỉnh và giải thích ảnh hưởng tới lưng dưới. |
+Mỗi bài làm theo đúng công thức ở cột "Công thức". Bài nào cần case transformation mà chưa có case thật kèm consent thì dùng **bài thay thế** ghi trong ngoặc.
+
+| # | Ngày | Tuyến (công thức) | Hook (chữ 0–3s) | Nội dung chính | Nguồn footage |
+|---|---|---|---|---|---|
+| 1 | 24/12 | POV sửa tập (D1) | "Hai cách tập leg curl, cách nào đúng?" | Ghép 2 tư thế cùng góc, để người xem đoán. Coach chỉ ra hông nhấc lên nên lưng gánh, rồi chỉnh. Khách nói "giờ thấy vào đùi sau". CTA "Lưu lại". | Có sẵn |
+| 2 | 25/12 | POV sửa tập (D1) | "POV: Tập kéo xô mà toàn mỏi vai" | Khách kéo sai, Coach chỉnh vai và khuỷu, khách nói "giờ thấy vào lưng rồi". | Có sẵn |
+| 3 | 26/12 | Khám body (D2) | "10 năm ngồi văn phòng, vai gáy chưa hết mỏi ngày nào?" | Khách kể nghề. Coach thẩm định từ dưới lên, chốt điểm mạnh và 2–3 việc ưu tiên. CTA đặt lịch khám body. | Quay LF1 |
+| 4 | 27/12 | Lịch tập (D5) | "Đi làm đến 7 giờ tối, tuần chỉ tập được 3 buổi?" | Lịch 3 buổi/tuần, mỗi buổi 45 phút: 4–5 bài có nhãn hiệp × rep, 1 lưu ý kỹ thuật mỗi bài. "Coach chỉnh theo cơ thể bạn." | Quay mới (có thể làm carousel) |
+| 5 | 28/12 | POV sửa tập (D1) | "Plank được 10 giây là đau lưng dưới?" | Coach chỉ ra lỗi hông, chỉnh, giải thích ngắn. Khách giữ lâu hơn và không đau lưng. | Quay LF3 |
+| 6 | 29/12 | Trẻ lâu (D4, format 1) | "Bế con, leo cầu thang mà không thở dốc ở tuổi 45?" | Khách nữ 40+ làm 3 bài test sức mạnh, Coach đếm và giải thích vì sao cần kháng lực. CTA comment tuổi. | Quay mới |
+| 7 | 30/12 | Khám body (D2) | "Lên cầu thang đau gối, lỗi chưa chắc ở gối" | Coach kiểm tra chuỗi bàn chân → gối → hông và giải thích. Không chẩn đoán. | Quay LF2 |
+| 8 | 31/12 | Transformation (D3) | "24 buổi tập, giờ lên cầu thang không còn đau gối" | Trước/sau cùng góc → hồ sơ → Coach đã làm gì → mốc thời gian thật → khách tự nói. *(Chưa có case thì thay bằng D1: "Cứ tập bài một chân là đau gối?")* | Case library |
+| 9 | 01/01 | Lịch tập (D5) | "Lưu cả nghìn video tập mà chưa tập buổi nào?" | Lịch năm mới 3 buổi/tuần cho người bận. CTA "Lưu rồi mà chưa tập? Đặt lịch, Coach tập cùng bạn". | Quay mới |
+| 10 | 02/01 | POV sửa tập (D1) | "Tập squat bị đau gối, mỏi đùi trước?" | So sánh ở đầu, Coach chỉnh 1–3 điểm, khách nói "không còn vào gối". | Quay LF2 |
+| 11 | 03/01 | Kid *(chờ công thức)* | Bé ở hook: "Con ngồi học cả ngày, lưng bắt đầu khom?" | Làm theo quy tắc Kid ở A3 cho đến khi có công thức Kid. Chèn đoạn tập ngắn, không chèn full. Có consent của phụ huynh. | Quay mới |
+| 12 | 04/01 | Trẻ lâu (D4, format 2) | "45 tuổi, lần đầu cầm tạ" | Theo công thức D1 trên khách nữ 40+: Coach chỉnh, khách nói cảm nhận, giải toả "không thô người". | Quay mới |
+| 13 | 05/01 | Khám body (D2) | "Em nghĩ người mình lệch là không chỉnh được" | Mở bằng niềm tin sai của khách, Coach thẩm định và chỉ ra điểm có thể cải thiện. CTA đặt lịch khám body. | Quay LF1 |
+| 14 | 06/01 | POV sửa tập (D1) | "Tập bụng mà chỉ thấy mỏi cổ?" | So sánh crunch sai và đúng cùng góc, Coach chỉnh, khách cảm nhận bụng. | Quay LF3 |
+| 15 | 07/01 | Lịch tập (D5) | "Chỉ có 45 phút giờ nghỉ trưa, tập gì cho đáng?" | 4 bài cho buổi trưa của người quản lý, có nhãn hiệp × rep và mốc thời gian thực tế. | Quay LF3 |
+| 16 | 08/01 | Trẻ lâu (D4, format 4) | "Tập tạ có làm phụ nữ thô người không?" | Coach so sánh 2 cách trên cùng một khách nữ, chỉ ra cơ nào được dùng. Không nói số liệu không nguồn. | Quay mới |
+| 17 | 09/01 | Transformation (D3) | "Tập PT mấy chục buổi mà không thay đổi?" | Case khách HPF: Coach chú tâm, giáo án có lý do, mốc thời gian thật. *(Chưa có case thì thay bằng D1: "Cầm tạ là người rung, tay đau?")* | Case library |
+| 18 | 10/01 | Khám body (D2) | "Bạn có đang đứng khoá gối?" | Coach chỉ ra tư thế khoá gối, giải thích ảnh hưởng tới lưng dưới, hướng dẫn cách đứng đúng. | Quay LF1 |
 
 **Lưu ý khi dùng lịch:**
-- Bài số 6, 9 và 17 **chỉ làm khi có case thật và có consent của khách**. Không bịa câu chuyện hay số liệu. Nếu chưa có case, thay bằng bài Sửa bài POV.
-- Bài 1 và 2 là 2 video leg curl và kéo xô đang có footage. Sửa theo note chị đã chốt với Thư.
-- Mỗi bài đo thêm: số **comment kể tình trạng**, inbox và lượt book khám body. Đây là chỉ số chính, không phải view.
-
+- Đã bỏ các bài Talking head ngồi nói và Storytelling vì 2 tuyến này chưa có công thức ở Phần D. Khi có công thức thì bổ sung lại.
+- 2 video đã duyệt re-edit (Xếp hạng cổ vai gáy, TH-05 HIIT với đi bộ dốc) đăng **ngoài lịch** khi dựng xong, theo note sửa đã chốt.
+- Bài 8 và 17 **chỉ làm khi có case thật, có baseline và có consent**. Không bịa câu chuyện hay số liệu.
+- Bài 11 (Kid) sẽ chỉnh lại sau khi có công thức Kid.
+- Chỉ số chính để đo: **comment kể tình trạng bản thân, inbox, lượt book khám body**. Không lấy view làm chỉ số chính.
 
 ---
 
