@@ -93,7 +93,7 @@ Nguyên tắc chiến lược đi kèm:
 
 | Bước | Việc | Ai làm | Đầu ra |
 |---|---|---|---|
-| 1. Thu insight | Gom vấn đề thật của khách: inbox đầu tiên, form assessment, comment, ghi chú của Coach và Sales. Mỗi tuần ghi ít nhất 10 vấn đề **bằng lời của khách**. | Content + Coach + Sales | Bảng "Vấn đề khách" (vấn đề, ảnh hưởng đời sống, tần suất) |
+| 1. Thu insight | Gom vấn đề thật của khách: inbox đầu tiên, form assessment, comment, ghi chú của Coach và Sales. Mỗi tuần ghi ít nhất 10 vấn đề **bằng lời của khách**. **Không đủ insight của khách thì làm theo B-0.** | Content + Coach + Sales | Bảng "Vấn đề khách" (vấn đề, ảnh hưởng đời sống, tần suất) |
 | 2. Chọn đề tài | Ưu tiên vấn đề gặp nhiều và ảnh hưởng đời sống rõ. Gán vào 1 tuyến (A3). | Content | Danh sách đề tài tuần |
 | 3. Viết kịch bản | Theo công thức **Vấn đề → Coach sửa + vì sao → Kết quả**. Viết 3 hook (chấm điểm theo B-1), cảnh mở đầu, câu chốt và CTA. | Content | Kịch bản 1 trang |
 | 4. Duyệt kịch bản | Kiểm tra theo **checklist B-2**. | Trưởng bộ phận | Duyệt hoặc ghi chú sửa |
@@ -103,6 +103,44 @@ Nguyên tắc chiến lược đi kèm:
 | 8. Đăng | Đăng theo lịch, caption có câu hỏi kéo comment, 3–5 hashtag đúng tệp (#danvanphong, #daulung…). **Không** dùng #congaitapta. Cập nhật Tracker. | Content | Link bài trong Tracker |
 | 9. Đo | Đo sau 24h, 72h và 7 ngày: view, giữ chân 3s, xem hết, share, save, **comment kể tình trạng bản thân, inbox, lượt book assessment**. | Content | Báo cáo tuần |
 | 10. Học lại | Họp tuần: 3 bài tốt nhất và 3 bài kém nhất, rút ra hook và đề tài để làm phiên bản 2. | Cả team | Đề tài tuần sau |
+
+### B-0. Khi không có (hoặc thiếu) insight của khách
+
+Áp dụng khi tuần đó có dưới 10 vấn đề từ inbox, form assessment hay comment của HPF. Làm **cả 2 cách** dưới đây.
+
+**Cách 1: Hỏi Coach (15 phút mỗi Coach, tối thiểu 3 Coach mỗi tuần)**
+1. "Tuần này khách hỏi hoặc than nhiều nhất về điều gì? Họ nói nguyên văn thế nào?"
+2. "Lỗi tập nào khách mới hay mắc nhất? Bạn chỉnh bằng 1 câu thế nào?"
+3. "Khách nào có thay đổi rõ trong 4–12 tuần? Đã có ảnh hoặc số đo ban đầu chưa, khách có đồng ý lên hình không?"
+4. "Khách hay lấy lý do gì để không tập, hoặc bỏ tập?"
+5. "Câu hỏi nào bạn phải trả lời đi trả lời lại nhiều nhất?"
+
+Ghi vào bảng "Vấn đề khách", cột nguồn ghi "Coach – tên".
+
+**Cách 2: Quét comment ở kênh tham chiếu**
+- Dùng prompt Claude in Chrome trong *Requirements_Scale_Content* (Phụ lục A).
+- Mỗi kênh: lấy top 8 video theo view và 2 video gần nhất. Đọc tối đa 50 comment mỗi video, gắn nhãn 7 nhóm.
+- Ưu tiên lấy comment thuộc nhóm **1 Tình trạng bản thân, 2 Hỏi chuyên môn, 3 Rào cản**, kèm **từ ngữ nguyên văn**.
+- Chỉ giữ insight **đúng tệp HPF** (27–45+, đi làm, quản lý). Bỏ comment của học sinh, sinh viên, hoặc người ngoài tệp.
+- Ghi vào bảng "Vấn đề khách", cột nguồn ghi "Comment – kênh – link video".
+- Quét lại mỗi tháng 1 lần, hoặc khi bắt đầu một tuyến content mới.
+
+**Kênh tham chiếu theo tuyến:**
+
+| Tuyến | Kênh | Học gì |
+|---|---|---|
+| POV sửa tập | https://www.tiktok.com/@prolifting.vn | So sánh 2 tư thế, đồ hoạ "vì sao", hộp tóm tắt |
+| POV sửa tập | https://www.tiktok.com/@lm.vhcv.ng.nam.20 | Đưa kết quả lên đầu, chữ đánh số bước, video ngắn |
+| POV sửa tập | https://www.tiktok.com/@katelomaxcoaching | Chữ POV ngắn, khách lớn tuổi |
+| Khám body | https://www.tiktok.com/@ngothuy.mongkong | Thẩm định từ dưới lên, khung 2 người |
+| Transformation | https://www.tiktok.com/@ngothuy.mongkong/video/7721407233333923078 | Check lại sau 4 tháng |
+| Transformation / Lịch tập | https://www.tiktok.com/@anhpiti | Kết quả + số buổi, lịch từng bài có nhãn |
+| Transformation / Lịch tập | https://www.tiktok.com/@fita_private_fitness | Hồ sơ khách mở đầu, nhãn hiệp × rep |
+| Transformation / Lịch tập | https://www.tiktok.com/@phongtaptangcan | Carousel lịch 3 buổi/tuần, bằng chứng theo dõi bữa ăn |
+| Transformation / Lịch tập | https://www.tiktok.com/@89private.fitness | *(chưa quét)* |
+| Trẻ lâu (chỉ lấy topic) | https://www.tiktok.com/@hieutangsinh | Insight nữ 36–57, hook "trẻ lâu" |
+
+> Chỉ học **cấu trúc, insight, góc quay**. Không copy câu chữ, logo, nhận diện của kênh khác. Không comment hay nhắn tin vào kênh đối thủ.
 
 ### B-1. Chấm hook (thang 10)
 
