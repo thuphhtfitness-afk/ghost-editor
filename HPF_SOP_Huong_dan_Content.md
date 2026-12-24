@@ -283,77 +283,125 @@ Video chỉ giải thích lý thuyết, không có khách: 19K và 5K view.
 
 ---
 
-### D3. TUYẾN TRANSFORMATION (60–120 giây)
+### D3. TUYẾN TRANSFORMATION (45–75 giây)
 
-> Dữ liệu tuyến này mỏng: 3 video, trong đó 2 video từ năm 2021. Công thức dưới đây là đề xuất (nhận định), cần chạy thử để kiểm chứng.
+**Nguồn:** @anhpiti, @fita_private_fitness, @phongtaptangcan, @ngothuy.mongkong (quét ngày 24/12/2026). Kênh @89private.fitness chưa có trong dữ liệu quét.
 
-**Mẫu tham chiếu:** video 7721407 (check lại sau 4 tháng).
-- Mở bằng sticker trả lời comment, chèn clip cũ có chữ "Khác hoàn toàn".
-- Coach thẩm định lại: điểm nào đã tốt lên, điểm nào còn yếu, hướng đi tiếp.
-- **Thiếu:** ảnh trước và sau đặt cạnh nhau.
+**Data nói gì:**
+
+| Video thắng | View | Save |
+|---|---|---|
+| "Đây là Sam sau 36 buổi tập" | 1,2 triệu | 11,7K |
+| "Đây là bạn Ma… giảm 5cm bụng dưới" | 497K | |
+| Carousel 41kg → 46kg sau 3 tháng, kèm ảnh nhóm chat báo bữa ăn | 148K | |
+
+- Video kém: ảnh trước/sau **khác đồ, khác nền**, không có mốc thời gian, chỉ là loạt số kg (dưới 5K view).
+- **54% comment là hỏi giá, hỏi địa chỉ** (303 trên 557 comment). Đây là tuyến có ý định mua cao nhất.
+- **Phản bác lớn nhất là nghi ngờ tốc độ.** "1 tháng mà được vậy thì chả ai đi độ body cho tốn kém" có 125 like.
+- **Nỗi đau với PT cũ:**
+  - "PT dùng điện thoại suốt, không chú tâm" (148 like);
+  - "PT cho tập toàn bài gì, phí tiền";
+  - "36 buổi không tăng, PT gạ mua 100 buổi".
+  - Đây là góc để HPF khác biệt: Coach chú tâm, giáo án có lý do.
 
 **Công thức:**
 
 | Giây | Làm gì |
 |---|---|
-| 0–3 | Trước và sau **cùng góc, cạnh nhau**, kèm mốc thời gian ("4 tháng"). |
-| 3–15 | Vấn đề ban đầu, khách tự kể: đau ở đâu, nghề gì. |
-| 15–60 | Coach đã làm gì và vì sao. Đưa ra 2–3 can thiệp chính. |
-| 60–90 | Coach thẩm định lại: đã tốt lên gì, còn gì cần làm. Kết bằng việc còn lại (làm thật, không thần kỳ hoá). |
-| Cuối | Khách nói cảm nhận đời sống: ngủ, làm việc, hết mỏi. CTA khám body. |
+| 0–3 | Kết quả + **tên (nếu khách đồng ý) + số buổi hoặc số tuần**. Ví dụ: "Chị Hà sau 24 buổi: lên cầu thang không còn đau gối." Ảnh trước/sau **cùng góc, cùng đồ, cùng nền**, đặt cạnh nhau. |
+| 3–12 | Hồ sơ ban đầu: tuổi, nghề, tình trạng (đau gì, mệt gì), mục tiêu. |
+| 12–50 | **Coach đã làm gì và vì sao:** 3–4 bài chính quay lại tại phòng, kèm nhãn hiệp × rep, và 1 thay đổi về ăn hoặc ngủ. |
+| 50–65 | **Mốc thời gian thật:** đã đạt gì, còn gì cần làm tiếp. Không hứa "1 tháng". |
+| Cuối | Khách tự nói 1 câu cảm nhận đời sống. CTA: "Comment chiều cao, cân nặng, mục tiêu để Coach tư vấn" hoặc đặt lịch khám body. |
 
-**Góc quay:**
-- Giống tuyến khám body.
-- **Đánh dấu vị trí máy, khoảng cách và ánh sáng** để lần chụp sau giống hệt lần trước.
+**Bằng chứng tăng uy tín (nên có ít nhất 1):**
+- ảnh nhật ký buổi tập hoặc số tạ;
+- ảnh báo cáo bữa ăn (đã che thông tin cá nhân);
+- số đo của máy đo, ghi rõ tên máy.
 
-**Bắt buộc:** có consent và có số đo baseline. Không dùng chữ "chữa khỏi".
+**Không làm:**
+- số liệu không có mốc thời gian;
+- hứa giảm nhanh (ví dụ "7kg/1 tháng");
+- so sánh với người nổi tiếng;
+- ghi danh hiệu hoặc trường học của khách chưa kiểm chứng (đã bị comment bắt bẻ).
 
 ---
 
-### D4. TUYẾN NỮ U35+ "TRẺ LÂU" (30–75 giây)
+### D4. TUYẾN NỮ U35+ "TRẺ LÂU" (30–60 giây, quay trong phòng tập)
 
-**Video thắng nhất (@hieutangsinh):**
+**Nguyên tắc:** chỉ lấy **topic và insight** từ @hieutangsinh. **Không quay kiểu ngồi tâm sự, không quay trong ô tô.** Video nào cũng phải quay trong phòng tập, có Coach và khách nữ thật.
 
-| Hook | View | Share | Ghi chú |
-|---|---|---|---|
-| "Các chị có để ý những người trẻ hơn tuổi…" | 426K | | Quan sát, dài 73 giây |
-| "Muốn trẻ lâu & đẹp bền vững hãy tập gym" | 250K | 2,8K | Dài 30 giây |
-| "Vì sao phụ nữ sau 50 già nhanh gấp ba lần" | 44K | | |
+- **Insight:**
+  - Dùng hook "trẻ lâu", không dùng "già nhanh".
+  - Khán giả thật là nữ 36–57 tuổi.
+  - Rào cản chính: sợ thô người, bận, chăm con, chi phí.
+  - Câu hỏi hay gặp: yoga có phải kháng lực không, tập ở nhà được không.
+- **6 format quay:**
 
-- **Dữ liệu ủng hộ định hướng của chị:** hook "trẻ lâu" mạnh hơn rõ rệt so với hook "già nhanh". Mới có 1 video "già nhanh" để so, nên coi đây là tín hiệu, chưa phải kết luận.
+| # | Format | Cách quay |
+|---|---|---|
+| 1 | Test sức mạnh theo tuổi | Khách nữ 40+ làm 3 bài test (đứng lên ngồi xuống ghế 30 giây, đứng 1 chân, plank). Coach đếm và giải thích. |
+| 2 | Lần đầu cầm tạ ở tuổi 40+ | Theo công thức D1 (POV sửa tập). Hook: "45 tuổi, lần đầu tập tạ." |
+| 3 | 1 buổi kháng lực 45 phút | Mini real coaching: khởi động, 3 bài, kết. Mỗi cảnh có 1 dòng "vì sao". |
+| 4 | Hiểu sai và cách làm đúng | Coach đặt 2 cách cạnh nhau trên cùng một khách (chỉ đi bộ so với thêm kháng lực). |
+| 5 | Coach vừa tập cho khách vừa giải thích | Coach nữ nói 3–4 câu trong lúc khách đang tập, quay ngang mắt Coach. |
+| 6 | Khoẻ hơn sau X tuần | Đo năng lực trước và sau (rep, mức tạ, thăng bằng). Theo công thức D3. |
 
-**Comment cho thấy:**
-- **Khán giả thật là nữ 36–57 tuổi**, nhiều người tự khai tuổi.
-- Rất nhiều người tự kể đã tập và thấy trẻ ra:
-  - "40 tuổi tập gym, mặt trẻ hơn";
-  - "50 tuổi vẫn như tuổi 30".
-  - Đây là bằng chứng xã hội tự nhiên.
-- **Câu hỏi:** "tập gym có thô người không", "yoga có phải kháng lực không", "tập ở nhà được không".
-- **Rào cản:** "tiền đâu thuê PT", "đi làm mệt", "chồng lườm", "chăm con".
+- **Công thức:**
+  - 0–3s: hook "trẻ lâu" hoặc năng lực đời sống ("Bế con, leo cầu thang mà không thở dốc ở tuổi 45?").
+  - Vì sao: 1 ý, có nguồn.
+  - Coach và khách trong phòng tập.
+  - Kết: giải toả rào cản, CTA comment tuổi hoặc đặt lịch khám body.
+- **Không làm:**
+  - số liệu không nguồn;
+  - nói về da, nếp nhăn, thẩm mỹ;
+  - câu doạ già.
 
-**Công thức cho HPF:**
+---
+
+### D5. TUYẾN LỊCH TẬP (30–60 giây, hoặc carousel 4–6 ảnh)
+
+**Data nói gì:**
+
+| Video thắng | View | Save |
+|---|---|---|
+| "4 bài slim body" (@anhpiti) | 1,4 triệu | 25,4K |
+| "Chân thon… với 4 động tác" | 812K | 25,6K |
+| "Thân dưới tập gì để giảm 10kg" (@fita) | 257K | 9,9K |
+| Carousel "Lịch tập 3 buổi/tuần" (@phongtaptangcan) | 70K | 2,8K |
+
+- Save rất cao: lịch tập là content để lưu.
+- Insight lớn nhất: **"Lưu 1000 video như này mà chưa khi nào thực hành"** (499 like). Người xem lưu nhưng không tự tập. Đây là chỗ để nói vì sao cần Coach.
+- **Rào cản:**
+  - "trong tuần 6–7 giờ tối mới về, chỉ rảnh cuối tuần";
+  - "về hôm sau đi làm không nổi";
+  - "tập xong mệt ăn không nổi".
+  - Tệp đi làm cần **lịch 2–3 buổi/tuần, mỗi buổi 45 phút**.
+- **Câu hỏi:** "3 hiệp là làm lại 3 lần ạ?", "bao lâu thì hiệu quả", "không biết gồng bụng". Người xem là người mới, nên nhãn phải rõ.
+
+**Công thức:**
 
 | Giây | Làm gì |
 |---|---|
-| 0–3 | Hook **quan sát hoặc mục tiêu "trẻ lâu"**, không nói "già nhanh". Ví dụ: "Vì sao có chị 45 tuổi nhìn như 35?" |
-| 3–20 | Vì sao, nói 1 ý: sau 30 tuổi cơ giảm dần nếu không tập, nên người chảy xệ và mệt. **Con số nào cũng phải có nguồn.** |
-| 20–45 | Giải pháp: tập kháng lực 2–3 buổi/tuần, ăn đủ đạm. Đưa **Coach HPF và khách nữ thật** vào (phần đối thủ không có). |
-| Cuối | Giải toả rào cản: không thô người, 45 phút mỗi buổi. CTA: "Comment tuổi của bạn, Coach gợi ý cách bắt đầu" hoặc đặt lịch khám body. |
+| 0–3 | **Gọi đúng tệp và hoàn cảnh:** "Đi làm đến 7 giờ tối, tuần chỉ tập được 3 buổi?" Hoặc kết quả của 1 khách (theo D3). |
+| 3–8 | Lịch này dành cho ai và vì sao: bận, mới tập, đau lưng hoặc gối… |
+| 8–45 | **4–5 bài, quay từng bài tại phòng có Coach kèm.** Mỗi bài có nhãn: số thứ tự, tên tiếng Việt, hiệp × rep hoặc giây, và 1 lưu ý kỹ thuật. |
+| 45–55 | **Mốc thời gian thực tế** (ví dụ "đều 8–12 tuần mới thấy rõ"). Nói thêm: "lịch chung chỉ để tham khảo, Coach sẽ chỉnh theo cơ thể bạn". |
+| Cuối | CTA "Lưu lại", kèm "Lưu rồi mà chưa tập? Đặt lịch, Coach tập cùng bạn". |
 
-**Góc quay:**
-- Đối thủ quay selfie trong ô tô, một cảnh liền, phụ đề tự động. Cách này rẻ và vẫn chạy tốt.
-- HPF nên quay **Coach nữ talking head trong phòng tập**, ngang mắt, ngực trở lên, mic cài áo.
-- Chèn **B-roll khách nữ 35+ đang tập** để có bằng chứng.
+**Carousel (ảnh):**
+- Bìa: tên lịch + tệp.
+- Mỗi buổi 1 slide: ảnh động tác kèm tên và hiệp × rep.
+- Slide cuối: lưu ý + CTA.
 
-**Không học theo:**
-- con số không nguồn ("90% phụ nữ…", "mất 1% cơ mỗi năm");
-- bán liệu trình tiêm;
-- chê bai thẩm mỹ;
-- câu dọa già.
+**Không làm:**
+- so sánh với người nổi tiếng;
+- hứa "2 tuần là thon";
+- kỹ thuật sai trên hình (đã bị comment bắt lỗi: "RDL mà tạ xa chân cả khúc");
+- quay cảnh trong phòng đông mà không có consent của người khác.
 
----
 
-### D5. Ngân hàng hook (viết bằng từ ngữ của khán giả)
+### D6. Ngân hàng hook (viết bằng từ ngữ của khán giả)
 
 | # | Tuyến | Hook | Từ comment |
 |---|---|---|---|
@@ -367,6 +415,12 @@ Video chỉ giải thích lý thuyết, không có khách: 19K và 5K view.
 | 8 | Transformation | "4 tháng trước gối trái còn sập, giờ thế nào?" | Mẫu 7721407 |
 | 9 | Trẻ lâu | "Vì sao có chị 45 tuổi nhìn như 35?" | "50 tuổi vẫn như tuổi 30" |
 | 10 | Trẻ lâu | "Tập tạ có làm phụ nữ thô người không?" | "Tập gym sẽ bị thô lắm đúng không" |
+
+| 11 | Transformation | "24 buổi tập, giờ lên cầu thang không còn đau gối" | Mẫu "Sam sau 36 buổi" (1,2 triệu view) |
+| 12 | Transformation | "Tập PT mấy chục buổi mà không thay đổi?" | "36 buổi PT không tăng được tí nào" |
+| 13 | Lịch tập | "Lưu cả nghìn video tập mà chưa tập buổi nào?" | "Lưu 1000 video như này mà chưa khi nào thực hành" (499 like) |
+| 14 | Lịch tập | "Đi làm đến 7 giờ tối, tuần chỉ tập được 3 buổi?" | "Trong tuần 6–7 giờ tối mới về" |
+| 15 | Trẻ lâu | "45 tuổi, lần đầu cầm tạ" | "Tập tạ có làm phụ nữ thô người" |
 
 Chấm lại từng hook theo B-1 trước khi dùng.
 
@@ -398,8 +452,9 @@ Chấm lại từng hook theo B-1 trước khi dùng.
 |---|---|
 | POV sửa tập | (1) toàn thân khách tập sai, góc 45° · (2) cảnh đúng **cùng góc** · (3) cận tay Coach chỉnh · (4) khách nói cảm nhận sau khi sửa · (5) 3–5 giây B-roll dự phòng |
 | Khám body | (1) 2 người đứng chính diện toàn thân · (2) khách xoay nghiêng 90° · (3) cận từng điểm (bàn chân, gối, hông, vai) · (4) khách kể nghề, thói quen · (5) Coach chốt điểm mạnh và việc cần làm |
-| Transformation | (1) ảnh hoặc video baseline · (2) bản mới **cùng vị trí máy, khoảng cách, ánh sáng** · (3) Coach thẩm định lại · (4) khách nói cảm nhận đời sống |
+| Transformation | (0) **buổi 1: chụp baseline 4 hướng (trước, sau, trái, phải), cùng đồ, cùng nền, ghi ngày** · (1) ảnh hoặc video baseline · (2) bản mới **cùng vị trí máy, khoảng cách, ánh sáng** · (3) Coach thẩm định lại · (4) khách nói cảm nhận đời sống |
 | Talking head / Trẻ lâu | (1) Coach ngang tầm mắt, ngực trở lên · (2) B-roll khách tập (3–6 cảnh) · (3) cận chi tiết động tác |
+| Lịch tập | (1) cảnh hook gọi tệp · (2) từng bài: toàn thân góc 45°, quay đủ 2–3 rep · (3) cận 1 lưu ý kỹ thuật mỗi bài · (4) Coach kèm trong khung · (5) ảnh tĩnh từng bài nếu làm carousel |
 | Kid | (1) bé ở cảnh hook · (2) 3–4 đoạn tập ngắn · (3) bố mẹ hoặc Coach nói thông điệp (có consent của phụ huynh) |
 
 ### E3. Thông số quay (cần chốt)
@@ -409,13 +464,43 @@ Chấm lại từng hook theo B-1 trước khi dùng.
 - Ánh sáng: đèn phòng đều, tránh ngược sáng cửa kính. Mặt Coach phải rõ.
 - Bối cảnh: phòng tập HPF gọn, logo trong khung nếu được. Không để khách khác lọt vào khung khi họ chưa đồng ý.
 
-### E4. Quy chuẩn dựng (cần chốt font và màu theo brand)
+### E4. Quy chuẩn dựng
 - 0–3s: chữ hook lớn, tối đa 2 dòng, khoảng 10 từ. Chọn cảnh mạnh nhất (so sánh hoặc kết quả).
 - Phụ đề tiếng Việt 100%, soát chính tả theo từ điển chuyên môn (ví dụ "ít đau khớp" chứ không phải "đau vui").
 - Đồ hoạ: đường kẻ, mũi tên, vòng đỏ. Tối đa 1 hình giải phẫu cho mỗi ý.
 - Thẻ an toàn: *"Mỗi cơ thể khác nhau. Nếu đau kéo dài, hãy đi khám bác sĩ và được Coach đánh giá trực tiếp."*
 - CTA 2–3 giây trước outro. Không cắt cụt ở cảnh đang giơ like.
 - Đặt tên file: `HPF_yyyymmdd_Tuyen_ChuDe_v1.mp4`. Bản final ghi `_FINAL`.
+
+### E4b. Checklist quay chụp tại hiện trường (tick trước khi rời phòng tập)
+
+**Trước buổi quay:**
+- [ ] Có kịch bản đã duyệt và shot list của đúng tuyến (E2)
+- [ ] Khách đã ký consent. Người khác trong khung đã đồng ý, hoặc quay ở góc không có người khác
+- [ ] Pin, thẻ nhớ, chân máy, mic cài áo, lau ống kính
+- [ ] Transformation: mang theo ảnh baseline để đặt máy **đúng vị trí cũ** (đánh dấu sàn, cùng chiều cao máy, cùng đèn)
+
+**Góc máy theo tuyến:**
+
+| Tuyến | Góc bắt buộc | Không được |
+|---|---|---|
+| POV sửa tập | Toàn thân chéo 45°, ngang hông + cận chỗ Coach chỉnh. Cảnh sai và đúng **cùng góc** | Góc che mất lỗi (ví dụ lỗi gối mà quay từ sau lưng) |
+| Khám body | Chính diện toàn thân 2 người + khách xoay nghiêng 90° + cận từng điểm | Cầm tay rung, cắt mất bàn chân |
+| Transformation | Baseline và hiện tại: cùng vị trí, khoảng cách, chiều cao máy, đồ, nền, ánh sáng; đủ 4 hướng | Khác đồ, khác nền, khác góc |
+| Lịch tập | Từng bài toàn thân 45°, đủ 2–3 rep + cận 1 lưu ý kỹ thuật | Kỹ thuật sai trên hình, bài cắt dưới 1 rep |
+| Trẻ lâu (gym) | Coach ngang mắt trong phòng tập + B-roll khách nữ tập | Ngồi nói một mình, quay ngoài phòng tập |
+| Talking head | Ngang mắt, ngực trở lên, mic cài | Ngược sáng |
+
+**Source cần có sau buổi quay (đặt tên theo E4, đưa lên Drive trong ngày):**
+- [ ] Cảnh hook (quay 2–3 lần để chọn)
+- [ ] Đủ shot list của tuyến
+- [ ] **Câu khách tự nói** (cảm nhận hoặc kết quả), rõ tiếng
+- [ ] B-roll dự phòng 5–10 cảnh: tay chỉnh, bàn chân, tạ, mặt khách tập trung, toàn cảnh phòng HPF
+- [ ] Ảnh tĩnh từng bài (nếu làm carousel lịch tập)
+- [ ] Ảnh hoặc số đo baseline của transformation, ghi ngày
+- [ ] Bằng chứng theo dõi: nhật ký tạ, báo cáo bữa ăn (đã che thông tin cá nhân)
+
+**Trước khi rời phòng tập:** xem lại footage trên máy. Kiểm tra lấy nét, âm thanh, đủ shot list. Thiếu cảnh nào thì quay bù ngay.
 
 ### E5. Caption & hashtag
 - Caption gồm: câu vấn đề, 1–2 câu giá trị, **câu hỏi kéo comment** (ví dụ "Bạn hay mỏi ở đâu nhất?"), rồi CTA.
