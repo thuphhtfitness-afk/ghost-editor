@@ -61,3 +61,42 @@ Nguyên tắc: test đơn giản, không gây đau, dừng ngay nếu khách đa
 Mỗi test nên quay để làm lại sau 4–8 tuần → thành P3 (Proof).
 Test 13 có nghiên cứu liên quan sức khoẻ tuổi trung niên: nói "có nghiên cứu", không nói "dự đoán tuổi thọ".
 Test 15: Coach chỉ quan sát, khuyên gặp chuyên gia nếu nghi tách cơ bụng; không chẩn đoán.
+
+## D. Quick win: giá trị HLV để khách hành động (đã thống nhất 26/12)
+Thứ tự trong video có test:
+1. Nối kết quả test với chuyện đời sống của khách.
+2. Chỉnh 1 điểm, khách làm lại test trong 10 giây và kết quả khác ngay.
+3. Cá nhân hoá: cùng vấn đề nhưng mỗi người một gốc.
+4. Ghi số liệu và hẹn test lại sau 4–8 tuần.
+
+Câu chốt: "Mẹo này giúp em đỡ ngay hôm nay. Để cơ thể tự làm đúng mà không phải nhớ, mình tập 4–8 tuần rồi test lại." → CTA khám body.
+Không doạ ("thoái hoá", "phải mổ"); không giấu mẹo.
+
+## E. Tuyến mới D13 "Giờ nghỉ giữa hiệp" (đã chốt format 26/12)
+Dùng cho mọi chủ đề KHÔNG liên quan trực tiếp đến bài tập (giấc ngủ, cà phê, ăn uống, thói quen văn phòng...). Trụ: Science (chuỗi Science of Your Body).
+
+**Format:**
+- Quay qua vai khách: thấy mặt Coach, khách quay lưng hoặc nghiêng. Mic cài cho cả hai.
+- Lúc khách đang nghỉ giữa 2 hiệp: ngồi ghế tập, uống nước, lau mồ hôi.
+- Coach hỏi 1 câu đời thường → khách trả lời thật → Coach nói đủ 3 ý (không kịch bản) → khách quay lại tập (cắt 2s cảnh hiệp tiếp theo).
+- 30–45s, mỗi video 1 chủ đề. Chữ trên màn hình: câu hỏi của Coach + 1 quy tắc dễ nhớ ở cuối.
+- Quay xen trong mọi buổi tập thật, mỗi buổi quay 2–4 tập; Coach nào cũng làm được (xoay Coach).
+- CTA mềm: "Muốn có lịch tập hợp giờ làm và giờ ngủ → khám body".
+
+**Danh sách chủ đề:**
+| # | Coach hỏi | 3 ý | Quy tắc cuối |
+|---|---|---|---|
+| 1 | "Hôm nay cốc cà phê thứ mấy rồi?" | ① Cà phê chỉ che cơn buồn ngủ (chặn adenosine), không cho thêm năng lượng; cần mỗi sáng thường là nợ ngủ. ② Caffeine ở lại ~5 tiếng, uống chiều làm tối ngủ kém → sáng lại cần. ③ Không cần bỏ; cốc cuối trước 14h, buồn ngủ thì vận động 5 phút. | Cốc cuối trước 14h |
+| 2 | "Tối qua em ngủ mấy tiếng?" | ① Ngủ ít thì hôm sau đói và thèm ngọt hơn (có nghiên cứu). ② Tập đều giúp ngủ sâu hơn. ③ Giờ đi ngủ cố định quan trọng hơn ngủ bù cuối tuần. | Cùng giờ ngủ mỗi tối |
+| 3 | "Dạo này công việc căng không?" | ① Căng thẳng kéo dài dễ thèm đồ ngọt, dễ tích mỡ bụng (nói đúng mức). ② Không cần nhịn, cần một cách xả khác. ③ Vận động giúp đầu óc thả lỏng. | Căng thì đi bộ 10 phút |
+| 4 | "Hôm nay em uống được mấy cốc nước?" | ① Thiếu nước dễ mệt, khó tập trung. ② Không cần đúng 2 lít, nhìn màu nước tiểu vàng nhạt. ③ Để chai nước trên bàn làm việc. | Chai nước trên bàn |
+| 5 | "Tối em hay ăn lúc mấy giờ?" | ① Ăn quá sát giờ ngủ dễ khó ngủ, đầy bụng. ② Không cần nhịn tối, ăn trước ngủ 2–3 tiếng. ③ Bữa tối đủ đạm, rau. | Ăn tối trước ngủ 2–3 tiếng |
+| 6 | "Trước khi ngủ em có lướt điện thoại không?" | ① Lướt điện thoại làm đầu óc còn tỉnh, khó vào giấc. ② Không cần bỏ hẳn, đặt điện thoại xa giường. ③ 30 phút trước ngủ làm việc nhẹ nhàng. | Điện thoại xa giường |
+| 7 | "Một ngày em đi được bao nhiêu bước?" | ① Đi bộ là nền tảng cho tim, giấc ngủ. ② Không cần đúng 10.000 bước, tăng dần từ mức hiện tại. ③ Đi bộ + tập tạ thì tốt hơn chỉ đi bộ. | Thêm 1.000 bước mỗi tuần |
+| 8 | "Chiều em hay ăn vặt gì?" | ① Thèm ăn chiều thường do ngủ ít, ăn trưa thiếu đạm, căng thẳng. ② Không cấm, chọn món có đạm (sữa chua, trứng). ③ Đứng dậy vận động 5 phút trước khi ăn. | Ăn vặt có đạm |
+| 9 | "Nghỉ trưa em có rời khỏi ghế không?" | ① Ngồi cả ngày thì hông, lưng cứng, chiều uể oải. ② Đi bộ 10 phút sau ăn trưa. ③ Cứ 45 phút đứng dậy 1 phút. | 45 phút đứng dậy |
+| 10 | "Cuối tuần em hay nhậu không?" | ① Rượu bia làm ngủ nông, hôm sau mệt, thèm ăn. ② Không cần cấm; uống ít, xen nước lọc. ③ Không tập nặng khi chưa tỉnh hẳn. | Mỗi cốc bia 1 cốc nước |
+| 11 | "Em hay ngồi vắt chân một bên không?" | ① Thỉnh thoảng không sao; vấn đề là luôn một bên, ngồi lâu không đổi. ② Thường gặp hông hai bên không đều (không nói "lệch xương chậu"). ③ Đổi bên, tập hông mông cả hai bên. | Đổi bên |
+| 12 | "Tết này em định giữ sức thế nào?" | ① Nghỉ 1–2 tuần không mất hết. ② 3 buổi 20 phút giữ được nhịp. ③ Đi bộ sau bữa lớn. | 3 buổi 20 phút |
+
+**Không nói:** "có hại", "bỏ hẳn", chuyện bệnh; khách hỏi về bệnh thì khuyên gặp bác sĩ.
