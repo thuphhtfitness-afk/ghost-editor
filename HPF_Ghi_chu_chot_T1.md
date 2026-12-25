@@ -208,62 +208,61 @@ Chữ cuối: "Lưu lại, lần sau ra phòng tập mở ra xem." + "Không ch�
 Format chung: cảnh rộng, Hùng và Linh đứng/ngồi nghỉ giữa hiệp; Linh hỏi tự nhiên, Hùng cho Linh thử ngay. Mic cài cả hai. Linh ký consent.
 Mỗi video kết bằng KHUNG LƯU (3–4s) + 1 câu kêu gọi tương tác.
 
+### Nguyên tắc tương tác (sửa 26/12)
+Không dùng "tag bạn", "gửi cho ai", "duet": người xem giờ hiếm khi làm vậy.
+Chỉ nhắm 2 hành động có lý do thật:
+- **Save:** video phải là thứ người xem cần mở lại lúc tập (chỉ dẫn, số hiệp/số lần, thứ tự bài, bài tự kiểm tra có mốc).
+- **Comment:** người xem được lợi khi comment (Coach trả lời riêng tình trạng của họ, hoặc trả lời bằng video).
+Cuối video không xin "like, save nhé". Chỉ nói lý do: "Lần sau ra phòng tập mở lại phần này."
+
 ### POV 1 — Kéo xô ra sau gáy hay về trước ngực?
-- Linh: "Anh ơi sao em thấy trên mạng người ta kéo thế này (kéo thanh ra sau gáy), mà mình lại kéo thế này (về trước ngực)?"
-- Linh thử 2 cách, cùng góc máy (quay từ sau lưng + nghiêng 45°).
-- Hùng cần nói được:
-  ① Kéo ra sau gáy bắt vai xoay ra sau nhiều và đầu phải cúi về trước; nhiều người không đủ độ linh hoạt nên vai, cổ dễ khó chịu.
-  ② Kéo về ngực trên: vai ở tư thế dễ chịu hơn, kéo được nặng hơn, dễ cảm nhận lưng hơn.
-  ③ Chỉ dẫn: ngực mở, hơi ngả nhẹ, kéo khuỷu tay xuống túi quần sau, thanh chạm ngực trên.
-  (Không nói "kéo sau gáy là sai": người vai linh hoạt, có hướng dẫn vẫn làm được; với đa số, kéo trước ngực an toàn và hiệu quả hơn.)
-- Takeaway: kéo về ngực trên, khuỷu xuống túi quần sau.
-- Khung lưu: | Sau gáy: cần vai rất linh hoạt, dễ mỏi cổ vai | Trước ngực: hợp đa số, kéo nặng hơn, vào lưng rõ |
-- Tương tác: "Bạn đang kéo kiểu nào? Comment A hoặc B." · Lưu để lần sau mở ra xem chỉ dẫn.
+- Linh: "Anh ơi sao em thấy trên mạng người ta kéo thế này (ra sau gáy), mà mình lại kéo thế này (về trước ngực)?"
+- Hùng ① Kéo sau gáy cần vai xoay ra sau nhiều, đầu cúi về trước; nhiều người không đủ linh hoạt → dễ khó chịu cổ vai. ② Kéo về ngực trên hợp đa số, kéo nặng hơn, vào lưng rõ hơn. ③ 3 chỉ dẫn (bên dưới). Không nói "sau gáy là sai".
+- **Để save (khung cuối 4s):** 3 chỉ dẫn tự kiểm tra khi kéo
+  1. Ngực mở, ngả nhẹ ra sau (khoảng 10–15°)
+  2. Kéo khuỷu xuống "túi quần sau", không kéo bằng tay
+  3. Thanh chạm ngực trên; vai không nhún lên tai
+  + Gợi ý tập: 3 hiệp × 10–12 lần, mức tạ còn dư 2 lần.
+- **Để comment:** "Kéo xong bạn thấy mỏi ở đâu: tay, vai, cổ hay lưng? Comment, Hùng nói bạn đang kéo sai chỗ nào." (Hùng trả lời từng comment hoặc gom thành video trả lời.)
 
 ### POV 2 — Tạ đơn mở 2 bên hay dây kháng lực?
-- Linh: "Sao em thấy người ta cầm 2 quả tạ mở ra 2 bên, mà mình khởi động bằng dây kháng lực?"
-- Linh thử: kéo giãn dây ngang ngực (band pull-apart) rồi cúi người mở tạ đơn 2 bên (reverse fly).
-- Hùng cần nói được:
-  ① Cùng hướng động tác, cùng vào vai sau + lưng giữa (vùng giữ vai không bị gù).
-  ② Dây: lực tăng dần khi kéo giãn, nhẹ, làm được ở bất cứ đâu → hợp khởi động, "đánh thức" vai trước buổi tập, hoặc tập ở văn phòng.
-  ③ Tạ đơn: tăng mức nặng rõ ràng, dùng cho bài chính khi đã quen. Lỗi hay gặp: nhún vai, vung tạ → hạ vai, mở chậm.
-- Takeaway: dây để khởi động / tập ở văn phòng; tạ để tập chính và tăng dần.
-- Khung lưu: | Dây: khởi động, văn phòng, mới tập | Tạ đơn: bài chính, tăng nặng dần | Lỗi chung: nhún vai, vung |
-- Tương tác: "Tag đồng nghiệp ngồi máy cả ngày: dây kháng lực để ngay bàn làm việc." · Lưu để làm theo khi khởi động.
+- Linh: "Sao người ta cầm 2 quả tạ mở ra 2 bên, mà mình khởi động bằng dây?"
+- Hùng ① Cùng hướng, cùng vào vai sau + lưng giữa (vùng giữ vai không gù). ② Dây: nhẹ, lực tăng dần khi kéo giãn → khởi động, tập ở văn phòng. ③ Tạ: bài chính, tăng nặng dần. Lỗi chung: nhún vai, vung.
+- **Để save:** bài khởi động vai 3 phút trước mọi buổi tập phần trên
+  1. Kéo giãn dây ngang ngực × 15
+  2. Kéo dây về phía mặt × 12
+  3. Kéo dây chéo qua đầu × 10 mỗi bên
+  + Khi nào chuyển sang tạ: làm 15 lần dây dễ dàng, không nhún vai.
+- **Để comment:** "Bạn đang khởi động vai bằng gì? Comment, Hùng chỉ bạn nên thêm hay bỏ bước nào."
 
 ### POV 3 — Muốn mông to sao không chỉ tập hip thrust?
-- Linh: "Nếu muốn mông to thì sao không tập mỗi hip thrust, mà phải tập các bài khác làm gì?"
-- Linh thử 3 bài ngắn: hip thrust → gập hông (RDL) hoặc lunge bước lùi → mở hông sang ngang (dây quanh gối / nằm nghiêng nâng chân).
-- Hùng cần nói được:
-  ① Mông làm nhiều việc: đẩy hông ra trước, giữ người khi gập hông/ngồi sâu, mở chân sang ngang. Một bài chỉ tập được một phần.
-  ② Hip thrust: mông làm việc mạnh nhất khi hông duỗi thẳng. RDL, lunge, squat: mông làm việc khi bị kéo giãn (có nghiên cứu cho thấy tập ở tư thế cơ bị kéo giãn có lợi cho tăng cơ). Mở hông sang ngang: vùng mông trên bên hông, giúp dáng tròn và giữ gối không đổ vào.
-  ③ Kết hợp 3 nhóm, 2–3 buổi/tuần, tăng dần mức tạ. Mông lên còn phụ thuộc ăn đủ đạm và ngủ.
-- Takeaway: công thức 3 nhóm "Đẩy hông + Gập hông/ngồi sâu + Mở sang ngang".
-- Khung lưu: | Đẩy hông: hip thrust, glute bridge | Gập hông/ngồi sâu: RDL, lunge lùi, squat | Mở ngang: dây quanh gối, nằm nghiêng nâng chân |
-- Tương tác: "Lưu lại làm giáo án mông 1 buổi." · Comment "Bạn đang chỉ tập 1 bài hay đủ 3 nhóm?"
+- Linh: "Muốn mông to sao không tập mỗi hip thrust?"
+- Hùng ① Mông làm nhiều việc: đẩy hông, giữ người khi gập hông/ngồi sâu, mở chân sang ngang. ② Hip thrust mạnh nhất khi hông duỗi; RDL/lunge/squat khi cơ bị kéo giãn (có nghiên cứu có lợi cho tăng cơ); mở ngang cho vùng mông trên bên hông, giữ gối không đổ. ③ Kết hợp 3 nhóm, tăng dần; cần ăn đủ đạm, ngủ đủ.
+- **Để save:** giáo án mông 1 buổi (khoảng 30 phút)
+  1. Mở ngang: dây quanh gối đi ngang × 15 bước mỗi bên (khởi động)
+  2. Đẩy hông: hip thrust 3 × 10–12
+  3. Gập hông: RDL 3 × 10
+  4. Ngồi sâu 1 chân: lunge bước lùi 3 × 8 mỗi bên
+  + Tăng tạ khi làm hết số lần mà vẫn còn dư 2 lần. 2 buổi/tuần.
+- **Để comment:** "Bạn đang tập mông bài nào? Comment, Hùng nói bạn đang thiếu nhóm nào."
 
 ### Q1 (D13 qua vai, giờ nghỉ) — "Già rồi mông to trông có buồn cười không?"
 - Linh: "Sao đi tập cứ phải tập mông? Sau này già mông to trông có buồn cười không anh?"
-- Insight (vì sao câu hỏi này chạm người xem):
-  - Nhiều phụ nữ Việt, nhất là 35+, ngại tập mông vì nghĩ là chuyện "khoe dáng", không hợp tuổi, sợ bị nói "già còn làm đẹp".
-  - Mạng xã hội gắn tập mông với ảnh gợi cảm → người lớn tuổi thấy "không dành cho mình".
-  - Thực tế: điều họ lo nhất khi về già là đau lưng, đau gối, sợ ngã, sợ phụ thuộc con cái. Mông khoẻ liên quan trực tiếp tới những việc này.
-- Hùng cần nói được (đổi góc nhìn "mông to" → "mông khoẻ"):
-  ① Mông là nhóm cơ lớn nhất cơ thể: là cơ giúp đứng dậy khỏi ghế, khỏi bồn cầu, leo cầu thang, đi bộ, bế cháu.
-  ② Mông yếu thì lưng dưới và gối phải gánh thay → hay đau lưng khi ngồi lâu, lái xe; gối đổ vào khi lên xuống thang. Mông khoẻ + chân khoẻ giúp giữ thăng bằng, giảm nguy cơ ngã khi lớn tuổi (có nghiên cứu).
-  ③ Không phải tập để "mông to", mà để 60 tuổi vẫn tự đứng dậy, tự đi chợ, tự leo cầu thang. Dáng đẹp là phần thưởng thêm.
-- Takeaway: "Tập mông không phải để khoe, mà để 60 tuổi vẫn tự đứng dậy không cần chống tay."
-- Tự kiểm tra (giữ người xem đến cuối): đứng lên ngồi xuống ghế 5 lần không chống tay, bấm giờ.
-- Khung lưu / chữ cuối: "Mông khoẻ = đứng dậy · leo thang · đỡ lưng · đỡ gối · ít ngã".
-- Tương tác:
-  - Share: "Gửi cho mẹ bạn" (trigger mạnh nhất cho video này).
-  - Comment: "Bạn tập mông vì đẹp hay vì khoẻ?"
-  - Duet/stitch: thử đứng lên ngồi xuống 5 lần, khoe số giây.
+- Insight: nhiều phụ nữ 35+ ngại tập mông vì gắn với "khoe dáng", không hợp tuổi; nhưng nỗi lo thật khi về già là đau lưng, đau gối, sợ ngã, phụ thuộc con cái → mông khoẻ liên quan trực tiếp.
+- Hùng ① Mông là nhóm cơ lớn nhất: đứng dậy khỏi ghế, khỏi bồn cầu, leo thang, bế cháu. ② Mông yếu thì lưng dưới và gối gánh thay; mông + chân khoẻ giúp thăng bằng, giảm nguy cơ ngã (có nghiên cứu). ③ Tập để 60 tuổi vẫn tự đứng dậy; dáng đẹp là phần thưởng thêm.
+- **Để save:** bài tự kiểm tra 1 phút, làm lại mỗi tháng
+  - Ngồi ghế cao ngang gối, khoanh tay trước ngực, đứng lên ngồi xuống 5 lần nhanh nhất có thể, bấm giờ.
+  - Ghi lại số giây; tháng sau làm lại để so với chính mình (không so với người khác).
+  - Phải chống tay, mất thăng bằng hoặc đau gối/lưng → nên đi kiểm tra.
+- **Để comment:** "Comment số giây của bạn và tuổi, Hùng nhận xét bạn đang ở mức nào và nên bắt đầu từ đâu."
+  (Hùng trả lời bằng nhận xét chung theo nhóm tuổi, có dẫn nguồn; không chẩn đoán.)
 
-### Tổng hợp incentive tương tác
-| Video | Save vì | Comment vì | Share vì |
-|---|---|---|---|
-| POV 1 | Chỉ dẫn kéo đúng mang vào phòng tập | Chọn A/B, tự nhận mình đang làm kiểu nào | Gửi bạn hay kéo sau gáy |
-| POV 2 | Thứ tự khởi động vai | Hỏi "dây loại nào" | Tag đồng nghiệp văn phòng |
-| POV 3 | Giáo án mông 3 nhóm | "1 bài hay đủ 3 nhóm?" | Gửi bạn tập cùng |
-| Q1 | Bài tự kiểm tra 5 lần đứng lên ngồi xuống | Tranh luận "đẹp hay khoẻ" | Gửi mẹ / người thân 40+ |
+### Tổng hợp
+| Video | Save (mở lại lúc tập) | Comment (người xem được gì) |
+|---|---|---|
+| POV 1 | 3 chỉ dẫn kéo xô + số hiệp | Hùng chỉ ra kéo sai chỗ nào theo chỗ mỏi |
+| POV 2 | Bài khởi động vai 3 phút | Hùng chỉnh bài khởi động hiện tại |
+| POV 3 | Giáo án mông 1 buổi 30 phút | Hùng chỉ nhóm còn thiếu |
+| Q1 | Bài tự kiểm tra 5 lần đứng lên ngồi xuống | Hùng nhận xét mức hiện tại + nên bắt đầu từ đâu |
+
+**Việc sau khi đăng:** Hùng dành 15 phút/ngày trong 2 ngày đầu trả lời comment; chọn 1–2 comment hay nhất làm video trả lời (tận dụng tính năng trả lời comment bằng video) → thêm nội dung cho tuần sau.
