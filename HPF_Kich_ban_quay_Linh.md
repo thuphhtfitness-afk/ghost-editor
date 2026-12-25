@@ -151,31 +151,45 @@ Tăng tạ khi làm hết số lần mà vẫn còn dư 2 lần. 2 buổi/tuần
 
 ---
 
-## VIDEO 5 · Q2 (BẢN NHÁP, chờ chốt): "Tuần gội đầu dưỡng sinh 2 lần mà vẫn đau cổ vai gáy?"
-**Bối cảnh:** bắt đầu qua vai Linh (giờ nghỉ), sau đó đứng dậy làm bài thử ở tường. Độ dài 40–50s.
+## VIDEO 5 · Q2 (BẢN NHÁP v2, chờ chốt): "Tuần gội đầu dưỡng sinh 2 lần mà vẫn đau cổ vai gáy?"
+**Mục tiêu:** người xem thêm 1 bài face pull vào cuối mỗi buổi tập để đỡ mỏi cổ vai.
+**Bối cảnh:** bắt đầu qua vai Linh (giờ nghỉ) → bức tường → máy cáp (dây thừng 2 đầu). Độ dài 45–55s.
+**Đạo cụ thêm:** máy cáp + tay cầm dây thừng; dây kháng lực dài (bản tập ở văn phòng).
 
 | Thời gian | Nội dung | Chữ trên màn hình |
 |---|---|---|
-| 0–3s | Linh: "Tuần em gội đầu dưỡng sinh 2 lần mà ngồi bình thường thôi cổ vai gáy vẫn nhức, sao vậy anh?" | "Gội đầu dưỡng sinh 2 lần/tuần vẫn đau?" |
-| 3–8s | Hùng: "Gội xong thấy nhẹ đúng không? Được mấy ngày?" Linh: "Một hai hôm thôi." | "Nhẹ được 1–2 ngày" |
-| 8–20s | Hùng: "Em đứng dựa tường anh xem." Đầu Linh không chạm tường / vai nhô; Hùng chỉ. Rồi "ngồi như lúc làm việc": vai nhún, cổ đưa ra. | "Ngồi 'bình thường' của bạn trông thế nào?" |
-| 20–38s | Hùng 3 ý (bên dưới) | Từ khoá |
-| 38–48s | Linh làm 3 động tác 2 phút | Khung lưu |
+| 0–3s | Linh: "Tuần em gội đầu dưỡng sinh 2 lần mà ngồi bình thường cổ vai gáy vẫn nhức, sao vậy anh?" | "Gội đầu 2 lần/tuần vẫn đau?" |
+| 3–8s | Hùng: "Gội xong nhẹ được mấy ngày?" Linh: "Một hai hôm thôi." | "Nhẹ được 1–2 ngày" |
+| 8–16s | Hùng: "Em dựa tường anh xem." Đầu Linh không chạm tường, vai nhô ra trước; Hùng chỉ: "Vai em đang bị kéo ra trước, nên cổ với vai trên phải giữ cả ngày." | "Vai đưa ra trước → cổ gánh" |
+| 16–24s | Hùng 2 ý đầu (bên dưới) | Từ khoá |
+| 24–26s | **Câu chuyển:** Hùng: "Thay vì chờ lần gội đầu sau, em thêm đúng 1 bài này vào cuối mỗi buổi tập." Đi sang máy cáp. | "1 bài cuối buổi" |
+| 26–44s | Hùng hướng dẫn, Linh làm face pull; quay 45° + sau lưng | Các chỉ dẫn hiện lần lượt (bên dưới) |
+| 44–52s | Linh làm thêm vài lần đúng, nói cảm nhận: "Mỏi ở sau vai với giữa lưng, cổ thấy nhẹ." | Khung lưu |
 
 **Hùng cần nói được (key takeaway):**
-1. Gội đầu dưỡng sinh, massage giúp cơ thả lỏng, dễ chịu thật, nhưng chỉ trong 1–2 ngày, vì nó không làm cơ khoẻ hơn và không đổi cách em ngồi.
-2. "Ngồi bình thường" của nhiều người là vai nhún, cổ đưa ra trước, lại thêm căng thẳng nên gồng vai mà không biết → cổ vai phải giữ cả ngày nên nhức.
-3. Muốn ít đau lâu dài thì cần tập lưng giữa và vai sau để vai có chỗ dựa, kèm đứng dậy mỗi 45 phút. Vẫn đi gội đầu được, đó là để thư giãn, không phải để chữa.
+1. Gội đầu, massage giúp cơ thả lỏng, dễ chịu thật, nhưng chỉ 1–2 ngày, vì không làm cơ khoẻ hơn, không đổi cách em ngồi. Vẫn đi được, để thư giãn.
+2. "Ngồi bình thường" của nhiều người là vai đưa ra trước, nhún lên, cổ đưa ra; cơ phía sau vai và giữa lưng yếu nên không kéo vai về được.
+3. Face pull tập đúng phần đó: vai sau, giữa lưng và nhóm cơ giữ vai. Làm nhẹ cuối mỗi buổi tập, vài tuần là vai đứng thẳng hơn, cổ đỡ phải gánh.
 
-**Khung lưu: 3 động tác 2 phút tại bàn làm việc (làm 2–3 lần/ngày)**
-1. Thả vai: nhún vai lên tai rồi thả rơi xuống × 5
-2. Thu cằm: đẩy cằm ra sau như tạo "cằm đôi", giữ 3 giây × 8
-3. Kéo dây về phía mặt (hoặc ép 2 bả vai lại nếu không có dây) × 12
-→ "Gội đầu giúp đỡ đau hôm nay. Tập giúp ít đau tuần sau."
+**Hướng dẫn face pull (hiện từng dòng khi Linh làm):**
+1. Đặt ròng rọc cao ngang mắt hoặc cao hơn một chút, cầm dây thừng, lòng bàn tay hướng vào nhau.
+2. Lùi 1–2 bước, đứng thẳng, bụng hơi gồng, không ngả người ra sau.
+3. Kéo dây về phía trán/mắt, khuỷu tay cao ngang vai, tách 2 đầu dây ra hai bên tai.
+4. Cuối động tác xoay nắm tay ra sau như "khoe bắp tay", ép nhẹ 2 bả vai, giữ 1–2 giây.
+5. Về chậm 2–3 giây. Vai không nhún lên tai.
+**Mức tập:** nhẹ, 2–3 hiệp × 12–15 lần, cuối mỗi buổi tập. Không thấy mỏi ở sau vai mà thấy mỏi cổ → giảm tạ, hạ khuỷu, làm chậm lại.
+**Lỗi hay gặp:** tạ nặng nên ngả người giật; kéo về cằm/cổ thay vì về mặt; khuỷu thấp; nhún vai.
 
-**Dấu hiệu nên đi khám (nói 1 câu hoặc ghi chữ nhỏ):** tê bì, đau lan xuống tay, yếu tay, chóng mặt, đau đầu dữ dội → gặp bác sĩ trước khi tập.
+**Khung lưu (4s):**
+"Cuối mỗi buổi tập: Face pull 2–3 × 12–15 (nhẹ)
+① Dây ngang mắt ② Kéo về trán, khuỷu cao ③ Xoay tay ra sau, giữ 1–2s ④ Về chậm, không nhún vai
+Ở văn phòng: buộc dây kháng lực vào tay nắm cửa, làm 1 hiệp × 15."
+→ "Gội đầu giúp đỡ đau hôm nay. Face pull giúp ít đau tuần sau."
 
-**Câu kêu gọi comment:** "Bạn nhức cổ vai nhất vào lúc nào trong ngày? Comment, Hùng chỉ bạn nên bắt đầu từ động tác nào."
+**Dấu hiệu nên đi khám (chữ nhỏ):** tê bì, đau lan xuống tay, yếu tay, chóng mặt, đau đầu dữ dội → gặp bác sĩ trước khi tập.
 
-**Không nói:** "gội đầu dưỡng sinh vô dụng", "thoái hoá đốt sống cổ", chê spa/thương hiệu nào; không khuyên bẻ cổ.
-**Trùng nội dung cần tránh:** cặp D12 "Chiều nào cũng mỏi cổ vai" và cặp "Ngồi gù hụt hơi" cũng dùng test dựa tường → Q2 giữ góc riêng "thư giãn thụ động vs tập chủ động"; đăng cách các video kia ít nhất 1 tuần.
+**Câu kêu gọi comment:** "Làm xong bạn thấy mỏi ở đâu: sau vai, giữa lưng hay cổ? Comment, Hùng chỉ bạn chỉnh chỗ nào."
+(Mỏi cổ = đang làm sai → câu hỏi này có lý do thật để comment.)
+
+**Không nói:** "gội đầu dưỡng sinh vô dụng", "thoái hoá đốt sống cổ", chê spa/thương hiệu; không khuyên bẻ cổ.
+**Tránh trùng:** POV 2 cũng có "kéo dây về phía mặt" trong bài khởi động → Q2 tập trung face pull ở máy cáp, cuối buổi; đăng cách POV 2 ít nhất 1 tuần, hoặc POV 2 bỏ động tác này và thay bằng "kéo dây chéo" để không lặp.
