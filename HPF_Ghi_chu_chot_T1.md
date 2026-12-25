@@ -296,3 +296,7 @@ Quy tắc: không chế giễu người hỏi; không chẩn đoán bệnh; câu
 Lịch: bắt đầu từ tuần 2 tháng 1 (khi các video tuần 1 đã có comment), 2–3 video/tuần, thay dần D10 Tips.
 Lợi ích: nội dung rẻ (1 Coach, 1 góc máy), người comment có lý do comment (được trả lời), làm rõ HPF lắng nghe khách → trụ Trust/Community.
 Chuẩn bị: mỗi tuần 1 người (content/CS) gom 10 câu hỏi vào 1 sheet "Ngân hàng câu hỏi" (câu hỏi, nguồn, số người hỏi giống, đã trả lời chưa).
+
+
+## J. Buổi quay với Linh: kịch bản đầy đủ + checklist
+Xem file HPF_Kich_ban_quay_Linh.md (4 video: POV 1, POV 2, POV 3, Q1; đã chốt 26/12). Ngày quay: chờ chốt.
