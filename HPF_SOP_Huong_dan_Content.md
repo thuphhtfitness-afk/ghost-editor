@@ -406,6 +406,22 @@ Video chỉ giải thích lý thuyết, không có khách: 19K và 5K view.
 
 ### D4. TUYẾN NỮ U35+ "TRẺ LÂU" (30–60 giây, quay trong phòng tập)
 
+**Hook cho Trẻ lâu: 2 dạng bổ sung**
+
+**1. Hook hình mẫu:** đặt hình ảnh người xem muốn trở thành lên đầu, rồi dẫn về phòng tập.
+- Ví dụ: "Vì sao phụ nữ Nhật 60 tuổi vẫn đi lại nhanh nhẹn?" · "Những người 60 tuổi vẫn tự xách đồ, bế cháu, họ có điểm chung gì?" · "Ở tuổi 70, bà vẫn tự đứng dậy khỏi sàn không cần vịn".
+- Nói đúng điều có thật (họ vận động hằng ngày), rồi Coach nối sang: "Ở đây mình tập để có sức như vậy." **Không khẳng định "họ trẻ lâu vì tập tạ".**
+- Hình: footage mua bản quyền, hoặc **ảnh nghiên cứu đã công bố có giấy phép mở (ghi nguồn trên màn hình)**. Không dùng ảnh người nổi tiếng hay ảnh lấy trên mạng không có quyền.
+- **So sánh 2 người:** chỉ dùng khi là ảnh từ nghiên cứu đã công bố. Nếu tự quay thì **cả 2 phải ký consent và quay trong phòng tập** (cùng bài, cùng góc), không chê người nào.
+
+**2. So với chính mình lúc trẻ (ưu tiên hơn so với người khác):**
+- Mạch: ngày xưa mình làm được → bây giờ thế nào → Coach giúp lấy lại → khách làm lại được việc ngày xưa.
+- Đạo cụ là **đồ thật của khách**: ảnh cũ, chiếc váy năm 30 tuổi, sợi dây nhảy, huy chương chạy, ảnh bế con ngày xưa.
+- Ví dụ: "Năm 25 chị leo 5 tầng không cần nghỉ" · "Chiếc váy này chị mặc năm 30" · "Hồi trẻ chị nhảy dây cả buổi chiều" · Chụp lại ảnh cũ với dáng đứng mới.
+- Kết bằng **việc ngày xưa làm lại được** (leo cầu thang, nhảy dây, chụp lại ảnh), không kết bằng cân nặng.
+- Không hứa "trẻ lại như năm 25", không chê ngoại hình hiện tại. Ảnh cũ chỉ dùng khi khách đồng ý, ghi vào consent.
+
+
 **Nguyên tắc:** chỉ lấy **topic và insight** từ @hieutangsinh. **Không quay kiểu ngồi tâm sự, không quay trong ô tô.** Video nào cũng phải quay trong phòng tập, có Coach và khách nữ thật.
 
 - **Insight:**
