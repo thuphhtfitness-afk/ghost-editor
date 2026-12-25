@@ -675,6 +675,19 @@ Video chỉ giải thích lý thuyết, không có khách: 19K và 5K view.
 - Không quay giảng kỹ thuật bài tập, không nhãn tên bài.
 - Nếu khách chia sẻ vấn đề sức khoẻ tinh thần nghiêm trọng: không đưa lên video, Coach khuyên tìm chuyên gia.
 
+### D11. TUYẾN "CÙNG CÂN NẶNG, AI MẶC ĐẸP HƠN?" (45–60 giây, tệp nữ trẻ)
+
+**Mạch:** khách nói mong muốn đời sống ("muốn lưng nét để mặc áo hở lưng") → Coach đưa 2 ảnh **cùng cân nặng**, hỏi "em thấy ai mặc đẹp hơn?" → **khách chọn** → Coach giải thích khác ở cơ, mỡ, dáng đứng → cho khách thử 1–2 bài cho vùng đó → khách nói cảm nhận. Quay theo hook hội thoại sau lưng khách.
+
+**Nguồn ảnh (theo thứ tự ưu tiên):**
+1. **Ảnh của chính khách** cùng cân nặng ở 2 thời điểm (ví dụ tháng 1 và tháng 3). Đây là cách tốt nhất vì không so với người khác.
+2. Ảnh từ nghiên cứu đã công bố, có giấy phép mở, ghi nguồn trên màn hình.
+3. 2 khách HPF cùng cân nặng, cả 2 ký consent, **quay trong phòng tập**.
+
+**Không làm:** chê người trong ảnh; dùng ảnh người nổi tiếng hoặc ảnh lấy trên mạng không có quyền; dùng tên bài kỹ thuật làm chữ chính.
+
+**Ví dụ:** "Em 52kg mà mặc áo ôm vẫn không đẹp, sao vậy anh?" · "Em muốn lưng nét để mặc áo hở lưng, tập bài nào hả anh?" · "Em tập 2 tháng cân không giảm, sao quần lại rộng ra anh?"
+
 ### D6. Ngân hàng hook (viết bằng từ ngữ của khán giả)
 
 | # | Tuyến | Hook | Từ comment |
