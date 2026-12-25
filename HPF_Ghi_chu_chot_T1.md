@@ -258,6 +258,18 @@ Cuối video không xin "like, save nhé". Chỉ nói lý do: "Lần sau ra phò
 - **Để comment:** "Comment số giây của bạn và tuổi, Hùng nhận xét bạn đang ở mức nào và nên bắt đầu từ đâu."
   (Hùng trả lời bằng nhận xét chung theo nhóm tuổi, có dẫn nguồn; không chẩn đoán.)
 
+### Q1 – thứ tự chốt (26/12): bài kiểm tra đặt NGAY SAU HOOK
+| Thời gian | Nội dung |
+|---|---|
+| 0–3s | Linh hỏi: "Già rồi mông to trông có buồn cười không anh?" |
+| 3–8s | Hùng: "Anh dạy nhiều khách lớn tuổi rồi, ai lúc đầu cũng ngại. Thế giờ coi như chị vẫn còn trẻ đi, chị thử cái này." |
+| 8–20s | Linh làm bài 5 lần đứng lên ngồi xuống, đồng hồ bấm giờ hiện trên màn hình. Chữ: "Bạn thử cùng: mấy giây?" |
+| 20–25s | Hùng đọc kết quả: chỗ Linh phải đẩy người, chao, chậm ở lần cuối. "Thấy chưa, chỗ đó là mông với chân đang làm việc." |
+| 25–40s | Hùng giải thích 3 ý: ① mông là cơ lớn nhất, dùng để đứng dậy, leo thang, bế cháu; ② **ngồi nhiều cả ngày thì mông gần như không phải làm việc nên yếu dần, lưng dưới và gối phải gánh thay** (1 câu, nối vào ý 2, không tách riêng); ③ tập để 60 tuổi vẫn tự đứng dậy, dáng đẹp là phần thưởng thêm. |
+| 40–45s | Khung lưu: cách làm bài kiểm tra + "ghi số giây, tháng sau làm lại so với chính mình" + "phải chống tay, chao, đau gối/lưng → nên đi kiểm tra". |
+Lý do đặt bài kiểm tra lên đầu: người xem làm theo ngay → ở lại đến lúc Hùng giải thích kết quả; để cuối video thì phần lớn đã lướt qua. Khung lưu ở cuối chỉ nhắc lại cách làm.
+Mốc số: không đưa con số chuẩn chung cho mọi tuổi. Nếu cần, chỉ nói "có nghiên cứu ở người cao tuổi dùng mốc khoảng 12 giây". Chính: so với chính mình tháng trước.
+
 ### Tổng hợp
 | Video | Save (mở lại lúc tập) | Comment (người xem được gì) |
 |---|---|---|
