@@ -249,7 +249,8 @@ Cuối video không xin "like, save nhé". Chỉ nói lý do: "Lần sau ra phò
 ### Q1 (D13 qua vai, giờ nghỉ) — "Già rồi mông to trông có buồn cười không?"
 - Linh: "Sao đi tập cứ phải tập mông? Sau này già mông to trông có buồn cười không anh?"
 - Insight: nhiều phụ nữ 35+ ngại tập mông vì gắn với "khoe dáng", không hợp tuổi; nhưng nỗi lo thật khi về già là đau lưng, đau gối, sợ ngã, phụ thuộc con cái → mông khoẻ liên quan trực tiếp.
-- Hùng ① Mông là nhóm cơ lớn nhất: đứng dậy khỏi ghế, khỏi bồn cầu, leo thang, bế cháu. ② Mông yếu thì lưng dưới và gối gánh thay; mông + chân khoẻ giúp thăng bằng, giảm nguy cơ ngã (có nghiên cứu). ③ Tập để 60 tuổi vẫn tự đứng dậy; dáng đẹp là phần thưởng thêm.
+- Hùng mở bằng trải nghiệm thật: "Anh dạy nhiều khách lớn tuổi rồi, lúc đầu ai cũng ngại tập mông, sợ người ta nhìn, sợ không hợp tuổi." (Chỉ kể ví dụ khách thật đã đồng ý, giấu tên, ví dụ "có chị 50 tuổi lúc đầu không dám, giờ đứng dậy khỏi ghế không cần chống tay". Không bịa ví dụ.)
+- Sau đó giải thích: ① Mông là nhóm cơ lớn nhất: đứng dậy khỏi ghế, khỏi bồn cầu, leo thang, bế cháu. ② Mông yếu thì lưng dưới và gối gánh thay; mông + chân khoẻ giúp thăng bằng, giảm nguy cơ ngã (có nghiên cứu). ③ Tập để 60 tuổi vẫn tự đứng dậy; dáng đẹp là phần thưởng thêm.
 - **Để save:** bài tự kiểm tra 1 phút, làm lại mỗi tháng
   - Ngồi ghế cao ngang gối, khoanh tay trước ngực, đứng lên ngồi xuống 5 lần nhanh nhất có thể, bấm giờ.
   - Ghi lại số giây; tháng sau làm lại để so với chính mình (không so với người khác).
@@ -266,3 +267,20 @@ Cuối video không xin "like, save nhé". Chỉ nói lý do: "Lần sau ra phò
 | Q1 | Bài tự kiểm tra 5 lần đứng lên ngồi xuống | Hùng nhận xét mức hiện tại + nên bắt đầu từ đâu |
 
 **Việc sau khi đăng:** Hùng dành 15 phút/ngày trong 2 ngày đầu trả lời comment; chọn 1–2 comment hay nhất làm video trả lời (tận dụng tính năng trả lời comment bằng video) → thêm nội dung cho tuần sau.
+
+
+## I. Tuyến mới D14 "Hùng trả lời" (đề xuất 26/12, chờ chốt)
+Nguồn câu hỏi:
+1. Comment trên video của HPF (tốt nhất): dùng tính năng trả lời comment bằng video, hiện sticker comment trên màn hình.
+2. Câu hỏi trên Threads, nhóm Facebook, diễn đàn: KHÔNG chụp màn hình tên/ảnh người hỏi; viết lại thành "Có bạn hỏi: ...".
+3. Câu hỏi khách hỏi Coach trong buổi tập, câu sales/CS hay gặp (đúng luồng Client Question → Coach Insight của master plan).
+
+Format (30–45s):
+- 0–3s: câu hỏi trên màn hình (sticker comment hoặc chữ "Có bạn hỏi: ...").
+- Hùng trả lời ở phòng tập, có làm mẫu hoặc cho khách thử; 3 ý như các tuyến khác.
+- Kết: 1 chỉ dẫn để save + "Comment câu hỏi của bạn, Hùng trả lời ở video tiếp theo".
+
+Quy tắc: không chế giễu người hỏi; không chẩn đoán bệnh; câu hỏi y tế thì khuyên gặp bác sĩ; chỉ chọn câu hỏi nhiều người cùng gặp.
+Lịch: bắt đầu từ tuần 2 tháng 1 (khi các video tuần 1 đã có comment), 2–3 video/tuần, thay dần D10 Tips.
+Lợi ích: nội dung rẻ (1 Coach, 1 góc máy), người comment có lý do comment (được trả lời), làm rõ HPF lắng nghe khách → trụ Trust/Community.
+Chuẩn bị: mỗi tuần 1 người (content/CS) gom 10 câu hỏi vào 1 sheet "Ngân hàng câu hỏi" (câu hỏi, nguồn, số người hỏi giống, đã trả lời chưa).
