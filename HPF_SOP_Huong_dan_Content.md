@@ -184,7 +184,7 @@ Mỗi bài làm theo đúng công thức ở cột "Công thức". Bài nào c�
 | 2 | 25/12 | POV sửa tập (D1) | "Chiều nào cũng mỏi gáy, cứ phải xoa cổ mới làm việc tiếp?" | Mở bằng cảnh khách ngồi máy tính xoa gáy. Sau đó khách kéo xô sai (toàn vào vai), Coach chỉnh vai và khuỷu, khách nói "giờ thấy vào lưng rồi". | Có sẵn |
 | 3 | 26/12 | Khám body (D2) | "10 năm ngồi văn phòng, vai gáy chưa hết mỏi ngày nào?" | Khách kể nghề. Coach thẩm định từ dưới lên, chốt điểm mạnh và 2–3 việc ưu tiên. CTA đặt lịch khám body. | Quay LF1 |
 | 4 | 27/12 | Lịch tập (D5) | "Đi làm đến 7 giờ tối, tối về lưng mỏi nhừ?" | Lịch 3 buổi/tuần, mỗi buổi 45 phút: 4–5 bài có nhãn hiệp × rep, 1 lưu ý kỹ thuật mỗi bài. "Coach chỉnh theo cơ thể bạn." | Quay mới (có thể làm carousel) |
-| 5 | 28/12 | POV sửa tập (D1) | "Ngồi họp 2 tiếng, đứng dậy là đau lưng dưới?" | Mở bằng cảnh đứng dậy sau buổi họp. Coach cho làm plank để kiểm tra, chỉ ra lỗi hông (bụng không giữ được lưng), chỉnh. Kết: khách nói cảm nhận lưng khi ngồi lâu. | Quay LF3 |
+| 5 | 28/12 | POV sửa tập (D1) | "Ngồi họp xong đứng dậy là lưng cứng đơ, anh tập bụng có đỡ không?" | Mở bằng cảnh đứng dậy sau buổi họp. Coach cho làm plank để kiểm tra, chỉ ra lỗi hông (bụng không giữ được lưng), chỉnh. Kết: khách nói cảm nhận lưng khi ngồi lâu. | Quay LF3 |
 | 6 | 29/12 | Trẻ lâu (D4, format 1) | "Bế con, leo cầu thang mà không thở dốc ở tuổi 45?" | Khách nữ 40+ làm 3 bài test sức mạnh, Coach đếm và giải thích vì sao cần kháng lực. CTA comment tuổi. | Quay mới |
 | 7 | 30/12 | Khám body (D2) | "Lên cầu thang đau gối, lỗi chưa chắc ở gối" | Coach kiểm tra chuỗi bàn chân → gối → hông và giải thích. Không chẩn đoán. | Quay LF2 |
 | 8 | 31/12 | Transformation (D3) | "24 buổi tập, giờ lên cầu thang không còn đau gối" | Trước/sau cùng góc → hồ sơ → Coach đã làm gì → mốc thời gian thật → khách tự nói. *(Chưa có case thì thay bằng D1: "Cứ tập bài một chân là đau gối?")* | Case library |
@@ -533,18 +533,23 @@ Video chỉ giải thích lý thuyết, không có khách: 19K và 5K view.
 
 **Bằng chứng:** video so sánh 2 cách squat của @prolifting.vn đạt 1,3 triệu view, 8,4K save. HPF giữ cách quay "thử từng cái, cùng góc", nhưng **đổi câu hỏi kỹ thuật thành câu hỏi đời sống**.
 
-**Người thường hay phân vân điều gì (dùng làm hook):**
+**Hook = một câu khách hỏi Coach ngoài đời, nguyên văn.** Như đang nói chuyện ở quầy lễ tân hoặc giữa buổi tập: có xưng hô (anh/chị/em), có bối cảnh cá nhân, không câu cú quảng cáo, không công thức "A hay B?".
+- **Cách lấy câu hỏi:** ghi lại đúng câu khách đã hỏi Coach trong buổi tập, hoặc trong tin nhắn và comment. Không tự viết lại cho "hay" hơn.
+- **Cách quay mở đầu:** thu tiếng tại chỗ lúc khách hỏi (camera đặt sẵn). Chữ trên màn hình là nguyên câu hỏi đó.
+- **Kiểm tra:** đọc to câu hook. Nghe có giống người thật đang hỏi không? Nếu nghe giống tiêu đề bài viết thì viết lại.
+
+**Ví dụ câu khách hay hỏi:**
 
 | Câu hỏi đời sống | Khách thử gì trong phòng tập | Coach giải thích bằng lời thường |
 |---|---|---|
-| "Muốn giảm mỡ thì đi bộ hay tập tạ?" | Đi bộ dốc / một bài tạ nhẹ toàn thân | Cái nào giữ cơ, cái nào hợp lịch của chị |
-| "Yoga hay gym, cái nào hợp với người hay đau lưng?" | Một động tác giãn / một động tác giữ lưng có tạ nhẹ | Giãn thì dễ chịu, nhưng lưng cần thêm sức để xách đồ |
-| "Gối hay đau: leo cầu thang hay đi thang máy?" | Bước lên bục thấp đúng cách / sai cách | Đau không phải do cầu thang, mà do cách đặt chân |
-| "Lưng đau thì nằm nghỉ hay vận động?" | Một động tác nhẹ có Coach kèm | Vận động đúng mức thường dễ chịu hơn nằm im (không chẩn đoán) |
-| "Tự tập theo video hay có người kèm?" | Khách tự làm theo video / Coach chỉnh 1 điểm | Cùng một động tác, khác ở chỗ ai nhìn ra lỗi |
-| "Chỉ có 45 phút: tập ít mà nặng hay nhiều mà nhẹ?" | Thử hai nhịp tập | Cái nào hợp sức và lịch đi làm |
-| "Sợ thô người: tạ nặng hay tạ nhẹ?" | Thử hai mức tạ | Thô người do ăn và cách tập, không do mức tạ |
-| "Tập sáng hay tập tối cho người đi làm?" | Khách kể lịch, thử buổi ngắn | Cái nào duy trì được thì tốt hơn |
+| "Chị tối nào cũng đi bộ rồi, có cần tập tạ nữa không em?" | Đi bộ dốc / một bài tạ nhẹ toàn thân | Cái nào giữ cơ, cái nào hợp lịch của chị |
+| "Chị đang tập yoga, lưng vẫn hay đau, có nên chuyển sang tập tạ không?" | Một động tác giãn / một động tác giữ lưng có tạ nhẹ | Giãn thì dễ chịu, nhưng lưng cần thêm sức để xách đồ |
+| "Em có nên tránh leo cầu thang không, gối em leo là đau?" | Bước lên bục thấp đúng cách / sai cách | Đau không phải do cầu thang, mà do cách đặt chân |
+| "Hôm nào lưng đau thì anh nghỉ ở nhà hay vẫn đi tập?" | Một động tác nhẹ có Coach kèm | Vận động đúng mức thường dễ chịu hơn nằm im (không chẩn đoán) |
+| "Em xem video trên mạng tự tập ở nhà được không, cần gì đến phòng tập?" | Khách tự làm theo video / Coach chỉnh 1 điểm | Cùng một động tác, khác ở chỗ ai nhìn ra lỗi |
+| "Em chỉ có 45 phút nghỉ trưa thôi, tập thế nào cho đủ?" | Thử hai nhịp tập | Cái nào hợp sức và lịch đi làm |
+| "Chị cầm tạ nặng thế này có bị to tay không em?" | Thử hai mức tạ | Thô người do ăn và cách tập, không do mức tạ |
+| "Anh đi làm về muộn, tập buổi tối có mất ngủ không?" | Khách kể lịch, thử buổi ngắn | Cái nào duy trì được thì tốt hơn |
 
 
 **Ngoài câu hỏi đời sống, D8 còn 2 kiểu so sánh bài tập.** Vẫn giữ nguyên tắc: **hook là vấn đề hoặc câu hỏi đời sống**, tên bài chỉ là nhãn phụ, và Coach giải thích bằng lời thường.
@@ -553,19 +558,19 @@ Video chỉ giải thích lý thuyết, không có khách: 19K và 5K view.
 
 | Hook (đời sống) | Khách thử | Coach nói bằng lời thường |
 |---|---|---|
-| "Leo cầu thang hay đau gối, ngồi xuống đứng lên kiểu nào mới đỡ?" | Ngồi xuống đứng lên: cầm tạ trước ngực / ngồi chạm ghế / tạ trên vai | Cách nào gối thấy nhẹ, cách nào mông làm việc nhiều hơn |
-| "Cúi bế con là đau lưng, nhấc đồ dưới đất thế nào cho đỡ?" | Nhấc tạ: tạ đòn thẳng / tạ trong khung / chỉ gập hông | Cách nào lưng thấy an toàn, vì sao |
-| "Xách đồ là mỏi vai, đẩy kiểu nào để tay khoẻ lên?" | Hít đất: chống tường / chống gối / trên sàn | Bắt đầu từ mức nào cho vừa sức |
-| "Chiều nào cũng mỏi gáy, kéo kiểu nào cho vai đỡ?" | Kéo: tay rộng / tay hẹp / tay ngửa | Cách nào thấy vào lưng, cách nào lại vào cổ |
+| "Em ngồi xổm xuống là gối kêu, có cách nào tập chân mà không đau không?" | Ngồi xuống đứng lên: cầm tạ trước ngực / ngồi chạm ghế / tạ trên vai | Cách nào gối thấy nhẹ, cách nào mông làm việc nhiều hơn |
+| "Cứ cúi bế con là chị đau lưng, nhấc kiểu gì cho đỡ hả em?" | Nhấc tạ: tạ đòn thẳng / tạ trong khung / chỉ gập hông | Cách nào lưng thấy an toàn, vì sao |
+| "Chị chống đẩy không nổi cái nào, bắt đầu từ đâu được?" | Hít đất: chống tường / chống gối / trên sàn | Bắt đầu từ mức nào cho vừa sức |
+| "Sao em tập kéo lưng mà toàn thấy mỏi cổ thế anh?" | Kéo: tay rộng / tay hẹp / tay ngửa | Cách nào thấy vào lưng, cách nào lại vào cổ |
 
 **Kiểu B: nhiều bài khác nhau cùng giúp một vùng cơ thể**
 
 | Hook (đời sống) | Vùng cơ thể (nói bằng lời thường) | Khách thử 2–3 bài |
 |---|---|---|
-| "Ngồi lâu là mông tê, lưng dưới mỏi?" | Mông | Đẩy hông với ghế / nằm nâng hông / bước chân sau gác ghế |
-| "Ngồi máy tính lâu, lưng bắt đầu gù?" | Lưng giữa | Kéo xô / kéo cáp ngồi / kéo tạ đơn một tay |
-| "Ngồi họp 2 tiếng, đứng dậy là đau lưng dưới?" | Vùng bụng giữ lưng | Plank / nằm ngửa duỗi tay chân / quỳ duỗi tay chân |
-| "Nhìn ảnh nghiêng mới thấy vai nhô ra trước?" | Vai sau | Kéo dây về mặt / bay ngược tạ đơn / kéo dây kháng lực |
+| "Ngồi làm cả ngày mông tê hết, có bài nào cho mông không em?" | Mông | Đẩy hông với ghế / nằm nâng hông / bước chân sau gác ghế |
+| "Vợ anh bảo dạo này anh ngồi gù lắm, tập gì cho thẳng lưng?" | Lưng giữa | Kéo xô / kéo cáp ngồi / kéo tạ đơn một tay |
+| "Ngồi họp xong đứng dậy là lưng cứng đơ, anh tập bụng có đỡ không?" | Vùng bụng giữ lưng | Plank / nằm ngửa duỗi tay chân / quỳ duỗi tay chân |
+| "Chụp ảnh nghiêng thấy vai chị nhô ra, tập gì để kéo vai về hả em?" | Vai sau | Kéo dây về mặt / bay ngược tạ đơn / kéo dây kháng lực |
 
 **Cách làm cho cả 2 kiểu:**
 - Nhãn trên màn hình ghi **"Cách 1 / Cách 2 / Cách 3"**, kèm tên bài nhỏ phía dưới nếu cần. Không để tên bài làm tiêu đề.
@@ -577,7 +582,7 @@ Video chỉ giải thích lý thuyết, không có khách: 19K và 5K view.
 
 | Giây | Làm gì |
 |---|---|
-| 0–3 | **Cảnh đời sống + câu hỏi "A hay B?" của khách.** Chữ trên màn hình là đúng câu hỏi đó. |
+| 0–3 | **Khách hỏi Coach một câu tự nhiên** (thu tiếng tại chỗ). Có thể chèn 1–2 giây cảnh đời sống phía trước. Chữ trên màn hình là nguyên câu hỏi. |
 | 3–8 | Khách nói ngắn: nghề, đang khó chịu ở đâu, muốn gì. |
 | 8–45 | **Khách thử A rồi B, cùng góc máy.** Nhãn trên màn hình chỉ ghi "Cách 1 / Cách 2" hoặc lời thường ("đi bộ", "tạ nhẹ"), **không dùng tên bài kỹ thuật**. Khách nói cảm nhận từng cách. |
 | 45–60 | **Coach chọn cho khách này + vì sao, bằng lời thường.** Câu chốt: "Người khác có thể cần cách khác, nên phải xem cơ thể của từng người." |
@@ -602,7 +607,7 @@ Video chỉ giải thích lý thuyết, không có khách: 19K và 5K view.
 | # | Tuyến | Hook | Từ comment |
 |---|---|---|---|
 | 1 | POV | "Chiều nào cũng mỏi gáy, cứ phải xoa cổ mới làm việc tiếp?" | "10 năm làm văn phòng không bao giờ hết mỏi vai gáy" |
-| 2 | POV | "Ngồi họp 2 tiếng, đứng dậy là đau lưng dưới?" | "Suốt ngày bị đau thắt lưng" / "đau lưng dưới" |
+| 2 | POV | "Ngồi họp xong đứng dậy là lưng cứng đơ, anh tập bụng có đỡ không?" | "Suốt ngày bị đau thắt lưng" / "đau lưng dưới" |
 | 3 | POV | "Cúi xuống bế con là đau lưng?" | "Sinh bé 4 tháng… lưng gãy đến nơi" |
 | 4 | POV | "Leo 2 tầng cầu thang là gối đã đau?" | "Mùa đông này cứ bị đau gối" / "khớp gối thoái hoá" |
 | 5 | POV | "Xách 2 túi đồ đi chợ là mỏi rã tay, đau vai?" | "Cầm cục 10kg người rung lắc, đau cả tay" |
@@ -618,9 +623,9 @@ Video chỉ giải thích lý thuyết, không có khách: 19K và 5K view.
 | 14 | Lịch tập | "Đi làm đến 7 giờ tối, tối về lưng mỏi nhừ?" | "Trong tuần 6–7 giờ tối mới về" |
 | 15 | Trẻ lâu | "45 tuổi, lần đầu cầm tạ" | "Tập tạ có làm phụ nữ thô người" |
 
-| 16 | So sánh lựa chọn | "Muốn giảm mỡ thì đi bộ hay tập tạ?" | "Đau gối mà tập theo không đau như bài thường" |
-| 17 | So sánh lựa chọn | "Hay đau lưng thì nên tập yoga hay đi gym?" | "Sinh bé 4 tháng… lưng gãy đến nơi" |
-| 18 | So sánh lựa chọn | "Tự tập theo video hay có người kèm?" | TH-05 + "khớp gối thoái hoá nên không dám tập" |
+| 16 | So sánh lựa chọn | "Chị tối nào cũng đi bộ rồi, có cần tập tạ nữa không em?" | "Đau gối mà tập theo không đau như bài thường" |
+| 17 | So sánh lựa chọn | "Chị đang tập yoga, lưng vẫn hay đau, có nên chuyển sang tập tạ không?" | "Sinh bé 4 tháng… lưng gãy đến nơi" |
+| 18 | So sánh lựa chọn | "Em xem video trên mạng tự tập ở nhà được không, cần gì đến phòng tập?" | TH-05 + "khớp gối thoái hoá nên không dám tập" |
 
 Chấm lại từng hook theo B-1 trước khi dùng.
 
