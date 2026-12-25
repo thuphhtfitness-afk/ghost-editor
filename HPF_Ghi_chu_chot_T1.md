@@ -300,3 +300,32 @@ Chuẩn bị: mỗi tuần 1 người (content/CS) gom 10 câu hỏi vào 1 shee
 
 ## J. Buổi quay với Linh: kịch bản đầy đủ + checklist
 Xem file HPF_Kich_ban_quay_Linh.md (4 video: POV 1, POV 2, POV 3, Q1; đã chốt 26/12). Ngày quay: chờ chốt.
+
+## K. Chuỗi "Giảm cân đúng cho nữ" (đề xuất 26/12, chờ chốt) – 3 tập
+Thứ tự đăng: Tập 1 → 2 → 3 (mỗi tập dẫn sang tập sau). Hợp đăng trước Tết (nhiều người muốn giảm nhanh).
+Người nói: Coach nữ hoặc Hùng với Linh. Coach nói ở mức kiến thức chung; không kê thực đơn y khoa; ai có bệnh nền, đang mang thai/cho con bú → gặp bác sĩ/chuyên gia dinh dưỡng.
+Tránh: chê cơ thể, hiện số cân cụ thể của khách, nói "ăn X kcal là đúng cho mọi người".
+
+### Tập 1 · POV so sánh: "Ăn salad có phải cách giảm cân healthy?"
+Scenario: văn phòng giờ ăn trưa (hoặc khu pantry phòng tập), 2 hộp cơm đặt cạnh nhau.
+- Linh cầm hộp salad: "Trưa nào em cũng ăn salad mà chiều đói run, tối lại ăn bù."
+- So sánh: Hộp A salad rau + sốt / Hộp B ½ rau, ¼ đạm, ¼ tinh bột, chút chất béo.
+- Coach 3 ý: ① Salad nhiều rau là tốt, nhưng thường thiếu đạm và thiếu năng lượng → nhanh đói, chiều thèm ngọt, tối ăn bù. ② Sốt salad có thể nhiều năng lượng hơn mình nghĩ. ③ Bữa giảm cân bền là bữa no lâu: có đạm, có tinh bột vừa phải, nhiều rau.
+- Save: "Công thức hộp cơm: ½ rau · ¼ đạm (thịt, cá, trứng, đậu) · ¼ tinh bột (cơm, khoai) · 1 thìa chất béo. Sốt để riêng."
+- Comment: "Trưa nay bạn ăn gì? Comment món, Coach góp ý thêm/bớt gì."
+- Kết dẫn tập 2: "Ăn quá ít thì sao? → tập sau."
+
+### Tập 2 · D13 qua vai, giờ nghỉ: "Vì sao nữ không nên ăn quá ít?"
+Scenario: Linh tập mệt, ngồi nghỉ. Coach: "Hôm nay em ăn gì rồi?" Linh: "Sáng cà phê, trưa ít salad."
+- Coach 3 ý: ① Ăn quá ít thì cơ thể thiếu năng lượng: mệt, tập không có sức, cáu, khó ngủ. ② Kéo dài có thể làm rối loạn kinh nguyệt, ảnh hưởng xương, rụng tóc (có nghiên cứu); dấu hiệu này cần đi khám. ③ Cơ thể "tiết kiệm" lại và rất đói → dễ ăn bù, cân lên lại. Giảm đều đặn bằng ăn đủ + tập tạ bền hơn nhịn.
+- Tự kiểm tra (save): 4 dấu hiệu đang ăn quá ít: hay chóng mặt/mệt khi tập · kinh nguyệt thất thường · tối thèm ăn dữ dội · rụng tóc nhiều hơn → điều chỉnh, gặp chuyên gia nếu kéo dài.
+- Comment: "Bạn có gặp dấu hiệu nào trong 4 cái này không? Comment số, Coach gợi ý nên bắt đầu sửa từ đâu."
+- Kết dẫn tập 3: "Vậy giảm bao nhanh là vừa?"
+
+### Tập 3 · D12 Tư vấn sofa: "Em muốn giảm 5 kg trong 2 tuần trước Tết"
+Scenario: tư vấn ngồi sofa; Coach hỏi "Trước đây em giảm nhanh bao giờ chưa? Sau đó thế nào?" → khách kể giảm nhanh rồi tăng lại.
+- Coach 3 ý: ① Giảm quá nhanh thường mất cả cơ và nước, không chỉ mỡ → người mệt, nhão, dễ tăng lại. ② Tốc độ bền thường khoảng 0,5–1% cân nặng mỗi tuần (với người 55kg: khoảng 0,3–0,5kg/tuần). ③ Mục tiêu trước Tết nên là "gọn hơn, khoẻ hơn": ăn đủ đạm, 2–3 buổi tạ, ngủ đủ; đo vòng eo và ảnh chụp thay vì chỉ nhìn cân.
+- Nếu HPF có máy đo thành phần cơ thể: nối sang P2 khám body (đo mỡ/cơ, đặt mục tiêu 8 tuần).
+- Save: "Giảm bền: 0,5–1% cân nặng/tuần · đo eo + chụp ảnh mỗi 2 tuần · không cắt bữa · 2–3 buổi tạ/tuần."
+- Comment: "Mục tiêu của bạn đến Tết là gì? Comment, Coach nói mục tiêu đó có thực tế không và nên đo bằng gì."
+- CTA: khám body để đặt mục tiêu theo cơ thể mình.
