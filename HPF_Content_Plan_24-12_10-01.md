@@ -69,30 +69,29 @@ Mỗi bài làm theo đúng công thức ở cột "Công thức". Bài nào c�
 
 | # | Ngày | Tuyến (công thức) | Hook (chữ 0–3s) | Nội dung chính | Nguồn footage |
 |---|---|---|---|---|---|
-| 1 | 24/12 | POV sửa tập (D1) | "Hai cách tập leg curl, cách nào đúng?" | Ghép 2 tư thế cùng góc, để người xem đoán. Coach chỉ ra hông nhấc lên nên lưng gánh, rồi chỉnh. Khách nói "giờ thấy vào đùi sau". CTA "Lưu lại". | Có sẵn |
-| 2 | 25/12 | POV sửa tập (D1) | "POV: Tập kéo xô mà toàn mỏi vai" | Khách kéo sai, Coach chỉnh vai và khuỷu, khách nói "giờ thấy vào lưng rồi". | Có sẵn |
+| 1 | 24/12 | POV sửa tập (D1) | "Ngồi cả ngày, đứng dậy là lưng dưới mỏi, sau đùi căng cứng?" | Mở bằng cảnh khách đứng dậy khỏi ghế văn phòng, tay chống lưng. Sau đó ghép 2 tư thế leg curl cùng góc, để người xem đoán. Coach chỉ ra hông nhấc lên nên lưng gánh, rồi chỉnh. Khách nói "giờ thấy vào đùi sau". CTA "Lưu lại". | Có sẵn |
+| 2 | 25/12 | POV sửa tập (D1) | "Chiều nào cũng mỏi gáy, cứ phải xoa cổ mới làm việc tiếp?" | Mở bằng cảnh khách ngồi máy tính xoa gáy. Sau đó khách kéo xô sai (toàn vào vai), Coach chỉnh vai và khuỷu, khách nói "giờ thấy vào lưng rồi". | Có sẵn |
 | 3 | 26/12 | Khám body (D2) | "10 năm ngồi văn phòng, vai gáy chưa hết mỏi ngày nào?" | Khách kể nghề. Coach thẩm định từ dưới lên, chốt điểm mạnh và 2–3 việc ưu tiên. CTA đặt lịch khám body. | Quay LF1 |
-| 4 | 27/12 | Lịch tập (D5) | "Đi làm đến 7 giờ tối, tuần chỉ tập được 3 buổi?" | Lịch 3 buổi/tuần, mỗi buổi 45 phút: 4–5 bài có nhãn hiệp × rep, 1 lưu ý kỹ thuật mỗi bài. "Coach chỉnh theo cơ thể bạn." | Quay mới (có thể làm carousel) |
-| 5 | 28/12 | POV sửa tập (D1) | "Plank được 10 giây là đau lưng dưới?" | Coach chỉ ra lỗi hông, chỉnh, giải thích ngắn. Khách giữ lâu hơn và không đau lưng. | Quay LF3 |
+| 4 | 27/12 | Lịch tập (D5) | "Đi làm đến 7 giờ tối, tối về lưng mỏi nhừ?" | Lịch 3 buổi/tuần, mỗi buổi 45 phút: 4–5 bài có nhãn hiệp × rep, 1 lưu ý kỹ thuật mỗi bài. "Coach chỉnh theo cơ thể bạn." | Quay mới (có thể làm carousel) |
+| 5 | 28/12 | POV sửa tập (D1) | "Ngồi họp 2 tiếng, đứng dậy là đau lưng dưới?" | Mở bằng cảnh đứng dậy sau buổi họp. Coach cho làm plank để kiểm tra, chỉ ra lỗi hông (bụng không giữ được lưng), chỉnh. Kết: khách nói cảm nhận lưng khi ngồi lâu. | Quay LF3 |
 | 6 | 29/12 | Trẻ lâu (D4, format 1) | "Bế con, leo cầu thang mà không thở dốc ở tuổi 45?" | Khách nữ 40+ làm 3 bài test sức mạnh, Coach đếm và giải thích vì sao cần kháng lực. CTA comment tuổi. | Quay mới |
 | 7 | 30/12 | Khám body (D2) | "Lên cầu thang đau gối, lỗi chưa chắc ở gối" | Coach kiểm tra chuỗi bàn chân → gối → hông và giải thích. Không chẩn đoán. | Quay LF2 |
 | 8 | 31/12 | Transformation (D3) | "24 buổi tập, giờ lên cầu thang không còn đau gối" | Trước/sau cùng góc → hồ sơ → Coach đã làm gì → mốc thời gian thật → khách tự nói. *(Chưa có case thì thay bằng D1: "Cứ tập bài một chân là đau gối?")* | Case library |
-| 9 | 01/01 | Lịch tập (D5) | "Lưu cả nghìn video tập mà chưa tập buổi nào?" | Lịch năm mới 3 buổi/tuần cho người bận. CTA "Lưu rồi mà chưa tập? Đặt lịch, Coach tập cùng bạn". | Quay mới |
-| 10 | 02/01 | POV sửa tập (D1) | "Tập squat bị đau gối, mỏi đùi trước?" | So sánh ở đầu, Coach chỉnh 1–3 điểm, khách nói "không còn vào gối". | Quay LF2 |
-| 11 | 03/01 | Kid *(chờ công thức)* | Bé ở hook: "Con ngồi học cả ngày, lưng bắt đầu khom?" | Làm theo quy tắc Kid ở A3 cho đến khi có công thức Kid. Chèn đoạn tập ngắn, không chèn full. Có consent của phụ huynh. | Quay mới |
-| 12 | 04/01 | Trẻ lâu (D4, format 2) | "45 tuổi, lần đầu cầm tạ" | Theo công thức D1 trên khách nữ 40+: Coach chỉnh, khách nói cảm nhận, giải toả "không thô người". | Quay mới |
-| 13 | 05/01 | Khám body (D2) | "Em nghĩ người mình lệch là không chỉnh được" | Mở bằng niềm tin sai của khách, Coach thẩm định và chỉ ra điểm có thể cải thiện. CTA đặt lịch khám body. | Quay LF1 |
-| 14 | 06/01 | POV sửa tập (D1) | "Tập bụng mà chỉ thấy mỏi cổ?" | So sánh crunch sai và đúng cùng góc, Coach chỉnh, khách cảm nhận bụng. | Quay LF3 |
-| 15 | 07/01 | Lịch tập (D5) | "Chỉ có 45 phút giờ nghỉ trưa, tập gì cho đáng?" | 4 bài cho buổi trưa của người quản lý, có nhãn hiệp × rep và mốc thời gian thực tế. | Quay LF3 |
-| 16 | 08/01 | Trẻ lâu (D4, format 4) | "Tập tạ có làm phụ nữ thô người không?" | Coach so sánh 2 cách trên cùng một khách nữ, chỉ ra cơ nào được dùng. Không nói số liệu không nguồn. | Quay mới |
-| 17 | 09/01 | Transformation (D3) | "Tập PT mấy chục buổi mà không thay đổi?" | Case khách HPF: Coach chú tâm, giáo án có lý do, mốc thời gian thật. *(Chưa có case thì thay bằng D1: "Cầm tạ là người rung, tay đau?")* | Case library |
-| 18 | 10/01 | Khám body (D2) | "Bạn có đang đứng khoá gối?" | Coach chỉ ra tư thế khoá gối, giải thích ảnh hưởng tới lưng dưới, hướng dẫn cách đứng đúng. | Quay LF1 |
+| 9 | 01/01 | Lịch tập (D5) | "Đi làm về 8 giờ tối, năm nào cũng hứa tập rồi bỏ?" | Lịch năm mới 3 buổi/tuần cho người bận. CTA "Lưu rồi mà chưa tập? Đặt lịch, Coach tập cùng bạn". | Quay mới |
+| 10 | 02/01 | POV sửa tập (D1) | "Leo 2 tầng cầu thang là gối đã đau?" | Mở bằng cảnh leo cầu thang văn phòng. Coach dùng squat để tìm nguyên nhân, so sánh, Coach chỉnh 1–3 điểm, khách nói "không còn vào gối". | Quay LF2 |
+| 11 | 03/01 | Kid (D7) | "Con ngồi học cả ngày, lưng bắt đầu khom?" | Mở bằng cảnh bé khom ở bàn học. Coach đánh giá tư thế, liệt kê 3 điều con cần, chèn đoạn tập ngắn. Kết: bé ngồi lại thẳng. Không hứa chiều cao. Có consent của phụ huynh. | Quay mới |
+| 12 | 04/01 | Trẻ lâu (D4, format 2) | "Bế con, xách đồ đi chợ là đau lưng ở tuổi 40?" | Khách nữ lần đầu cầm tạ, học nhấc đồ đúng. Theo công thức D1 trên khách nữ 40+: Coach chỉnh, khách nói cảm nhận, giải toả "không thô người". | Quay mới |
+| 13 | 05/01 | Khám body (D2) | "Mặc áo sơ mi lúc nào cũng thấy lệch một bên vai?" | Mở bằng cảnh soi gương chỉnh áo, khách nói "em nghĩ là không chỉnh được", Coach thẩm định và chỉ ra điểm có thể cải thiện. CTA đặt lịch khám body. | Quay LF1 |
+| 14 | 06/01 | POV sửa tập (D1) | "Gõ máy cả ngày, tối về cổ cứng đơ?" | Mở bằng cảnh cúi màn hình. Coach cho tập bụng và chỉ ra thói quen kéo cổ (giống lúc ngồi máy), chỉnh. Khách thấy cổ thả lỏng. | Quay LF3 |
+| 15 | 07/01 | Lịch tập (D5) | "Chiều nào cũng uể oải, chỉ có 45 phút nghỉ trưa?" | 4 bài cho buổi trưa của người quản lý, có nhãn hiệp × rep và mốc thời gian thực tế. | Quay LF3 |
+| 16 | 08/01 | Trẻ lâu (D4, format 4) | "Sợ đi tập tạ rồi người thô, mặc váy không đẹp?" | Coach so sánh 2 cách trên cùng một khách nữ, chỉ ra cơ nào được dùng. Không nói số liệu không nguồn. | Quay mới |
+| 17 | 09/01 | Transformation (D3) | "Đi tập mấy chục buổi mà ngồi làm việc vẫn mỏi lưng?" | Case khách HPF: Coach chú tâm, giáo án có lý do, mốc thời gian thật. *(Chưa có case thì thay bằng D1: "Cầm tạ là người rung, tay đau?")* | Case library |
+| 18 | 10/01 | Khám body (D2) | "Đứng nấu ăn, xếp hàng lâu là mỏi lưng?" | Mở bằng cảnh đứng lâu. Coach chỉ ra tư thế khoá gối, giải thích ảnh hưởng tới lưng dưới, hướng dẫn cách đứng đúng. | Quay LF1 |
 
 **Lưu ý khi dùng lịch:**
 - Đã bỏ các bài Talking head ngồi nói và Storytelling vì 2 tuyến này chưa có công thức ở Phần D. Khi có công thức thì bổ sung lại.
 - 2 video đã duyệt re-edit (Xếp hạng cổ vai gáy, TH-05 HIIT với đi bộ dốc) đăng **ngoài lịch** khi dựng xong, theo note sửa đã chốt.
 - Bài 8 và 17 **chỉ làm khi có case thật, có baseline và có consent**. Không bịa câu chuyện hay số liệu.
-- Bài 11 (Kid) sẽ chỉnh lại sau khi có công thức Kid.
 - Chỉ số chính để đo: **comment kể tình trạng bản thân, inbox, lượt book khám body**. Không lấy view làm chỉ số chính.
 
 ---
