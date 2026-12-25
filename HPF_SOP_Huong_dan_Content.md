@@ -256,6 +256,7 @@ Nguồn: 54 video của 5 kênh tham chiếu và 154 comment tiêu biểu (quét
 > - **Không viết kịch bản lời.** Nhân sự chỉ đưa Coach **chủ đề + 2 câu mồi** (ví dụ "Hôm nay đi làm thế nào?" → "Lưng dạo này sao rồi?"). Khách tự kể, câu tự nhiên nhất được cắt làm hook 0–3s.
 > - **Máy:** sau lưng khách, chếch 30–45° qua vai, cách 1,5–2m, ngang vai, chân máy, dọc 9:16. Thấy vai/gáy khách một bên, **mặt Coach chính diện**.
 > - **Tiếng:** mic cài áo cho cả 2 người (khách quay lưng nên mic điện thoại không thu rõ). Tắt nhạc phòng tập.
+> - **Bối cảnh quay chỉ có 2 nơi: phòng tập HPF và văn phòng** (sảnh, bàn làm việc, cầu thang toà nhà). Không quay ở nhà, trong xe, ngoài đường, sân trường. Chuyện đời sống ở nhà (bế con, nấu ăn, lau nhà, xem điện thoại trên sofa) thì **mang đạo cụ vào phòng tập** (bao cát thay em bé, cây lau nhà, vali, ảnh cũ) hoặc để khách kể.
 > - **Mạch:** bấm máy từ lúc khách bước vào → Coach hỏi chuyện đời sống → khách kể → Coach: "Chị làm thử cho em xem" → đổi sang góc 45° cho phần tập → về lại góc sau lưng khi khách nói cảm nhận.
 > - **Dùng cho:** POV sửa tập (khách lớn tuổi), POV so sánh (nữ trẻ), Khám body, So sánh lựa chọn, Stress/tinh thần, Trẻ lâu. **Không dùng cho:** carousel Lịch tập; Kid chỉ dùng khi phụ huynh là người nói chuyện với Coach.
 > - **Test tháng 1:** 11 bài dùng hook hội thoại, các bài còn lại dùng hook hình/âm thanh. Sau 2 tuần so sánh tỷ lệ xem 3 giây và tỷ lệ xem hết giữa 2 nhóm để chọn cách mặc định.
