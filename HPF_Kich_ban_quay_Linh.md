@@ -148,3 +148,34 @@ Tăng tạ khi làm hết số lần mà vẫn còn dư 2 lần. 2 buổi/tuần
 - [ ] Chọn 1–2 comment hay nhất → làm video trả lời (tuyến D14 "Hùng trả lời", nếu chốt)
 - [ ] Ghi các câu hỏi lặp lại vào sheet "Ngân hàng câu hỏi"
 - [ ] Q1: lưu số giây của Linh để quay lại sau 4 tuần (có thể làm video "1 tháng sau")
+
+---
+
+## VIDEO 5 · Q2 (BẢN NHÁP, chờ chốt): "Tuần gội đầu dưỡng sinh 2 lần mà vẫn đau cổ vai gáy?"
+**Bối cảnh:** bắt đầu qua vai Linh (giờ nghỉ), sau đó đứng dậy làm bài thử ở tường. Độ dài 40–50s.
+
+| Thời gian | Nội dung | Chữ trên màn hình |
+|---|---|---|
+| 0–3s | Linh: "Tuần em gội đầu dưỡng sinh 2 lần mà ngồi bình thường thôi cổ vai gáy vẫn nhức, sao vậy anh?" | "Gội đầu dưỡng sinh 2 lần/tuần vẫn đau?" |
+| 3–8s | Hùng: "Gội xong thấy nhẹ đúng không? Được mấy ngày?" Linh: "Một hai hôm thôi." | "Nhẹ được 1–2 ngày" |
+| 8–20s | Hùng: "Em đứng dựa tường anh xem." Đầu Linh không chạm tường / vai nhô; Hùng chỉ. Rồi "ngồi như lúc làm việc": vai nhún, cổ đưa ra. | "Ngồi 'bình thường' của bạn trông thế nào?" |
+| 20–38s | Hùng 3 ý (bên dưới) | Từ khoá |
+| 38–48s | Linh làm 3 động tác 2 phút | Khung lưu |
+
+**Hùng cần nói được (key takeaway):**
+1. Gội đầu dưỡng sinh, massage giúp cơ thả lỏng, dễ chịu thật, nhưng chỉ trong 1–2 ngày, vì nó không làm cơ khoẻ hơn và không đổi cách em ngồi.
+2. "Ngồi bình thường" của nhiều người là vai nhún, cổ đưa ra trước, lại thêm căng thẳng nên gồng vai mà không biết → cổ vai phải giữ cả ngày nên nhức.
+3. Muốn ít đau lâu dài thì cần tập lưng giữa và vai sau để vai có chỗ dựa, kèm đứng dậy mỗi 45 phút. Vẫn đi gội đầu được, đó là để thư giãn, không phải để chữa.
+
+**Khung lưu: 3 động tác 2 phút tại bàn làm việc (làm 2–3 lần/ngày)**
+1. Thả vai: nhún vai lên tai rồi thả rơi xuống × 5
+2. Thu cằm: đẩy cằm ra sau như tạo "cằm đôi", giữ 3 giây × 8
+3. Kéo dây về phía mặt (hoặc ép 2 bả vai lại nếu không có dây) × 12
+→ "Gội đầu giúp đỡ đau hôm nay. Tập giúp ít đau tuần sau."
+
+**Dấu hiệu nên đi khám (nói 1 câu hoặc ghi chữ nhỏ):** tê bì, đau lan xuống tay, yếu tay, chóng mặt, đau đầu dữ dội → gặp bác sĩ trước khi tập.
+
+**Câu kêu gọi comment:** "Bạn nhức cổ vai nhất vào lúc nào trong ngày? Comment, Hùng chỉ bạn nên bắt đầu từ động tác nào."
+
+**Không nói:** "gội đầu dưỡng sinh vô dụng", "thoái hoá đốt sống cổ", chê spa/thương hiệu nào; không khuyên bẻ cổ.
+**Trùng nội dung cần tránh:** cặp D12 "Chiều nào cũng mỏi cổ vai" và cặp "Ngồi gù hụt hơi" cũng dùng test dựa tường → Q2 giữ góc riêng "thư giãn thụ động vs tập chủ động"; đăng cách các video kia ít nhất 1 tuần.
