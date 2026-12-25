@@ -147,3 +147,59 @@ Mỗi video kết bằng 3 thứ, theo thứ tự:
 2. **1 dấu hiệu tự theo dõi** trong 2–4 tuần (số bước, số đêm ngủ ngon, số lần đứng lên ngồi xuống...).
 3. **CTA mềm**: "Muốn biết cơ thể mình đang ở đâu → khám body" (không bán gói, không giá).
 Khách nhận được: hiểu vì sao (kiến thức) + 1 việc làm được ngay (hành động) + 1 cách đo tiến bộ (động lực) + biết bước tiếp theo nếu muốn đi xa hơn (khám body).
+
+## G. POV so sánh dạng "Anh ơi sao có người tập thế này, có người tập thế kia?" (26/12)
+
+**Format:** cảnh rộng, Coach và khách đang nghỉ giữa hiệp. Khách hỏi tự nhiên, chỉ về phía người khác/khu tạ (không quay mặt người lạ khi chưa có consent). Coach cho khách thử cả 2 cách ngay, khách nói cảm nhận "vào chỗ nào". Coach chốt: ai nên chọn cách nào.
+Ngôn ngữ đời thường, không dùng tên cơ chuyên sâu; luôn gắn với tình huống: mới tập, đau gối/lưng, ít thời gian, muốn vào mông/đùi...
+
+**Khung 1 video (35–50s):**
+1. 0–3s: câu hỏi so sánh (chữ trên màn hình: "A hay B?")
+2. 3–20s: khách thử A, rồi B, cùng góc máy; khách nói cảm nhận.
+3. 20–35s: Coach 3 ý: ① khác nhau ở đâu (vào chỗ nào). ② ai nên chọn A, ai nên chọn B. ③ 1 lỗi hay gặp + 1 chỉ dẫn sửa.
+4. 35–45s: KHUNG LƯU (save card) đứng yên 3–4s.
+
+**Khung lưu (lý do để save):** 1 khung tổng kết nhìn được trong 3 giây, mang vào phòng tập dùng lại:
+| | Cách A | Cách B |
+|---|---|---|
+| Vào đâu | ... | ... |
+| Hợp với ai | ... | ... |
+| Lỗi hay gặp | ... | ... |
+Chữ cuối: "Lưu lại, lần sau ra phòng tập mở ra xem." + "Không chắc mình hợp cách nào? → khám body".
+
+**Incentive để save:**
+- Dùng lại được: mang vào phòng tập để chọn bài và nhớ chỉ dẫn.
+- Giúp ra quyết định: "mình thuộc nhóm nào → chọn cách nào", không phải tự tìm.
+- Có lỗi cần tránh và câu chỉ dẫn ngắn (cue) để tự kiểm tra.
+- Theo chuỗi: "Phần 1/10, lưu để đủ bộ".
+
+### Kiểu A: cùng 1 bài, khác cách đặt (set up) hoặc biến thể
+| # | Khách hỏi | A | B | Chốt chọn |
+|---|---|---|---|---|
+| A1 | "Sao có người squat chân rộng, có người chân hẹp?" | Chân rộng, mũi chân mở | Chân rộng bằng hông | Rộng: vào đùi trong, mông, dễ ngồi sâu nếu hông cứng. Hẹp: vào đùi trước nhiều hơn. Đau gối: chọn cách gối đi theo mũi chân thoải mái nhất. |
+| A2 | "Sao có người ngồi xuống ghế (box squat), có người squat thường?" | Squat ngồi chạm ghế | Squat tự do | Mới tập / đau gối / sợ ngã: ngồi ghế để kiểm soát độ sâu. Quen rồi: squat tự do. |
+| A3 | "Hip thrust sao có người nhìn thẳng, có người ngửa cổ?" | Cằm thu, nhìn về trước | Ngửa cổ, ưỡn lưng | Thu cằm: vào mông, đỡ đau lưng dưới. Ngửa cổ dễ ưỡn lưng → lưng gánh. |
+| A4 | "Kéo xô sao có người tay rộng, có người tay hẹp?" | Tay rộng | Tay hẹp, lòng bàn tay hướng vào nhau | Rộng: lưng trông rộng ra. Hẹp: dễ cảm nhận lưng hơn cho người mới, ít nhún vai. |
+| A5 | "Lunge sao có người bước tới, có người bước lùi?" | Bước tới | Bước lùi | Đau gối / mới tập: bước lùi dễ giữ thăng bằng, gối đỡ tải. Bước tới: khó hơn, vào đùi trước nhiều hơn. |
+| A6 | "Chống đẩy sao có người chống tường, có người chống gối, có người chống thẳng?" | Chống tường / chống ghế | Chống gối / chống thẳng | Bậc thang tăng dần: tường → ghế → gối → thẳng. Lưu để biết mình đang ở bậc nào. |
+| A7 | "Đẩy hông sao có người nằm sàn, có người tựa ghế?" | Glute bridge (nằm sàn) | Hip thrust (lưng tựa ghế) | Mới tập / ít thời gian: nằm sàn. Muốn tăng tạ, vào mông nhiều hơn: tựa ghế. |
+| A8 | "Gập hông (RDL) sao có người chân thẳng, có người hơi chùng gối?" | Gối hơi chùng, đẩy mông ra sau | Chân thẳng, cúi lưng | Gối hơi chùng + đẩy mông: vào đùi sau, mông, lưng an toàn. Cúi lưng: lưng gánh. |
+| A9 | "Plank sao có người chống tay, có người chống khuỷu?" | Chống khuỷu | Chống tay thẳng | Đau cổ tay: chống khuỷu. Mới tập: chống tay dễ hơn chút. Cả hai: không võng lưng. |
+| A10 | "Kéo cáp ngồi sao có người ngả người, có người ngồi thẳng?" | Ngồi thẳng, kéo về bụng | Ngả ra sau giật tạ | Ngồi thẳng: vào lưng giữa, đỡ mỏi cổ vai. Ngả giật: đà kéo hộ, lưng dưới gánh. |
+
+### Kiểu B: cùng tác động 1 vùng, bài khác nhau
+| # | Khách hỏi | Bài A | Bài B | Chốt chọn |
+|---|---|---|---|---|
+| B1 | "Muốn mông tròn thì nên squat hay đẩy hông?" | Squat | Hip thrust / glute bridge | Đẩy hông: vào mông rõ, ít đụng gối. Squat: cả chân + mông, dùng nhiều trong đời sống. Tốt nhất: cả hai. |
+| B2 | "Muốn bụng chắc nên gập bụng hay plank?" | Gập bụng (crunch) | Plank / dead bug | Đau lưng, cổ: plank/dead bug. Bụng phẳng chủ yếu do ăn + toàn thân, không do gập bụng nhiều. |
+| B3 | "Muốn lưng thon nên kéo xô hay chèo thuyền (row)?" | Kéo xô (kéo từ trên xuống) | Kéo cáp ngồi / row tạ đơn | Kéo xô: lưng rộng. Row: lưng giữa, vai đứng thẳng hơn. Dân văn phòng gù: ưu tiên row. |
+| B4 | "Tay thon nên tập tạ đơn hay dây kháng lực?" | Tạ đơn | Dây kháng lực | Ở nhà / mới tập: dây. Muốn tăng dần rõ ràng: tạ đơn. Không làm tay to nếu ăn hợp lý. |
+| B5 | "Đùi trong nên dùng máy kẹp đùi hay squat chân rộng?" | Máy kẹp đùi | Squat / lunge sang ngang | Máy: dễ cho người mới. Squat rộng, lunge ngang: dùng nhiều nhóm cơ cùng lúc, đỡ tốn thời gian. |
+| B6 | "Đau gối thì tập chân bằng gì?" | Leg press | Bước lên bục / squat ngồi ghế | Tuỳ gốc đau; cả hai chỉnh được độ sâu. Đau tăng khi tập → dừng, đi khám. |
+| B7 | "Giảm mỡ nên chạy bộ hay tập tạ?" | Chạy / đi bộ dốc | Tập tạ toàn thân | Chạy: đốt trong buổi tập. Tạ: giữ cơ, dáng săn hơn. Kết hợp: 2–3 buổi tạ + đi bộ hằng ngày. |
+| B8 | "Lưng dưới yếu nên tập gì: siêu nhân hay gập hông?" | Superman (nằm sấp nâng tay chân) | Gập hông có tạ nhẹ / bird dog | Mới tập: bird dog. Khoẻ hơn: gập hông tạ nhẹ. Superman dễ ưỡn quá mức. |
+| B9 | "Vai đẹp nên nâng tạ ngang hay đẩy tạ lên đầu?" | Nâng ngang (lateral raise) | Đẩy tạ qua đầu | Vai gọn nhìn ngang: nâng ngang tạ nhẹ. Hay mỏi vai gáy: kiểm tra trước khi đẩy qua đầu. |
+| B10 | "Ít thời gian thì tập máy hay tạ tự do?" | Máy | Tạ tự do / bài toàn thân | Mới tập: máy dễ đúng tư thế. Ít thời gian: bài toàn thân, nhiều nhóm cơ một lúc. |
+
+**Chuỗi gợi ý:** "A hay B?" (10 tập Kiểu A) và "Muốn X thì tập gì?" (10 tập Kiểu B). Mỗi tập ghi "Phần x/10".
+**Không:** quay mặt người lạ; chê cách tập của người khác ("sai", "ngu"); nói tuyệt đối ("bài này vô dụng").
