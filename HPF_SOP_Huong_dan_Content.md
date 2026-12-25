@@ -525,6 +525,45 @@ Video chỉ giải thích lý thuyết, không có khách: 19K và 5K view.
 4. "Bố mẹ thường hỏi: con có nên tập tạ không? Câu hỏi đúng hơn là: ai hướng dẫn con?"
 5. "Tự tin bắt đầu từ việc con biết cơ thể mình làm được gì."
 
+### D8. TUYẾN SO SÁNH BIẾN THỂ (45–75 giây): "khách hỏi, Coach so sánh trên chính khách"
+
+**Ý tưởng:** khách hỏi "bài này với bài kia khác gì, em nên tập cái nào?". Coach cho khách **làm thử từng biến thể ngay tại chỗ**, chỉ ra khác nhau ở đâu, rồi **chọn biến thể hợp với cơ thể và vấn đề đời sống của khách**. Người xem thấy được cách Coach HPF dạy người lớn, và thấy mỗi người cần một lựa chọn khác nhau, nên cần Coach.
+
+**Bằng chứng:** video so sánh 2 biến thể squat (ưu tiên đùi trước hay mông) của @prolifting.vn đạt **1,3 triệu view, 8,4K save**, là video mạnh nhất trong toàn bộ data đã quét.
+
+**Công thức (theo mạch 3 cảnh ở D0):**
+
+| Giây | Làm gì |
+|---|---|
+| 0–3 | **Vấn đề đời sống + câu hỏi của khách.** Ví dụ: "Leo cầu thang hay đau gối, em nên squat kiểu nào hả anh?" Chữ trên màn hình: vấn đề đời sống + "kiểu nào hợp?". |
+| 3–8 | Khách nói ngắn bối cảnh: nghề, đau ở đâu, mục tiêu. |
+| 8–45 | **Khách làm thử 2–3 biến thể, cùng góc máy.** Với mỗi biến thể: nhãn tên, **vào cơ nào**, **ai nên dùng**, và khách nói cảm nhận ("cái này em thấy vào gối, cái này thì không"). Có thể ghép split-screen để so sánh. |
+| 45–60 | **Coach chọn cho khách này và nói vì sao.** Nhấn mạnh: người khác có thể cần lựa chọn khác. |
+| Cuối | Quay lại đời sống: khách nói sẽ dùng thế nào. CTA: "Lưu lại" và "Comment vấn đề của bạn, Coach gợi ý biến thể hợp". |
+
+**Cặp biến thể gợi ý (gắn với vấn đề đời sống):**
+
+| Vấn đề đời sống | Biến thể so sánh |
+|---|---|
+| Leo cầu thang, ngồi xổm đau gối | Squat tạ đòn / goblet squat / squat ngồi ghế (box squat) |
+| Cúi bế con, nhấc đồ đau lưng | Deadlift thường / RDL / trap bar deadlift |
+| Ngồi họp lâu đau lưng dưới | Plank / dead bug / bird dog |
+| Chiều nào cũng mỏi gáy | Kéo xô tay rộng / tay hẹp / face pull |
+| Muốn giảm mỡ mà gối yếu | Đi bộ dốc / đạp xe / chạy bộ |
+| Xách đồ mỏi tay, đau vai | Hít đất thường / hít đất nghiêng tường / đẩy ngực tạ đơn |
+| Chơi pickleball, đi bộ cuối tuần đau gối | Lunge bước tới / lunge bước lùi / split squat |
+
+**Góc quay:**
+- Toàn thân chéo 45°, chân máy, **mọi biến thể quay cùng một góc, cùng vị trí**.
+- Cận chỗ cơ làm việc, kèm tay Coach chỉ vào.
+- Thu tiếng tại chỗ khi khách hỏi và nói cảm nhận (mic cài áo cho cả 2 người, nếu được).
+- Không quay talking head: Coach giải thích **trong lúc** khách đang làm.
+
+**Không làm:**
+- So sánh để chê một bài là "sai" hay "vô dụng". Mỗi biến thể có người hợp.
+- Chỉ Coach làm mẫu mà không có khách.
+- Hook là câu hỏi kỹ thuật thuần (ví dụ "squat tạ đòn hay goblet?") mà không có vấn đề đời sống đi kèm.
+
 ### D6. Ngân hàng hook (viết bằng từ ngữ của khán giả)
 
 | # | Tuyến | Hook | Từ comment |
@@ -545,6 +584,10 @@ Video chỉ giải thích lý thuyết, không có khách: 19K và 5K view.
 | 13 | Lịch tập | "Đi làm về 8 giờ tối, năm nào cũng hứa tập rồi bỏ?" | "Lưu 1000 video như này mà chưa khi nào thực hành" (499 like) |
 | 14 | Lịch tập | "Đi làm đến 7 giờ tối, tối về lưng mỏi nhừ?" | "Trong tuần 6–7 giờ tối mới về" |
 | 15 | Trẻ lâu | "45 tuổi, lần đầu cầm tạ" | "Tập tạ có làm phụ nữ thô người" |
+
+| 16 | So sánh biến thể | "Leo cầu thang hay đau gối, em nên squat kiểu nào?" | "Đau gối mà tập theo không đau như bài thường" |
+| 17 | So sánh biến thể | "Cúi bế con là đau lưng, nhấc tạ kiểu nào mới an toàn?" | "Sinh bé 4 tháng… lưng gãy đến nơi" |
+| 18 | So sánh biến thể | "Gối yếu mà muốn giảm mỡ: đi bộ dốc, đạp xe hay chạy?" | TH-05 + "khớp gối thoái hoá nên không dám tập" |
 
 Chấm lại từng hook theo B-1 trước khi dùng.
 
