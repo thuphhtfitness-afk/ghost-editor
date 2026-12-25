@@ -251,7 +251,36 @@ Nguồn: 54 video của 5 kênh tham chiếu và 154 comment tiêu biểu (quét
 
 ---
 
+> **CÁCH QUAY HOOK ĐÃ DUYỆT: HỘI THOẠI THẬT, QUAY SAU LƯNG KHÁCH (đang test tháng 1)**
+>
+> - **Không viết kịch bản lời.** Nhân sự chỉ đưa Coach **chủ đề + 2 câu mồi** (ví dụ "Hôm nay đi làm thế nào?" → "Lưng dạo này sao rồi?"). Khách tự kể, câu tự nhiên nhất được cắt làm hook 0–3s.
+> - **Máy:** sau lưng khách, chếch 30–45° qua vai, cách 1,5–2m, ngang vai, chân máy, dọc 9:16. Thấy vai/gáy khách một bên, **mặt Coach chính diện**.
+> - **Tiếng:** mic cài áo cho cả 2 người (khách quay lưng nên mic điện thoại không thu rõ). Tắt nhạc phòng tập.
+> - **Mạch:** bấm máy từ lúc khách bước vào → Coach hỏi chuyện đời sống → khách kể → Coach: "Chị làm thử cho em xem" → đổi sang góc 45° cho phần tập → về lại góc sau lưng khi khách nói cảm nhận.
+> - **Dùng cho:** POV sửa tập (khách lớn tuổi), POV so sánh (nữ trẻ), Khám body, So sánh lựa chọn, Stress/tinh thần, Trẻ lâu. **Không dùng cho:** carousel Lịch tập; Kid chỉ dùng khi phụ huynh là người nói chuyện với Coach.
+> - **Test tháng 1:** 11 bài dùng hook hội thoại, các bài còn lại dùng hook hình/âm thanh. Sau 2 tuần so sánh tỷ lệ xem 3 giây và tỷ lệ xem hết giữa 2 nhóm để chọn cách mặc định.
+> - Khách không lộ mặt vẫn phải ký consent (giọng và dáng người vẫn nhận ra được).
+
 ### D1. TUYẾN POV SỬA TẬP (40–80 giây)
+
+**POV sửa tập chia theo tệp khách (bắt buộc xác định tệp trước khi lên bài):**
+
+| Tệp | Họ quan tâm gì | Cách làm POV | Hook |
+|---|---|---|---|
+| **Nữ trẻ 22–32, slimfit, tự tìm hiểu, tự tập** | Bài này vào đâu, có to đùi/to chân không, tập sao cho đúng | **POV so sánh (D1b):** 1 bài 2 biến thể, hoặc 1 nhóm cơ 2 bài. **Coach luôn xuất hiện trong hình** để người xem thấy tự tập khác có Coach | Khách hỏi điều nghe trên mạng: "Anh ơi, em thấy người ta bảo bài này vào mông, hay squat không vào đùi, có đúng không?" |
+| **Khách đã có tuổi (35+), có khả năng chi trả HLV** | **Không quan tâm bài nào vào đâu.** Quan tâm Coach giúp xử lý được vấn đề gì (đau lưng, mỏi gối, leo cầu thang mệt) | **POV xử lý vấn đề (D1 gốc):** vấn đề đời sống → Coach tìm nguyên nhân + xử lý → kết quả trong đời sống. Không giảng tên bài, không so sánh biến thể | Vấn đề của họ, nói theo kiểu hội thoại: "Em ngồi họp cả buổi sáng, đứng dậy cứ phải vịn bàn" |
+
+**D1b. POV so sánh (nữ trẻ tự tìm hiểu), 45–75 giây:**
+
+| Giây | Làm gì |
+|---|---|
+| 0–3 | Khách hỏi Coach điều nghe trên mạng (hội thoại sau lưng khách) |
+| 3–35 | Khách thử **cách 1 / cách 2** cùng góc (2 biến thể của 1 bài, hoặc 2 bài cùng nhóm cơ). Coach đứng cạnh, chỉnh tay, nói vào đâu bằng lời thường. Khách nói cảm nhận sau từng cách |
+| 35–55 | Coach chốt: cách nào hợp mục tiêu của khách này + vì sao. "Mỗi người khác nhau, nên cần người nhìn" |
+| Cuối | CTA: lưu lại + comment điều bạn từng nghe trên mạng |
+
+Ví dụ hook D1b: "Em thấy người ta bảo kéo xô tay rộng mới vào lưng, đúng không anh?" · "Em tập squat mà toàn thấy vào đùi, không vào mông, sao vậy anh?" · "Tập đùi sau thì nằm hay đứng mới vào hả anh?" · "Đẩy hông với nâng hông nằm, bài nào lên mông hơn?"
+
 
 **Video thắng nhất:**
 
@@ -601,6 +630,34 @@ Video chỉ giải thích lý thuyết, không có khách: 19K và 5K view.
 - Hook là tên bài hoặc câu hỏi kỹ thuật ("squat tạ đòn hay goblet?", "RDL hay deadlift?"). Kiểu A và B vẫn phải mở bằng vấn đề đời sống.
 - So sánh để chê một lựa chọn là sai. Mỗi cách có người hợp.
 - Khẳng định y khoa (ví dụ "đau lưng thì phải tập"). Chỉ nói cảm nhận và gợi hướng; đau nhiều thì khuyên đi khám.
+
+### D9. TUYẾN STRESS / TINH THẦN (45–90 giây)
+
+**Người xem cần gì:** họ có vấn đề tinh thần (áp lực công việc, mất ngủ, cáu gắt, đầu óc căng) nên muốn đi tập. **Điều họ muốn nhận cuối cùng là hết stress, nhẹ người.** Họ không quan tâm trong buổi tập Coach dạy bài gì.
+
+**Vì vậy video phải cho thấy Coach lo cho họ đầu–cuối**, không quay chi tiết kỹ thuật bài tập.
+
+| Giây | Làm gì |
+|---|---|
+| 0–3 | **Vấn đề của họ lên đầu**, hội thoại thật sau lưng khách: "Dạo này em làm về mà đầu óc cứ căng, nằm mãi không ngủ được" |
+| 3–15 | **Coach hỏi han trước khi tập**: hôm nay thế nào, ngủ mấy tiếng, đang lo gì. Người xem thấy có người lắng nghe |
+| 15–50 | **Buổi tập rút gọn đầu–cuối**, mỗi cảnh 3–5 giây: khởi động nhẹ → Coach chọn bài theo tâm trạng hôm đó (đẩy/kéo có nhịp, đấm bao, kéo dây mạnh) → khách tập hết sức, Coach cổ vũ → giãn, thở chậm cuối buổi. Không nhãn tên bài |
+| 50–70 | **Kết quả là cảm giác**: khách ngồi nghỉ, tự nói ("giờ thấy nhẹ đầu hẳn", "tối nay chắc ngủ được"). Nếu có, buổi sau khách kể lại tối đó ngủ thế nào |
+| Cuối | CTA: "Comment điều đang làm bạn stress" / "Đặt 1 buổi tập thử" |
+
+**Hook mẫu (vấn đề của họ, lời tự nhiên):**
+1. "Dạo này em làm về mà đầu óc cứ căng, nằm mãi không ngủ được."
+2. "Cuối năm chị chạy deadline, về nhà cứ cáu với chồng con."
+3. "Tuần này em họp liên tục, đầu như muốn nổ."
+4. "Chị không đau ở đâu cả, chỉ thấy mệt trong người."
+5. "Anh ngủ 5 tiếng mà sáng dậy vẫn như chưa ngủ."
+
+**Góc quay:** hook sau lưng khách; phần tập góc 45°, cận mặt khách lúc dồn sức và lúc thở ra cuối buổi; kết lại góc sau lưng hoặc chính diện khi khách ngồi nghỉ (có consent).
+
+**Không làm:**
+- Không nói "chữa trầm cảm", "chữa lo âu", không chẩn đoán tâm lý. Chỉ nói cảm giác và thói quen.
+- Không quay giảng kỹ thuật bài tập, không nhãn tên bài.
+- Nếu khách chia sẻ vấn đề sức khoẻ tinh thần nghiêm trọng: không đưa lên video, Coach khuyên tìm chuyên gia.
 
 ### D6. Ngân hàng hook (viết bằng từ ngữ của khán giả)
 
