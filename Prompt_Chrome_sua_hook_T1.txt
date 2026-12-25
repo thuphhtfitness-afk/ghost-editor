@@ -1,0 +1,325 @@
+NHIỆM VỤ: Sửa trực tiếp Google Sheet "HPF Content Plan T1 2027":
+https://docs.google.com/spreadsheets/d/1ff104Yu2QVESb37iuqRQz__cZqm9yY_6RgV4cEkfwtI/edit
+Sheet "Lịch T1". Chỉ sửa đúng các ô dưới đây. Không xoá dòng, không đổi cột khác, không chia sẻ file.
+Với mỗi khối: tìm dòng có cột A (Ngày) đúng giá trị, rồi DÁN ĐÈ nội dung vào cột ghi rõ.
+Cột: F = Dạng hook, G = Hook hình/âm thanh (0–2s), H = Chữ trên màn hình, M = Cảnh mở 0–3s.
+
+PHẦN 1 – Giữ cảnh dễ quay (sửa F, G, H):
+
+[A = 03/01 (2)]
+F: Cảnh dễ quay
+G: Khách cúi gập lưng nhặt túi xách dưới sàn phòng tập (chèn source bế con nếu có)
+H: Cúi kiểu này mỗi ngày.
+
+[A = 04/01]
+F: Cảnh dễ quay
+G: Source bế con nếu có; không có thì khách cúi gập lưng nhấc túi đồ dưới sàn
+H: Bế con, xách đồ là đau lưng.
+
+[A = 05/01]
+F: Cảnh dễ quay
+G: Khách mặc sơ mi đứng trước gương phòng tập, một bên vai cao hơn
+H: Áo không lệch. Vai lệch.
+
+[A = 08/01 (2)]
+F: Cảnh dễ quay
+G: Khách mặc áo ôm quay lưng trước gương, thấy mỡ lưng
+H: 52kg mà áo ôm vẫn lộ mỡ lưng.
+
+[A = 13/01 (2)]
+F: Cảnh dễ quay
+G: Khách mặc áo bó quay lưng trước gương, thấy mỡ lưng tràn qua viền áo
+H: Áo bó lộ mỡ lưng.
+
+[A = 19/01]
+F: Cảnh dễ quay
+G: Khách đeo túi một bên vai đứng trước gương phòng tập, vai bên đeo túi thấp hơn
+H: Túi lúc nào cũng đeo một bên.
+
+[A = 25/01 (2)]
+F: Cảnh dễ quay
+G: Source bế con nếu có (ảnh/clip khách gửi); không có thì khách cúi nhấc đồ
+H: Tuần 1 / tuần 10.
+
+[A = 26/01]
+F: Cảnh dễ quay
+G: Khách mặc sơ mi đứng nghiêng trước gương, vai nhô ra trước
+H: Nhìn nghiêng mới thấy.
+
+[A = 27/01 (2)]
+F: Cảnh dễ quay
+G: Khách cúi gập lưng nhặt đồ dưới sàn phòng tập
+H: Cúi kiểu này cả buổi dọn nhà.
+
+[A = 28/01]
+F: Cảnh dễ quay
+G: Source bế con nếu có; không có thì khách cúi gập lưng nhấc đồ dưới sàn
+H: Bế cháu là thở không ra hơi.
+
+PHẦN 2 – Đổi sang câu hỏi hội thoại (sửa F, G, H, M):
+
+[A = 01/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Hôm nay mấy giờ anh mới tan làm?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 01/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Em đang tự tập bụng theo video nào thế?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 02/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Hôm nay lên đây đi thang bộ à, gối thế nào?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 02/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Đi làm lại mấy hôm nay thấy thế nào?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 03/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Bé nhà chị một ngày ngồi học mấy tiếng?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 04/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Hôm qua anh ngủ mấy tiếng?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 05/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Tập chân em có lo gì không?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 06/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Hôm nay anh họp mấy tiếng rồi?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 06/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Chị đi giày cao gót cả ngày à?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 07/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Em có bao nhiêu phút nghỉ trưa?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 07/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Một ngày chị có lúc nào cho riêng mình không?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 08/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Chị sợ nhất điều gì khi cầm tạ?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 09/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Tuần này em họp bao nhiêu cuộc rồi?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 10/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Tối qua chị đứng bếp bao lâu?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 10/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Đợt này chị đi khám sức khoẻ chưa?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 11/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Em đang tự tập ở nhà theo video à?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 11/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Em có sợ tập tay bị to không?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 12/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Từ nhà lên đây anh lái xe mất bao lâu?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 12/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Cuối tuần rồi mà em vẫn trả lời email à?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 13/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Tối qua mấy giờ em mới ngủ được?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 14/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Hồi trẻ chị leo cầu thang có mệt thế này không?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 14/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Em đang tập eo theo bài nào trên mạng?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 15/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Chị đi bộ mỗi tối bao lâu rồi?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 15/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Đêm qua anh ngủ được mấy tiếng?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 16/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Từ nhà lên đây em đi xe máy mất bao lâu?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 17/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Một ngày bé cầm điện thoại bao lâu hả chị?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 18/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Em đang tập lưng theo video nào?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 18/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Hôm nay em ăn vặt mấy lần rồi?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 19/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Em có sợ tập vai bị thô không?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 21/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Chị tập yoga bao lâu rồi?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 21/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Tan làm em hay làm gì?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 22/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Cuối tuần anh chơi pickleball mấy trận?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 22/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Hồi trẻ chị hay chơi môn gì?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 23/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Chị đi đôi giày này mấy tiếng một ngày?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 23/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Bé hay chơi game đến mấy giờ hả chị?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 24/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Giờ thể dục bé có thích không chị?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 24/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Hôm qua em ngủ mấy tiếng, ăn tối lúc mấy giờ?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 25/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Chị vẫn đi yoga đều chứ, lưng dạo này sao?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 27/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Tuần này chị chạy mấy cái deadline rồi?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 28/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Tết này nhà chị đón ở đâu, chuẩn bị đến đâu rồi?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 29/01]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Em squat thấy mỏi ở đâu nhiều nhất?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 29/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Tết này em về quê mấy ngày?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 30/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Tết vừa rồi ngày nào em cũng dậy mấy giờ?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+[A = 31/01 (2)]
+F: Câu hỏi (hội thoại)
+G: Quay sau lưng khách: Coach hỏi tự nhiên, khách trả lời thật
+H: "Em từng đăng ký tập ở mấy chỗ rồi?"
+M: Hội thoại tại phòng tập: Coach hỏi, khách kể (quay sau lưng khách)
+
+KIỂM TRA CUỐI: đếm cột F. Kết quả đúng: "Câu hỏi (hội thoại)" = 44 dòng, "Cảnh dễ quay" = 10 dòng. Báo lại 2 con số này và các dòng (nếu có) không sửa được. KHÔNG tự sửa thêm ô nào khác.
