@@ -193,3 +193,110 @@ Tăng tạ khi làm hết số lần mà vẫn còn dư 2 lần. 2 buổi/tuần
 
 **Không nói:** "gội đầu dưỡng sinh vô dụng", "thoái hoá đốt sống cổ", chê spa/thương hiệu; không khuyên bẻ cổ.
 **Tránh trùng:** POV 2 cũng có "kéo dây về phía mặt" trong bài khởi động → Q2 tập trung face pull ở máy cáp, cuối buổi; đăng cách POV 2 ít nhất 1 tuần, hoặc POV 2 bỏ động tác này và thay bằng "kéo dây chéo" để không lặp.
+
+---
+
+# CHUỖI "GIẢM CÂN ĐÚNG CHO NỮ" (3 tập)
+Đăng theo thứ tự 1 → 2 → 3, cách nhau 2–3 ngày, nên đăng nửa đầu tháng 1 (trước Tết).
+Nguyên tắc: Coach nói kiến thức chung, không kê thực đơn y khoa; người có bệnh nền, mang thai, cho con bú → gặp bác sĩ/chuyên gia dinh dưỡng. Không chê cơ thể, không chê đồng nghiệp/người khác, không hiện số cân của khách.
+
+## VIDEO 6 · Tập 1: "Giữa 2 bữa ăn này, bạn đoán bữa nào giúp giảm cân tốt hơn?"
+**Bối cảnh:** bàn văn phòng hoặc pantry phòng tập, 2 hộp cơm thật đặt cạnh nhau. Máy quay từ trên xuống (thấy rõ 2 hộp) + máy ngang thấy Hùng/Linh. Độ dài 35–45s.
+**Chuẩn bị 2 hộp (mua/nấu thật, cân thật để ghi số chính xác):**
+- Hộp A "trông healthy": salad rau, ít ngô, phô mai, sốt mè rang rưới nhiều, không có thịt/cá/trứng.
+- Hộp B "trông nhiều": cơm (khoảng 1 nắm tay), ức gà hoặc cá, nhiều rau luộc/xào ít dầu.
+- Dùng app tính dinh dưỡng (hoặc nhãn sản phẩm) ghi năng lượng + đạm thật của từng hộp. Không có số đo thật thì không hiện số, chỉ so sánh bằng lời.
+
+| Thời gian | Nội dung | Chữ trên màn hình |
+|---|---|---|
+| 0–3s | Cảnh trên xuống 2 hộp. Linh: "Anh ơi, giữa 2 bữa này, bữa nào giúp giảm cân tốt hơn?" | "Bạn đoán: A hay B?" |
+| 3–6s | Dừng 2 giây cho người xem đoán (đồng hồ đếm 3–2–1) | "Comment A hoặc B trước khi xem tiếp" |
+| 6–12s | Linh đoán A ("salad thì chắc ít hơn chứ"). Hùng: "Nhiều người đoán thế. Lật ra xem." | — |
+| 12–22s | Hiện số thật của 2 hộp: năng lượng gần bằng hoặc A cao hơn; đạm của B cao hơn nhiều | "A: … kcal · … g đạm" / "B: … kcal · … g đạm" |
+| 22–35s | Hùng 3 ý (bên dưới) | Từ khoá |
+| 35–42s | — | Khung lưu |
+
+**Hùng cần nói được (key takeaway):**
+1. Salad nhiều rau là tốt, nhưng sốt, phô mai, đồ chiên giòn có thể làm năng lượng cao hơn mình nghĩ.
+2. Hộp A thiếu đạm nên nhanh đói: chiều thèm ngọt, tối ăn bù. Hộp B có đạm và tinh bột vừa phải nên no lâu hơn.
+3. Giảm cân bền là ăn đủ để no, không phải ăn ít nhất. Không cần bỏ salad, chỉ cần thêm đạm và để sốt riêng.
+
+**Khung lưu: Công thức hộp cơm no lâu**
+½ rau · ¼ đạm (thịt nạc, cá, trứng, đậu phụ) · ¼ tinh bột (cơm, khoai, bún) · 1 thìa chất béo. Sốt để riêng, chấm thay vì rưới.
+
+**Câu kêu gọi comment:** đầu video "Comment A hoặc B trước khi xem tiếp" (lý do thật: đoán đúng/sai); cuối video "Trưa nay bạn ăn gì? Comment món, Hùng góp ý nên thêm hay bớt gì."
+**Kết dẫn sang tập 2:** chữ cuối "Ăn nhiều hơn mà vẫn giảm? → Tập 2".
+
+## VIDEO 7 · Tập 2: "Đồng nghiệp bảo em giảm cân sao ăn nhiều thế"
+**Bối cảnh:** quay qua vai Linh, Linh ngồi nghỉ giữa hiệp, ăn/uống nhẹ (sữa chua hoặc chuối). Độ dài 40–45s.
+
+| Thời gian | Nội dung | Chữ trên màn hình |
+|---|---|---|
+| 0–4s | Linh: "Anh ơi, nay chị đồng nghiệp bảo em giảm cân mà sao ăn nhiều thế, chị ấy toàn ăn salad với nhịn bữa." | "Giảm cân mà ăn nhiều thế?" |
+| 4–8s | Hùng: "Thế chị ấy có hay kêu mệt, chiều đói không?" Linh: "Có, tối về còn ăn bù." | "Nhịn → tối ăn bù" |
+| 8–28s | Hùng 3 ý (bên dưới) | Từ khoá |
+| 28–35s | Hùng: "Em ăn đủ nên mới tập được thế này đấy." Cắt 2s cảnh Linh vào hiệp tiếp theo | — |
+| 35–42s | — | Khung lưu |
+
+**Hùng cần nói được (key takeaway):**
+1. Ăn quá ít thì cơ thể thiếu năng lượng: mệt, tập không có sức, cáu, khó ngủ. Không có sức tập thì cơ giảm, người nhão chứ không săn.
+2. Kéo dài có thể làm rối loạn kinh nguyệt, ảnh hưởng xương, rụng tóc (có nghiên cứu); gặp các dấu hiệu này nên đi khám.
+3. Nhịn nhiều thì rất đói, dễ ăn bù và tăng lại. Ăn đủ đạm, đủ bữa + tập tạ thì giảm chậm hơn nhưng giữ được.
+(Không chê đồng nghiệp: "Nhiều người nghĩ ăn càng ít càng tốt, ai cũng từng thử.")
+
+**Khung lưu: 4 dấu hiệu bạn đang ăn quá ít**
+1. Hay chóng mặt, mệt khi tập
+2. Kinh nguyệt thất thường
+3. Tối thèm ăn dữ dội, ăn bù
+4. Rụng tóc nhiều hơn
+→ Gặp 2 dấu hiệu trở lên: ăn đủ bữa, thêm đạm; kéo dài thì gặp bác sĩ.
+
+**Câu kêu gọi comment:** "Bạn gặp dấu hiệu nào trong 4 cái này? Comment số, Hùng gợi ý nên sửa từ đâu."
+**Kết dẫn sang tập 3:** chữ cuối "Vậy giảm bao nhanh là vừa? → Tập 3".
+**Lưu ý nhạy cảm:** có người xem đang gặp rối loạn ăn uống → giọng nhẹ nhàng, không doạ, không nêu số calo tối thiểu.
+
+## VIDEO 8 · Tập 3: "Em muốn giảm 5 kg trong 2 tuần trước Tết" (D12 Tư vấn → Khám body)
+**Bối cảnh P1:** sofa tư vấn, ngồi ngang, máy chính diện; Coach cầm bảng hồ sơ. Khách thật (đã đồng ý) hoặc Linh đóng vai (ghi chữ nhỏ "Tình huống mô phỏng từ câu hỏi thường gặp").
+**Bối cảnh P2 (nếu có máy đo thành phần cơ thể):** khu khám body. Độ dài P1: 45–55s · P2: 35–45s.
+
+### P1 – Tư vấn
+| Thời gian | Nội dung | Chữ trên màn hình |
+|---|---|---|
+| 0–3s | Khách: "Em muốn giảm 5 kg trong 2 tuần, kịp mặc áo dài Tết." | "5 kg trong 2 tuần?" |
+| 3–12s | Coach hỏi: "Trước đây em giảm nhanh bao giờ chưa? Sau đó thế nào?" Khách: "Có, nhịn với uống trà giảm cân, xuống 4 kg, ăn lại là lên hết, còn lên hơn." | "Xuống 4 kg → lên lại" |
+| 12–18s | Coach hỏi thêm: "Lúc đó em thấy người thế nào?" Khách: "Mệt, hay chóng mặt, mặt hốc hác." | — |
+| 18–40s | Coach 3 ý (bên dưới), ghi vào bảng | Từ khoá |
+| 40–50s | Coach: "Mình đặt mục tiêu khác nhé: Tết này gọn hơn, khoẻ hơn. Giờ đi đo xem cơ thể em đang thế nào." | "P2: Đo thật" |
+
+**Coach cần nói được (key takeaway):**
+1. Giảm quá nhanh (nhịn, trà giảm cân) chủ yếu mất nước và cả cơ, không chỉ mỡ → người mệt, nhão, mặt hốc hác, ăn lại là lên.
+2. Tốc độ bền thường khoảng 0,5–1% cân nặng mỗi tuần (người 55 kg: khoảng 0,3–0,5 kg/tuần). 2 tuần trước Tết thực tế là gọn eo hơn, người săn hơn, chứ không phải 5 kg.
+3. Mục tiêu nên đo bằng vòng eo, ảnh chụp, áo mặc vừa hơn, không chỉ nhìn cân. Ăn đủ đạm, 2–3 buổi tạ, ngủ đủ.
+(Không nhắc tên sản phẩm "trà giảm cân" cụ thể; khuyên ai đang dùng thuốc/sản phẩm giảm cân thì hỏi bác sĩ.)
+
+### P2 – Khám body (chỉ làm nếu HPF có máy đo thành phần cơ thể)
+| Thời gian | Nội dung |
+|---|---|
+| 0–3s | 2s cuối P1 |
+| 3–15s | Khách đứng máy đo; quay màn hình kết quả (che số cân nếu khách muốn) |
+| 15–30s | Coach chỉ 2 con số: mỡ và cơ. "Mình giữ cơ, giảm mỡ. Cân có thể xuống chậm nhưng eo nhỏ đi." |
+| 30–40s | Coach đặt mục tiêu 8 tuần: đo eo + ảnh mỗi 2 tuần, đo lại sau 8 tuần |
+Không có máy đo: P2 thay bằng đo vòng eo bằng thước dây + chụp ảnh trước/nghiêng/sau (cùng góc, cùng ánh sáng), hẹn đo lại sau 2 tuần.
+
+**Khung lưu (cuối P1 hoặc P2): Giảm bền trước Tết**
+- 0,5–1% cân nặng/tuần
+- Đo eo + chụp ảnh mỗi 2 tuần (cùng giờ, cùng góc)
+- Không bỏ bữa, mỗi bữa có đạm
+- 2–3 buổi tập tạ/tuần, ngủ 7 tiếng
+
+**Câu kêu gọi comment:** "Mục tiêu của bạn đến Tết là gì? Comment, Coach nói mục tiêu đó có thực tế không và nên đo bằng gì."
+**CTA:** "Muốn đặt mục tiêu theo cơ thể mình → đặt lịch khám body."
+**P3 (sau 8 tuần):** quay lại cùng sofa + cùng máy đo/thước dây → bài transformation (cần consent).
+
+## CHECKLIST RIÊNG CHO CHUỖI GIẢM CÂN
+- [ ] Tập 1: mua/nấu 2 hộp cơm thật; cân từng thành phần; tính năng lượng + đạm bằng app; chụp lại bảng số để kiểm tra
+- [ ] Tập 1: máy quay từ trên xuống (giá đỡ), ánh sáng đều
+- [ ] Tập 2: sữa chua/chuối cho Linh cầm khi nghỉ
+- [ ] Tập 3: sofa, bảng hồ sơ; khách thật ký consent hoặc ghi chú "tình huống mô phỏng"
+- [ ] Tập 3 P2: kiểm tra HPF có máy đo thành phần cơ thể không; nếu không thì chuẩn bị thước dây + vạch đánh dấu chỗ đứng chụp ảnh
+- [ ] Không quay cảnh khách đứng cân với số cân hiện rõ nếu khách không muốn
