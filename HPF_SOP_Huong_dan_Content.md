@@ -647,7 +647,7 @@ Video chỉ giải thích lý thuyết, không có khách: 19K và 5K view.
 - So sánh để chê một lựa chọn là sai. Mỗi cách có người hợp.
 - Khẳng định y khoa (ví dụ "đau lưng thì phải tập"). Chỉ nói cảm nhận và gợi hướng; đau nhiều thì khuyên đi khám.
 
-### D9. TUYẾN STRESS / TINH THẦN (45–90 giây)
+### D9. TUYẾN STRESS, GIẤC NGỦ & CÂN NẶNG (45–90 giây)
 
 **Người xem cần gì:** họ có vấn đề tinh thần (áp lực công việc, mất ngủ, cáu gắt, đầu óc căng) nên muốn đi tập. **Điều họ muốn nhận cuối cùng là hết stress, nhẹ người.** Họ không quan tâm trong buổi tập Coach dạy bài gì.
 
@@ -660,6 +660,13 @@ Video chỉ giải thích lý thuyết, không có khách: 19K và 5K view.
 | 15–50 | **Buổi tập rút gọn đầu–cuối**, mỗi cảnh 3–5 giây: khởi động nhẹ → Coach chọn bài theo tâm trạng hôm đó (đẩy/kéo có nhịp, đấm bao, kéo dây mạnh) → khách tập hết sức, Coach cổ vũ → giãn, thở chậm cuối buổi. Không nhãn tên bài |
 | 50–70 | **Kết quả là cảm giác**: khách ngồi nghỉ, tự nói ("giờ thấy nhẹ đầu hẳn", "tối nay chắc ngủ được"). Nếu có, buổi sau khách kể lại tối đó ngủ thế nào |
 | Cuối | CTA: "Comment điều đang làm bạn stress" / "Đặt 1 buổi tập thử" |
+
+
+**Mở rộng D9: giấc ngủ và cân nặng (cùng tệp người đi làm áp lực):**
+- **Giấc ngủ:** hook là chuyện ngủ thật ("ngủ 5 tiếng mà sáng dậy vẫn như chưa ngủ", "nằm đến 2 giờ sáng vẫn chưa ngủ được"). Coach nói bằng lời thường: vận động đều giúp dễ ngủ và ngủ sâu hơn; tránh tập quá nặng sát giờ ngủ. Kết bằng khách kể đêm đó ngủ thế nào.
+- **Stress và tăng cân:** hook là chuyện ăn thật ("áp lực quá, tối nào em cũng ăn vặt, 1 tháng lên 3kg"). Coach giải thích: căng thẳng kéo dài làm hormone stress (cortisol) cao, dễ thèm đồ ngọt và tích mỡ bụng; thiếu ngủ làm đói hơn. Đi tập giúp giảm căng thẳng, ngủ tốt hơn, giữ cơ.
+- **Nói đúng mức:** dùng "có nghiên cứu cho thấy", "dễ", "thường". Không hứa giảm cân, không nói "tập là hết mất ngủ". Mất ngủ hoặc lo âu kéo dài: khuyên đi khám.
+- Tips giấc ngủ đưa vào D10 (ví dụ "5 việc chị làm để ngủ sâu hơn"); tiền mãn kinh mất ngủ đưa vào D10/D4 cho tệp nữ 35–55.
 
 **Hook mẫu (vấn đề của họ, lời tự nhiên):**
 1. "Dạo này em làm về mà đầu óc cứ căng, nằm mãi không ngủ được."
