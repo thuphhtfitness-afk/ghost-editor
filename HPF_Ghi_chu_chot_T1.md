@@ -100,3 +100,50 @@ Dùng cho mọi chủ đề KHÔNG liên quan trực tiếp đến bài tập (g
 | 12 | "Tết này em định giữ sức thế nào?" | ① Nghỉ 1–2 tuần không mất hết. ② 3 buổi 20 phút giữ được nhịp. ③ Đi bộ sau bữa lớn. | 3 buổi 20 phút |
 
 **Không nói:** "có hại", "bỏ hẳn", chuyện bệnh; khách hỏi về bệnh thì khuyên gặp bác sĩ.
+
+## F. Thêm chủ đề D13 (26/12)
+
+### F1. Đời thường
+| # | Coach hỏi | 3 ý | Kết (1 việc làm ngay) |
+|---|---|---|---|
+| 13 | "Sáng em có ăn sáng không?" | ① Bỏ bữa sáng không sai, nhưng dễ đói cồn cào và ăn nhiều buổi trưa. ② Nếu ăn, ưu tiên đạm (trứng, sữa chua). ③ Tập sáng sớm thì ăn nhẹ trước 30–60 phút. | Bữa sáng có đạm |
+| 14 | "Em hay đi thang máy hay thang bộ?" | ① Leo cầu thang là "bài tập miễn phí" cho tim và chân. ② Không cần leo hết, leo 2–3 tầng cuối. ③ Thở dốc nhiều thì đó là dấu hiệu nên tập sức bền. | Leo 2 tầng cuối |
+| 15 | "Cuối tuần em ngủ bù đến mấy giờ?" | ① Ngủ bù quá trưa làm lệch đồng hồ sinh học, tối Chủ nhật khó ngủ. ② Dậy muộn hơn ngày thường tối đa khoảng 1 tiếng. ③ Ra nắng buổi sáng giúp tỉnh. | Dậy lệch tối đa 1 tiếng |
+| 16 | "Đi làm em ngồi xe bao lâu?" | ① Ngồi xe lâu cộng ngồi văn phòng là cả ngày ngồi. ② Xuống xe đi bộ 5 phút. ③ Tập mông, lưng để ngồi đỡ mỏi. | Xuống xe đi bộ 5 phút |
+| 17 | "Em có hay quên uống nước khi tập không?" | ① Mất nước làm tập nhanh mệt. ② Uống từng ngụm giữa các hiệp. ③ Tập lâu, ra nhiều mồ hôi thì bù thêm. | Uống giữa các hiệp |
+| 18 | "Mùa lạnh em có lười ra khỏi chăn không?" | ① Lạnh thì khởi động lâu hơn. ② Tập trong nhà, 20 phút cũng tính. ③ Hẹn lịch với Coach để có lý do đi. | 20 phút cũng tính |
+| 19 | "Em có hay ngồi ăn trước máy tính không?" | ① Vừa ăn vừa làm dễ ăn nhanh, ăn quá no. ② Ăn chậm, rời màn hình 15 phút. ③ Sau ăn đi bộ nhẹ. | Rời màn hình 15 phút |
+| 20 | "Em đi giày gì đi làm?" | ① Đi giày cao/chật cả ngày thì bắp chân, gối chịu thêm. ② Mang 1 đôi giày bệt thay. ③ Giãn bắp chân cuối ngày. | 1 đôi giày bệt dự phòng |
+
+### F2. Stress
+| # | Coach hỏi | 3 ý | Kết |
+|---|---|---|---|
+| 21 | "Hôm nay em có muốn hét lên không?" | ① Căng thẳng tích trong người cần chỗ xả. ② Vận động mạnh ngắn (đấm bao, kéo dây) giúp xả. ③ Sau đó thở chậm để hạ nhịp. | 5 phút vận động mạnh + 1 phút thở chậm |
+| 22 | "Tối em nằm có nghĩ lại chuyện công việc không?" | ① Đầu óc còn chạy là khó ngủ. ② Viết ra giấy 3 việc mai làm rồi để đó. ③ Tập đều giúp dễ vào giấc hơn (có nghiên cứu). | Viết 3 việc trước ngủ |
+| 23 | "Em hay thở dài không?" | ① Căng thẳng làm thở nhanh, nông. ② Thở ra dài hơn hít vào giúp thả lỏng. ③ Thử ngay: hít 4 nhịp, thở ra 6 nhịp. | Hít 4 – thở 6, 5 lần |
+| 24 | "Căng thẳng em hay ăn gì?" | ① Căng thẳng kéo dài dễ thèm ngọt, mặn. ② Không cấm, nhưng có lựa chọn khác (đi bộ, gọi bạn). ③ Bữa chính đủ đạm thì đỡ thèm. | Đi bộ 10 phút trước khi mở tủ lạnh |
+| 25 | "Một tuần em có giờ nào cho riêng mình không?" | ① Không có giờ cho mình thì stress chồng stress. ② Buổi tập là giờ riêng, không điện thoại. ③ Giữ lịch như giữ cuộc họp. | Đặt lịch tập như lịch họp |
+| 26 | "Em có hay đau vai gáy khi deadline không?" | ① Căng thẳng làm vai nhún lên, gồng không biết. ② Thả vai xuống, thở ra. ③ Tập lưng giữa để vai có chỗ dựa. | Thả vai mỗi lần mở email |
+| 27 | "Tập xong em thấy đầu óc thế nào?" (hỏi cuối buổi) | ① Nhiều người thấy nhẹ đầu sau tập: có nghiên cứu về tâm trạng. ② Không phải thay thế điều trị nếu stress nặng. ③ Đều quan trọng hơn mạnh. | Tuần này giữ 2 buổi |
+
+### F3. Tập luyện giúp gì cho cơ thể (ngoài vẻ đẹp)
+Format: D13 (qua vai, giờ nghỉ) hoặc kết hợp test (D12). Luôn nói "có nghiên cứu", "hỗ trợ", "giúp giảm nguy cơ"; không nói "chữa".
+| # | Coach hỏi | Lợi ích (nói đúng mức) | Khách tự theo dõi được gì |
+|---|---|---|---|
+| 28 | "Em có biết sau 30 tuổi cơ giảm dần không?" | Tập kháng lực giữ và tăng cơ ở mọi tuổi (có nghiên cứu). Cơ là thứ giúp bế con, xách đồ, leo thang. | Số lần đứng lên ngồi xuống 30s |
+| 29 | "Mẹ/bà em có bị loãng xương không?" | Tập chịu lực và kháng lực hỗ trợ mật độ xương, nhất là phụ nữ quanh mãn kinh. | Không tự đo; khuyên đo mật độ xương theo bác sĩ |
+| 30 | "Ăn xong em có hay buồn ngủ díp mắt không?" | Cơ hoạt động dùng đường trong máu; đi bộ sau ăn và tập đều giúp ổn định đường huyết (có nghiên cứu). | Cảm giác buồn ngủ sau ăn |
+| 31 | "Huyết áp nhà em có ai cao không?" | Tập đều (cả cardio và kháng lực) giúp hỗ trợ hạ huyết áp ở nhiều người. Đang dùng thuốc thì không tự bỏ. | Đo huyết áp tại nhà định kỳ |
+| 32 | "Em có hay quên trước quên sau không?" | Vận động đều liên quan đến trí nhớ, tập trung tốt hơn (có nghiên cứu). | Mức tập trung buổi chiều |
+| 33 | "Bố mẹ em có hay bị ngã không?" | Tập sức chân và thăng bằng giảm nguy cơ ngã ở người lớn tuổi (có nghiên cứu). | Đứng 1 chân bao nhiêu giây |
+| 34 | "Em hay đau khớp gối không?" | Cơ quanh khớp khoẻ giúp đỡ tải cho khớp; nhiều người đau gối đỡ hơn khi tập đúng (không thay điều trị). | Mức đau khi lên xuống thang (0–10) |
+| 35 | "Dạo này em ngủ có sâu không?" | Tập đều giúp ngủ sâu hơn; tránh tập nặng sát giờ ngủ. | Số đêm ngủ dậy thấy khoẻ trong tuần |
+| 36 | "Gần đây tâm trạng em thế nào?" | Tập đều hỗ trợ tâm trạng, giảm lo âu nhẹ (có nghiên cứu); không thay thế điều trị. | Tâm trạng cuối tuần (0–10) |
+| 37 | "Tiền mãn kinh chưa chị? Có hay nóng bừng, khó ngủ?" | Tập vừa sức giúp giữ cơ, xương, giấc ngủ quanh mãn kinh; không hứa hết triệu chứng. | Giấc ngủ, năng lượng trong tuần |
+
+### F4. Ending point thống nhất cho D13
+Mỗi video kết bằng 3 thứ, theo thứ tự:
+1. **1 việc làm ngay hôm nay** (quy tắc dễ nhớ, chữ to trên màn hình).
+2. **1 dấu hiệu tự theo dõi** trong 2–4 tuần (số bước, số đêm ngủ ngon, số lần đứng lên ngồi xuống...).
+3. **CTA mềm**: "Muốn biết cơ thể mình đang ở đâu → khám body" (không bán gói, không giá).
+Khách nhận được: hiểu vì sao (kiến thức) + 1 việc làm được ngay (hành động) + 1 cách đo tiến bộ (động lực) + biết bước tiếp theo nếu muốn đi xa hơn (khám body).
