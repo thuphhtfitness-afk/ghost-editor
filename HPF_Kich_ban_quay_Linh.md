@@ -1,14 +1,24 @@
 # HPF · Kịch bản & checklist buổi quay với Linh
 
 **Người hỏi:** Linh · **Coach giải thích:** Hùng · **Ngày quay:** chờ chốt · **Địa điểm:** phòng tập HPF
-**Tổng:** 4 video · **Thời gian quay dự kiến:** 60–75 phút
+**Tổng:** 8 video (4 đã chốt, 4 đã duyệt hướng) · **Thời gian quay dự kiến:** 2,5–3 giờ (nên chia 2 buổi, xem bên dưới)
 
 | # | Video | Tuyến | Độ dài | Trạng thái |
 |---|---|---|---|---|
-| 1 | POV 1: Kéo xô ra sau gáy hay về trước ngực? | POV so sánh (Kiểu A: cùng bài, khác cách) | 35–45s | Đã chốt |
-| 2 | POV 2: Tạ đơn mở 2 bên hay dây kháng lực? | POV so sánh (Kiểu B: cùng vùng, khác dụng cụ) | 35–45s | Đã chốt |
-| 3 | POV 3: Muốn mông to sao không chỉ tập hip thrust? | POV so sánh (Kiểu B) | 45–55s | Đã chốt |
-| 4 | Q1: Già rồi mông to trông có buồn cười không? | D13 Giờ nghỉ giữa hiệp + bài tự kiểm tra | 40–45s | Đã chốt |
+| 1 | POV 1: Kéo xô ra sau gáy hay về trước ngực? | POV so sánh (cùng bài, khác cách) | 35–45s | Đã chốt |
+| 2 | POV 2: Tạ đơn mở 2 bên hay dây kháng lực? | POV so sánh (cùng vùng, khác dụng cụ) | 35–45s | Đã chốt · cần chọn: đổi động tác hay đăng cách Q2 |
+| 3 | POV 3: Muốn mông to sao không chỉ tập hip thrust? | POV so sánh | 45–55s | Đã chốt |
+| 4 | Q1: Già rồi mông to trông có buồn cười không? | D13 Giờ nghỉ + bài tự kiểm tra | 40–45s | Đã chốt |
+| 5 | Q2: Gội đầu dưỡng sinh 2 lần/tuần vẫn đau cổ vai gáy → face pull cuối buổi | D13 Giờ nghỉ + hướng dẫn bài | 45–55s | Bản nháp v2, chờ chốt |
+| 6 | Giảm cân tập 1: Giữa 2 bữa ăn này, bạn đoán bữa nào? | POV đoán – so sánh | 35–45s | Đã duyệt hướng |
+| 7 | Giảm cân tập 2: Đồng nghiệp bảo em giảm cân sao ăn nhiều thế | D13 Giờ nghỉ | 40–45s | Đã duyệt hướng |
+| 8 | Giảm cân tập 3: Muốn giảm 5 kg trong 2 tuần trước Tết (P1 tư vấn + P2 đo) | D12 Tư vấn → Khám body | P1 45–55s · P2 35–45s | Đã duyệt · chờ: HPF có máy đo thành phần cơ thể không |
+
+**Chia buổi đề xuất:**
+- Buổi A (phòng tập, ~75 phút): Q1 → POV 3 → POV 2 → Q2 → POV 1 (thêm Q2 vào giữa vì cùng khu cáp/tạ)
+- Buổi B (~75 phút): Tập 1 (pantry/văn phòng, 2 hộp cơm) → Tập 2 (giờ nghỉ, phòng tập) → Tập 3 P1 (sofa) → Tập 3 P2 (khu đo)
+
+**Còn chờ chốt:** ngày quay · Q2 · POV 2 đổi động tác hay đăng cách Q2 · máy đo thành phần cơ thể (Tập 3 P2)
 
 Nguyên tắc chung:
 - Không kịch bản thoại: Linh hỏi tự nhiên, Hùng chỉ cần nói đủ **3 ý** (key takeaway) của mỗi video.
