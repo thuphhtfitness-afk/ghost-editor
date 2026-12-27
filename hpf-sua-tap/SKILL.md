@@ -45,11 +45,15 @@ Toạ độ bên dưới tính trên khung 1080×1920 (gốc ở góc trên trá
 ## 5. Cảnh sai trước, đúng sau
 - Cảnh **sai**: đen trắng, huy hiệu **❌ đỏ** lớn.
 - Cảnh **đúng**: màu bình thường, huy hiệu **✅ xanh** (xanh #35E06B).
-- **So sánh trên–dưới (2 khung đứng yên):**
-  - Khung trên = SAI (đen trắng, nhãn đỏ có X), khung dưới = ĐÚNG (màu, nhãn xanh có tích). Mỗi khung 1080×960.
+- **So sánh trên–dưới (chia đôi khung, kiểu mẫu sếp duyệt):**
+  - Chia khung **50/50**: nửa trên và nửa dưới, mỗi nửa 1080×960, mỗi nửa là 1 ảnh đứng yên của cùng một người.
+  - So sánh **sai / đúng** (khung trên = sai, dưới = đúng) hoặc **hai kiểu tập** (vd "SQUAT cho MÔNG" và "SQUAT cho ĐÙI").
   - **Hai khung phải cùng một tư thế / cùng một pha** (cùng ở điểm hạ thấp nhất, hoặc cùng ở điểm đẩy cao nhất). Không so sánh khác pha.
-  - Vẽ **đường kẻ** cho thấy khác biệt: 1 đường **trắng đứt** làm mốc ở cả hai khung, 1 đường **đỏ** (sai) và 1 đường **xanh** (đúng) dọc theo thân hoặc cẳng chân.
-  - Hiện 4–4,5s đúng lúc HLV nói sự khác nhau.
+  - **Chấm đỏ** nhỏ tại các khớp so sánh (hông, đầu gối, mắt cá, vai) và **đường kẻ vàng mảnh** làm mốc: 1 đường ngang ở độ cao hông, 1 đường dọc qua đầu gối hoặc bàn chân. Đặt **cùng vị trí** ở hai khung để thấy khác biệt. Khi so sánh sai/đúng: đường sai màu **đỏ**, đường đúng màu **xanh** (tuỳ chọn, mỏng).
+  - **Nhãn ở đường chia giữa hai khung, KHÔNG dùng hộp (box) chung.** Chữ có **drop shadow** đen mềm phía dưới (blur ~6px, lệch xuống 3–4px, opacity 60–70%).
+    - Từ khoá chính **vàng đậm** (vd "SQUAT", "MÔNG", "ĐÙI"), từ nối nhỏ hơn màu **trắng** (vd "cho", "VÀ"), xếp 3 dòng: tên kiểu trên, "VÀ" ở giữa, tên kiểu dưới. Font Montserrat 900, cỡ 54–64.
+    - Với sai/đúng: nhãn "SAI" đỏ ở đầu nửa trên, "ĐÚNG" xanh ở đầu nửa dưới, cũng chỉ là chữ có drop shadow, không hộp.
+  - Hiện 4–4,5s đúng lúc HLV nói sự khác nhau, rồi quay lại cảnh thường.
 
 ## 6. Khi HLV chỉ tay hoặc hướng dẫn
 - **Zoom 1,35–1,5 lần** vào đúng phần HLV chỉ (tâm zoom đặt tại điểm chỉ), kèm **vòng tròn vàng** 2–2,5s.
