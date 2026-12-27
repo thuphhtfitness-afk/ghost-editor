@@ -405,3 +405,30 @@ Vấn đề của bản hiện tại: video GIẢI THÍCH "vì sao" → người
 - Giảm cân: khoảnh khắc thật ("mặc thử áo dài Tết năm ngoái không cài được khuy").
 - Lời mời khám body luôn nói rõ nhận được gì: "15 phút: biết mình đang thiếu ngủ, thiếu cơ hay thừa mỡ – và nên sửa cái nào trước." (không nêu giá, không hứa kết quả)
 - Không doạ bệnh, không đổ lỗi, không làm người xem xấu hổ về cơ thể. Nỗi đau = cái giá trong đời sống, không phải sợ hãi.
+
+## P. Hook gọi đích danh nhóm + Vấn đề → Giải pháp (27/12)
+Khung: [0–2s] GỌI NHÓM (chữ to + câu nói) → [2–5s] VẤN ĐỀ họ gặp → [5–30s] VÌ SAO + SHOW → [30–45s] GIẢI PHÁP 1 việc + khung lưu → comment cho đúng nhóm.
+Nhóm phải cụ thể đến mức người xem nghĩ "nói mình": nghề/thói quen + tuổi/giai đoạn + bối cảnh. Không gọi "các bạn", "ai đang tập gym".
+Câu mẫu: "Chị nào [nghề/thói quen] mà [vấn đề]..." · "Nếu bạn [tuổi] và [thói quen]..." · "Dân [nghề], [vấn đề] là do..."
+Không gọi nhóm theo cơ thể ("chị béo", "bụng mỡ") hay bệnh; gọi theo nghề, thói quen, giai đoạn.
+
+| Video | Hook gọi nhóm (0–2s) | Vấn đề (2–5s) | Giải pháp (kết) |
+|---|---|---|---|
+| POV1 kéo xô | "Chị nào mới tập gym 1–3 tháng, kéo xô mà toàn mỏi cổ..." | "...thì xem cách kéo này trước." | Kéo về ngực trên, 3 chỉ dẫn |
+| POV2 vai | "Dân văn phòng ngồi máy 8 tiếng, vai cứ gù ra trước..." | "...tạ đơn hay dây, cái nào hợp hơn?" | Dây khởi động 3 phút trước mỗi buổi |
+| POV3 mông | "Chị nào tập hip thrust cả tháng mà mông vẫn phẳng..." | "...là đang thiếu 2 nhóm bài." | Giáo án 30 phút 3 nhóm |
+| Q1 | "Chị nào ngoài 40, ngại tập mông vì sợ người ta cười..." | "...thử bài này 10 giây trước đã." | Test đứng lên ngồi xuống 5 lần |
+| Q2 | "Chị nào tuần đi gội đầu dưỡng sinh 2 lần mà cổ vai vẫn mỏi..." | "...gội đầu chỉ giúp được 1–2 ngày." | Face pull cuối buổi |
+| Giảm cân 1 | "Dân văn phòng trưa nào cũng ăn salad để giảm cân..." | "...đoán xem hộp nào giúp giảm hơn." | Công thức hộp cơm no lâu |
+| Giảm cân 2 | "Chị nào đang nhịn bữa để giảm cân trước Tết..." | "...4 dấu hiệu bạn đang ăn quá ít." | Ăn đủ bữa, thêm đạm |
+| Giảm cân 3 | "Chị nào muốn giảm 5 kg trong 2 tuần để kịp áo dài Tết..." | "...nghe Coach nói thật trước khi nhịn." | 0,5–1%/tuần, đo eo + ảnh |
+| N1 ngủ | "Ai làm ca đêm hoặc hay thức khuya chạy deadline mà ăn kiêng mãi không giảm..." | "...vấn đề có thể không nằm ở bữa ăn." | Ngủ sớm 30 phút, 3 câu tự kiểm tra |
+| N2 ăn đêm | "Ai cứ 11 giờ đêm là mở tủ lạnh..." | "...không phải do bạn tham ăn." | Giờ đóng bếp + bữa tối có đạm |
+| N3 stress | "Dân kế toán mùa quyết toán, dân sale cuối tháng, ai stress là ăn..." | "...nhịn không giải quyết được." | Việc thay thế 5 phút |
+| N4 mệt bỏ tập | "Ai đi làm về mệt quá bỏ tập, nằm lại không ngủ được..." | "...nằm nghỉ không hồi được kiểu mệt này." | Giáo án 20 phút ngày mệt |
+| N6 ngủ bù | "Ai cuối tuần ngủ đến trưa mà thứ 2 vẫn như xác sống..." | "...ngủ bù đang làm bạn mệt hơn." | Dậy lệch tối đa 1 tiếng + ra nắng |
+| Lỗi L1 | "Mẹ bỉm nào cúi bế con, nhặt đồ chơi mà lưng mỏi..." | "...thử cách cúi này." | 3 bước nhặt đồ |
+| Lỗi L12 | "Ai ngoài 50, đứng dậy khỏi ghế phải chống tay..." | "...thử chỉnh 1 điểm này." | Chân sát ghế, ngực về trước |
+| Nam M | "Anh nào 35+, đánh pickleball cuối tuần xong là đau gối..." | "...test 1 bài này xem gối đang yếu chỗ nào." | Test bước xuống bục + 2 bài |
+Comment cũng theo nhóm: "Bạn làm nghề gì, ngồi mấy tiếng/ngày? Comment, Coach gợi ý bài hợp nghề bạn."
+Lưu ý: mỗi tuần xoay nhóm (văn phòng, mẹ bỉm, 40+, nam 35+, ca đêm) để không dồn 1 tệp; nhóm phải nằm trong tệp đích (27–50).
