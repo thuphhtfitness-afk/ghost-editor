@@ -99,3 +99,47 @@ Thẻ nhỏ ở đầu mỗi phần: "LỖI 1: VÕNG LƯNG KHI HẠ", "LỖI 2: 
 - [ ] Cảnh trám đúng kiểu chân, không lỗi lock gối, ≤ 4 cảnh.
 - [ ] Logo mờ đúng vị trí và ẩn đúng chỗ. Outro đã ghép.
 - [ ] Đã gửi **ảnh frame** cho sếp trước khi xuất.
+
+## 13. Bổ sung từ video Face Pull "HPF B dáng gù v2" (74s, mẫu sếp đưa)
+Video này thêm 7 thứ vào bộ công cụ. **Ưu tiên dùng đúng các kiểu này** khi mâu thuẫn với mục cũ.
+
+**Cấu trúc 74s (có thể copy khung):**
+| Giây | Nội dung |
+|---|---|
+| 0–5 | Hook 3 dòng: "TẬP FACE PULL MÀ / ĐAU HẾT" (trắng) + "CỔ VAI GÁY?" (đỏ, viền) |
+| 5–12 | Quy tắc 1: **CHƯA ĐỦ!** (đỏ lớn) + "NGỒI THẲNG" (trắng nhỏ dưới); quy tắc 2: **KHÔNG ĂN LƯNG TRÊN** (đỏ) |
+| 12–14 | Tên bài to: **FACE PULL** (vàng) |
+| 14–18 | Anatomy "Lưng trên" (cutout, mục 13.2) |
+| 18–38 | HLV demo, vẽ **góc 90°**, "Vuông góc với thân trên?" / "Ngả người" / "KHÔNG!" / "Chính xác – Very Good!", **kính lúp** vào bàn chân |
+| 38–50 | Chỉnh tay: "Ấn vào lưng trên", "Kéo ngang tầm mắt", "Đưa ra sau thêm tí nữa", anatomy "Toàn bộ cơ lưng trên" |
+| 51–53 | "HAI BẢ VAI" + kính lúp vào bả vai |
+| 53–74 | **"Làm lại"** → khách tập lại, "Perfect!", "Cơ thể cố định từ đầu đến cuối", "Đưa về vai về trước", "Đúng rồi!", "Làm đúng: Lưng trên" |
+
+**13.1 Chữ phản hồi (màu = ý nghĩa)**
+- Sai: **đỏ** đậm viền đen/trắng, chữ hoa lớn ("CHƯA ĐỦ!", "KHÔNG!", "KHÔNG ĂN LƯNG TRÊN", "Sai").
+- Đúng: **xanh lá** (#35E06B) có glow xanh, chữ vừa ("Very Good!", "Perfect!", "Đúng rồi!", "Chính xác").
+- Từ khoá kỹ thuật: **vàng đậm có glow nhẹ** ("Vuông Góc", "Ngả Người", "Vai Về Trước", "Cố Định", "Kéo Sâu"). Dòng phụ nhỏ trắng bên dưới ("với thân trên?", "từ đầu đến cuối").
+- Mỗi chữ hiện 1,5–2,5s, đặt ở **nửa trên** khung (vùng trống trên đầu), pop nhẹ.
+
+**13.2 Anatomy cutout (kiểu sếp muốn)**
+- Hình nhóm cơ (lưng trên, có cả xương sườn) **tách nền**, **viền vàng sáng bên ngoài** (outer glow), **không khung, không làm mờ nền**.
+- Cỡ nhỏ (cao ~170px) ở góc trên trái kèm nhãn xanh "Upper back / Lưng trên" lúc giới thiệu nhóm cơ; cỡ lớn hơn (cao ~230px, gần mép trái) khi giải thích "Toàn bộ cơ lưng trên". Hiện 3–4s, đứng yên.
+- Ảnh anatomy lấy từ nguồn đã duyệt giấy phép (đang chờ Human Atlas).
+
+**13.3 Kính lúp**
+- **Vòng tròn viền vàng nâu + cán kính lúp** đặt trên phần cơ thể đang nói (vai, bả vai, bàn chân), **phóng đại 1,6–2 lần** phần bên trong vòng, 2–3s.
+- Dùng khi cảnh quay xa mà chi tiết nhỏ (vị trí bàn chân, bả vai).
+
+**13.4 Đo góc và đường mốc**
+- Dây cáp hoặc cánh tay vẽ **đường đỏ** (sai) rồi **đường xanh** (đúng), kèm góc **"90°"** (xanh) và nhãn "Kéo thẳng 90° với thân trên".
+- Mũi tên **xanh lá** chỉ hướng kéo (ra sau), mũi tên **vàng nhỏ** chỉ điểm cơ thể (vai), **vòng vàng mỏng** khoanh bả vai khi nói "hai bả vai".
+
+**13.5 "Làm lại" và nhãn kết quả**
+- Khi cắt sang lần tập lại sau khi HLV chỉnh: thẻ trắng "Làm lại" (hiện ~1,5s) rồi cảnh đúng kèm "Perfect!".
+- Kết bằng "Đúng rồi!" xanh hoặc "Làm đúng: [nhóm cơ]".
+
+**13.6 Phụ đề trong mẫu**
+- Chữ **rất nhỏ, trắng, 1–2 từ một lần**, đặt nửa dưới khung; không chiếm chỗ, chữ nhấn là các nhãn ở mục 13.1.
+
+**13.7 Cách tư duy video "dáng gù/face pull"**
+1. Hook nêu hậu quả khách đang gặp (đau cổ vai gáy). 2. 2 quy tắc ngắn (CHƯA ĐỦ, KHÔNG ĂN) bằng chữ đỏ. 3. Tên bài và nhóm cơ mục tiêu. 4. HLV demo, vẽ góc và kính lúp làm rõ lỗi. 5. Chỉnh từng chi tiết (tay, khuỷu, bả vai). 6. Làm lại và chốt bằng "Perfect/Đúng rồi".
