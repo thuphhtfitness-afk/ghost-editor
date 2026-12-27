@@ -306,3 +306,21 @@ Kịch bản chi tiết 3 tập: xem HPF_Kich_ban_quay_Linh.md, Video 6–8.
 - Tập 1: "Giữa 2 bữa ăn này, bạn đoán bữa nào giúp giảm cân tốt hơn?" (POV đoán – so sánh)
 - Tập 2: "Đồng nghiệp bảo em giảm cân sao ăn nhiều thế, chị ấy toàn ăn salad/nhịn" (D13 qua vai)
 - Tập 3: "Em muốn giảm 5 kg trong 2 tuần trước Tết" (D12 tư vấn sofa) – đã duyệt hướng
+
+## L. Ý tưởng tuyến "Lỗi hay gặp → sửa 1 điểm" (27/12, chờ chọn)
+Format: POV/Body Audit. Khách làm như mình hay làm → Coach chỉ 1 lỗi → 1 câu chỉ dẫn → khách làm lại, khác ngay. Nối với việc đời sống. Nói "lỗi hay gặp", không nói "sai/ngu".
+Đã có ở lịch T12 (không lặp lại): goblet squat, lat pulldown ngả giật, hip thrust đau lưng, push-up võng hông, lateral raise nhún vai, Bulgarian split squat, RDL cúi lưng, deadlift tạ xa, kettlebell swing, box squat.
+| # | Hook (khách hỏi/Coach hỏi) | Lỗi hay gặp | 1 câu sửa (quick win) | Nối đời sống | Khung lưu | Comment |
+|---|---|---|---|---|---|---|
+| L1 | "Nhặt tạ dưới sàn lên mà lưng em mỏi?" | Cúi lưng nhặt, tạ xa người | "Tạ sát ống chân, đẩy mông ra sau, đứng lên bằng chân" | Nhặt đồ, bế con, xách đồ đi chợ | 3 bước nhặt đồ đúng | "Bạn hay mỏi lưng khi nhặt gì?" |
+| L2 | "Đạp đùi (leg press) xong lưng dưới khó chịu?" | Hạ quá sâu, mông nhấc khỏi đệm | "Hạ đến khi mông sắp nhấc thì dừng" | Ngồi xổm, lên xuống cầu thang | Độ sâu an toàn + vị trí chân | "Bạn đặt chân cao hay thấp trên bàn đạp?" |
+| L3 | "Glute bridge mà em chỉ mỏi lưng với đùi sau?" | Đẩy bằng lưng, ưỡn sườn; chân quá xa | "Gót gần mông hơn, thở ra, ép sườn xuống rồi mới đẩy" | Đau lưng khi đứng lâu | Vị trí chân + 2 chỉ dẫn | "Bạn mỏi ở đâu khi làm bài này?" |
+| L4 | "Bước lên bục (step-up) sao em toàn bật chân sau?" | Chân sau đẩy hộ, người đổ trước | "Dồn sức vào gót chân trên bục, chân sau chỉ chạm nhẹ" | Leo cầu thang | Chiều cao bục theo trình độ | "Nhà/văn phòng bạn ở tầng mấy?" |
+| L5 | "Đi bộ máy chạy dốc em toàn bám tay vịn?" | Bám tay vịn → giảm tác dụng, lưng gù | "Thả tay, giảm dốc/tốc độ đến khi đi được không bám" | Đi bộ leo dốc, đi du lịch | Mức dốc–tốc độ khởi đầu | "Bạn đang đi dốc bao nhiêu?" |
+| L6 | "Cuộn tạ tay (curl) mà mỏi lưng?" | Vung người, khuỷu chạy ra trước | "Khuỷu dính sườn, hạ chậm 3 giây, tạ nhẹ lại" | Bế con, xách đồ | Mức tạ + nhịp | "Bạn đang cầm tạ mấy kg?" |
+| L7 | "Đẩy tạ qua đầu em hay ưỡn lưng?" | Ưỡn sườn, đẩy tạ ra trước | "Gồng bụng như sắp bị đấm, đẩy tạ thẳng lên cạnh tai" | Cất đồ lên cao, lấy đồ trên tủ | Tư thế đứng + kiểm tra trước (giơ tay qua đầu dựa tường) | "Bạn giơ tay thẳng qua đầu được không?" |
+| L8 | "Plank nghiêng em cứ thấy tụt hông?" | Hông xệ, vai nhún | "Đẩy sàn ra xa, hông nâng thành đường thẳng; khó thì chống gối" | Đứng một chân mặc quần, xách túi 1 bên | 3 bậc khó dần | "Bạn giữ được bao nhiêu giây mỗi bên?" |
+| L9 | "Dead bug em làm mà lưng cứ nhấc lên?" | Duỗi tay chân quá xa, nín thở | "Thở ra khi duỗi, chỉ duỗi xa đến khi lưng còn dính sàn" | Đau lưng khi bế con, xách đồ | Cách thở + phạm vi duỗi | "Lưng bạn nhấc ở lần thứ mấy?" |
+| L10 | "Chống đẩy tường em thấy mỏi cổ?" | Nhún vai, đầu chúi | "Đẩy tường ra xa, vai xa tai, cằm thu" | Đẩy cửa, bê đồ | Bậc thang chống đẩy tường → ghế → gối | "Bạn đang ở bậc nào?" |
+| L11 | "Bật nhảy xong em hay đau gối?" | Tiếp đất thẳng chân, gối đổ vào | "Tiếp đất nhẹ như mèo, gối hơi chùng, hướng ra mũi chân" | Bước xuống bậc cao, chạy theo con | Bài tiếp đất tập trước khi nhảy | "Bạn tiếp đất có kêu 'bụp' không?" |
+| L12 | "Ngồi xuống đứng lên khỏi ghế mà em toàn đổ người?" | Chân quá xa ghế, đứng bằng đà | "Lùi chân về sát ghế, ngực về trước, đẩy sàn đứng lên" | Đứng dậy khỏi ghế, bồn cầu (nối Q1) | 3 chỉ dẫn + bài 5 lần | "Bạn đứng dậy có phải chống tay không?" |

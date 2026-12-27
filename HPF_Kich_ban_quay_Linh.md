@@ -5,8 +5,8 @@
 
 | # | Video | Tuyến | Độ dài | Trạng thái |
 |---|---|---|---|---|
-| 1 | POV 1: Kéo xô ra sau gáy hay về trước ngực? | POV so sánh (cùng bài, khác cách) | 35–45s | Đã chốt |
-| 2 | POV 2: Tạ đơn mở 2 bên hay dây kháng lực? | POV so sánh (cùng vùng, khác dụng cụ) | 35–45s | Đã chốt · cần chọn: đổi động tác hay đăng cách Q2 |
+| 1 | POV 1: Kéo xô ra sau gáy hay về trước ngực? | POV so sánh (cùng bài, khác cách) | 35–45s | Đã quay |
+| 2 | POV 2: Tạ đơn mở 2 bên hay dây kháng lực? | POV so sánh (cùng vùng, khác dụng cụ) | 35–45s | Đã quay · cần chọn: đổi động tác hay đăng cách Q2 |
 | 3 | POV 3: Muốn mông to sao không chỉ tập hip thrust? | POV so sánh | 45–55s | Đã chốt |
 | 4 | Q1: Già rồi mông to trông có buồn cười không? | D13 Giờ nghỉ + bài tự kiểm tra | 40–45s | Đã chốt |
 | 5 | Q2: Gội đầu dưỡng sinh 2 lần/tuần vẫn đau cổ vai gáy → face pull cuối buổi | D13 Giờ nghỉ + hướng dẫn bài | 45–55s | Bản nháp v2, chờ chốt |
