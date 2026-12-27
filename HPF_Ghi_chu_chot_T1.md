@@ -345,3 +345,28 @@ Format: POV/Body Audit. Khách làm như mình hay làm → Coach chỉ 1 lỗi 
 | M15 | Bắp chân | Kiễng chân đứng thẳng gối → đi bộ, leo thang nhiều | Kiễng chân ngồi (gối gập) → đau gót/bàn chân, cần bài nhẹ hơn |
 | M16 | Toàn thân / tim phổi | Đi bộ dốc → đau gối, mới tập, nói chuyện được khi tập | Đạp xe → gối không chịu va đập, tập được lâu |
 Câu chung cho mọi tập: "Không có bài nào tốt nhất. Có bài hợp nhất với cơ thể và lịch của bạn." Ghi chú: cảm giác "vào chỗ nào" khác nhau giữa người → khách tự thử và nói cảm nhận.
+
+## N. Chuỗi "Ngủ, stress và cân nặng" (27/12, chờ chọn) – format D13 qua vai, giờ nghỉ
+Chuyên môn (nói "có nghiên cứu", "thường", không nói "chắc chắn"):
+- Thiếu ngủ: hormone gây đói (ghrelin) tăng, hormone báo no (leptin) giảm → đói hơn. Một số nghiên cứu: người ngủ thiếu ăn thêm khoảng vài trăm kcal hôm sau, chủ yếu đồ ngọt, đồ ăn vặt tối.
+- Thiếu ngủ: não thèm "phần thưởng" (đồ ngọt, béo) mạnh hơn, khó kiềm chế hơn.
+- Thiếu ngủ: cơ thể xử lý đường kém hơn (độ nhạy insulin giảm) ngay sau vài đêm ngủ ít.
+- Thiếu ngủ: mệt → ít đi lại, bỏ tập → đốt ít hơn trong ngày.
+- Thức khuya: thời gian để ăn dài hơn, hay ăn đêm.
+- Stress kéo dài: cortisol cao kéo dài liên quan đến thèm đồ ngọt/béo, tích mỡ vùng bụng; stress làm khó ngủ → vòng lặp stress – mất ngủ – ăn nhiều.
+- Vận động đều giúp ngủ sâu hơn và giảm cảm giác căng thẳng; tránh tập quá nặng sát giờ ngủ.
+Không nói: "mất ngủ gây béo phì", "cortisol làm béo bụng" như kết luận chắc chắn; mất ngủ kéo dài, ngủ ngáy to, ngưng thở khi ngủ → đi khám.
+Tránh trùng với D13 #2 (ngủ mấy tiếng), #3, #22, #35 và cà phê: chuỗi này đi sâu vào CÂN NẶNG.
+
+| # | Hook (Coach hỏi / khách hỏi) | Coach 3 ý | Khung lưu | Comment |
+|---|---|---|---|---|
+| N1 | Khách: "Em ăn ít mà tuần này vẫn lên cân, tuần này em ngủ có 5 tiếng." | ① Ngủ thiếu làm hormone đói tăng, hormone no giảm → ăn thêm mà không để ý. ② Đồ ăn thèm thường là ngọt, vặt buổi tối. ③ Ngủ đủ là một phần của giảm cân, không phải chuyện riêng. | 3 dấu hiệu ngủ thiếu đang làm bạn ăn nhiều: đói cồn cào buổi sáng muộn · thèm ngọt chiều · ăn vặt sau 22h | "Tuần này bạn ngủ trung bình mấy tiếng?" |
+| N2 | Coach: "Tối qua mấy giờ em ngủ? Sau 10 giờ em có ăn gì không?" | ① Thức khuya = thêm giờ để ăn. ② Đêm khuya cơ thể khó cưỡng đồ ngọt hơn. ③ Đặt "giờ đóng bếp" trước ngủ 2–3 tiếng. | "Giờ đóng bếp": trước ngủ 2–3 tiếng · đánh răng sớm · để nước lọc cạnh giường | "Bạn hay ăn đêm món gì?" |
+| N3 | Khách: "Deadline dồn là em ăn liên tục." | ① Căng thẳng kéo dài làm thèm đồ ngọt, béo (có nghiên cứu về cortisol). ② Ăn lúc stress là để dễ chịu, không phải vì đói. ③ Tách 2 loại đói: hỏi "mình đói bụng hay đói vì mệt?" | Câu hỏi 10 giây trước khi ăn: Đói bụng thật? · Đang căng? · Uống nước, đi bộ 5 phút rồi quyết | "Stress bạn hay ăn gì nhất?" |
+| N4 | Khách: "Mệt quá em bỏ tập, mà bỏ tập lại khó ngủ." | ① Vòng lặp: stress → ngủ kém → mệt → bỏ tập → ngủ kém hơn. ② Phá vòng ở chỗ dễ nhất: vận động nhẹ 20 phút. ③ Không cần tập nặng lúc mệt, cần giữ nhịp. | Phiên bản "ngày mệt": đi bộ 20 phút hoặc 3 bài nhẹ × 2 vòng | "Tuần này bạn bỏ mấy buổi tập vì mệt?" |
+| N5 | Coach: "Em hay tập lúc mấy giờ? Tập xong có khó ngủ không?" | ① Tập đều giúp ngủ sâu hơn (có nghiên cứu). ② Tập rất nặng sát giờ ngủ có thể làm khó ngủ ở một số người. ③ Thử tập sớm hơn 1–2 tiếng và tự so. | Giờ tập gợi ý: kết thúc trước giờ ngủ ≥ 2–3 tiếng; tối muộn thì tập nhẹ, giãn | "Bạn tập giờ nào và ngủ có ngon không?" |
+| N6 | Khách: "Cuối tuần em ngủ bù đến trưa mà vẫn mệt." | ① Ngủ bù không bù hết; lệch giờ làm tối Chủ nhật khó ngủ. ② Dậy cùng giờ quan trọng hơn ngủ dài. ③ Ra nắng buổi sáng giúp chỉnh đồng hồ sinh học. | Quy tắc cuối tuần: dậy lệch tối đa 1 tiếng · ra nắng 10 phút buổi sáng · vận động nhẹ | "Cuối tuần bạn dậy lúc mấy giờ?" |
+| N7 | Coach: "Nằm xuống em có nghĩ lại chuyện công việc không?" | ① Đầu óc còn chạy là khó vào giấc. ② Viết ra 3 việc mai làm để "đặt xuống". ③ Thở ra dài hơn hít vào giúp thả lỏng. | Trước ngủ 10 phút: viết 3 việc · tắt màn hình · hít 4 – thở 6 × 5 | "Bạn mất bao lâu để ngủ được?" |
+| N8 | Tự theo dõi (save chính của chuỗi) | Coach: "Đừng đoán, ghi lại 7 ngày rồi nhìn." | Nhật ký 7 ngày: giờ ngủ – giờ dậy · ăn sau 22h? · mức stress 0–10 · có vận động? · cân/vòng eo cuối tuần | "Ghi xong 7 ngày, comment bạn thấy điều gì lặp lại, Coach gợi ý sửa từ đâu." |
+Kết chung: "Ngủ đủ và bớt căng không phải chuyện phụ. Nó là một nửa của việc giữ cân." CTA: lịch tập hợp giờ làm, giờ ngủ → khám body.
+Ai ngủ ngáy to, ngưng thở khi ngủ, mất ngủ kéo dài nhiều tuần, lo âu nặng → gặp bác sĩ.
