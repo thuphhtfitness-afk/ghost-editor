@@ -47,6 +47,9 @@ Nguyên tắc chung:
 ---
 
 ## VIDEO 1 · POV 1: Kéo xô ra sau gáy hay về trước ngực?
+
+> **CÂU CHỐT (key takeaway, chữ cuối video):** "Không phải kéo kiểu nào cũng sai. Đa số nên kéo về ngực trên: vai dễ chịu hơn, lưng làm việc rõ hơn."
+
 **Bối cảnh:** máy kéo xô, cảnh rộng, Hùng và Linh nghỉ giữa hiệp.
 
 | Thời gian | Cảnh | Nội dung | Chữ trên màn hình |
@@ -73,6 +76,9 @@ Gợi ý: 3 hiệp × 10–12 lần, mức tạ còn dư 2 lần.
 ---
 
 ## VIDEO 2 · POV 2: Tạ đơn mở 2 bên hay dây kháng lực?
+
+> **CÂU CHỐT:** "Dây để đánh thức vai trước khi tập, tạ để làm vai khoẻ lên. Cùng một hướng, khác mục đích."
+
 **Bối cảnh:** khu tạ đơn, cảnh rộng, nghỉ giữa hiệp.
 
 | Thời gian | Cảnh | Nội dung | Chữ trên màn hình |
@@ -98,6 +104,9 @@ Chuyển sang tạ khi làm 15 lần dây dễ dàng, không nhún vai.
 ---
 
 ## VIDEO 3 · POV 3: Muốn mông to sao không chỉ tập hip thrust?
+
+> **CÂU CHỐT:** "Mông không chỉ có 1 việc, nên 1 bài là không đủ. Đẩy hông + gập hông + mở sang ngang."
+
 **Bối cảnh:** khu hip thrust, cảnh rộng, nghỉ giữa hiệp.
 
 | Thời gian | Cảnh | Nội dung | Chữ trên màn hình |
@@ -125,6 +134,9 @@ Tăng tạ khi làm hết số lần mà vẫn còn dư 2 lần. 2 buổi/tuần
 ---
 
 ## VIDEO 4 · Q1: "Già rồi mông to trông có buồn cười không?"
+
+> **CÂU CHỐT:** "Tập mông không phải để khoe, mà để 60 tuổi vẫn tự đứng dậy không cần chống tay."
+
 **Bối cảnh:** quay qua vai Linh (thấy mặt Hùng), Linh ngồi ghế nghỉ giữa hiệp. Ghế cao ngang gối để làm bài kiểm tra.
 
 | Thời gian | Cảnh | Nội dung | Chữ trên màn hình |
