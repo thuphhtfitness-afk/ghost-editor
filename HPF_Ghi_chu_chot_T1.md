@@ -324,3 +324,24 @@ Format: POV/Body Audit. Khách làm như mình hay làm → Coach chỉ 1 lỗi 
 | L10 | "Chống đẩy tường em thấy mỏi cổ?" | Nhún vai, đầu chúi | "Đẩy tường ra xa, vai xa tai, cằm thu" | Đẩy cửa, bê đồ | Bậc thang chống đẩy tường → ghế → gối | "Bạn đang ở bậc nào?" |
 | L11 | "Bật nhảy xong em hay đau gối?" | Tiếp đất thẳng chân, gối đổ vào | "Tiếp đất nhẹ như mèo, gối hơi chùng, hướng ra mũi chân" | Bước xuống bậc cao, chạy theo con | Bài tiếp đất tập trước khi nhảy | "Bạn tiếp đất có kêu 'bụp' không?" |
 | L12 | "Ngồi xuống đứng lên khỏi ghế mà em toàn đổ người?" | Chân quá xa ghế, đứng bằng đà | "Lùi chân về sát ghế, ngực về trước, đẩy sàn đứng lên" | Đứng dậy khỏi ghế, bồn cầu (nối Q1) | 3 chỉ dẫn + bài 5 lần | "Bạn đứng dậy có phải chống tay không?" |
+
+## M. Danh sách so sánh 2 bài cùng nhóm cơ + lý do chọn (27/12)
+| # | Vùng | Bài A → chọn khi | Bài B → chọn khi |
+|---|---|---|---|
+| M1 | Mông | Hip thrust → muốn mông làm việc mạnh, ít đụng gối, dễ tăng tạ | RDL → mông + đùi sau làm việc khi bị kéo giãn; tập luôn kỹ năng cúi nhặt đồ đúng |
+| M2 | Mông bên hông | Dây quanh gối bước ngang → mới tập, khởi động, tập ở nhà | Nằm nghiêng nâng chân → đau gối, cần bài nhẹ nhất |
+| M3 | Đùi trước | Squat → nhiều nhóm cơ cùng lúc, giống đứng lên ngồi xuống đời thường | Leg press → mới tập, đau lưng, muốn chân làm việc mà lưng được tựa |
+| M4 | Đùi trước (1 chân) | Lunge bước lùi → đau gối, dễ thăng bằng hơn | Bước lên bục → giống leo cầu thang, chỉnh chiều cao bục theo sức |
+| M5 | Đùi sau | RDL → tập cả mông, lưng giữ thẳng, dùng cho đời sống | Máy gập chân nằm/ngồi (leg curl) → muốn tách riêng đùi sau, hoặc chưa cúi gập được |
+| M6 | Lưng (kéo dọc) | Kéo xô máy (lat pulldown) → chưa kéo xà được, chỉnh mức tạ dễ | Kéo xà có dây hỗ trợ → muốn tiến tới kéo xà, dùng sức cả thân người |
+| M7 | Lưng giữa (kéo ngang) | Kéo cáp ngồi (seated row) → người mới, lưng được đỡ, ít cúi | Row tạ đơn 1 tay → tập từng bên, phát hiện bên yếu, tập ở nhà được |
+| M8 | Vai sau | Face pull → dân văn phòng vai nhô trước, cuối buổi | Mở tạ đơn khi cúi người (reverse fly) → không có máy cáp, tập ở nhà |
+| M9 | Vai giữa | Nâng tạ ngang (lateral raise) tạ đơn → có tạ nhẹ, tập ở nhà | Nâng ngang bằng cáp → cơ làm việc đều cả đường đi, dễ giữ vai không nhún |
+| M10 | Ngực | Chống đẩy → không cần dụng cụ, tập thêm bụng giữ thân | Đẩy tạ đơn trên ghế → mới tập, cổ tay đau, dễ chỉnh mức nặng |
+| M11 | Tay sau | Đè cáp (pushdown) → mới tập, khuỷu ổn định | Chống tay lên ghế (bench dip) → không có máy; tránh nếu đau vai trước |
+| M12 | Tay trước | Cuộn tạ đơn → tập từng tay, xoay cổ tay | Cuộn tạ kiểu búa (hammer curl) → đau cổ tay, cần sức cầm nắm (xách đồ) |
+| M13 | Bụng | Plank / dead bug → đau lưng, cần giữ lưng khi bê đồ | Gập bụng (crunch) → không đau cổ/lưng, muốn thêm bài cho cơ bụng trước |
+| M14 | Bụng bên | Plank nghiêng → giữ thân khi xách đồ 1 bên | Xách tạ 1 tay đi bộ (suitcase carry) → giống xách túi đi chợ, tập luôn sức cầm |
+| M15 | Bắp chân | Kiễng chân đứng thẳng gối → đi bộ, leo thang nhiều | Kiễng chân ngồi (gối gập) → đau gót/bàn chân, cần bài nhẹ hơn |
+| M16 | Toàn thân / tim phổi | Đi bộ dốc → đau gối, mới tập, nói chuyện được khi tập | Đạp xe → gối không chịu va đập, tập được lâu |
+Câu chung cho mọi tập: "Không có bài nào tốt nhất. Có bài hợp nhất với cơ thể và lịch của bạn." Ghi chú: cảm giác "vào chỗ nào" khác nhau giữa người → khách tự thử và nói cảm nhận.
