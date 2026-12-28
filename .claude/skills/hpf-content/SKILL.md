@@ -52,7 +52,7 @@ Bảng lưu: `Mỏi ở | Nhóm cơ hay liên quan | Bài | Liều`. Lý do lưu
 - Câu kết đúng sự thật: "Cùng đau một chỗ, hai người hai bài. Không biết mình thuộc kiểu nào thì cần người nhìn trực tiếp."
 
 ## Series "How HPF Programs"
-Khi làm series này (cùng mục tiêu, khác người, khác giáo án), đọc `sop-how-hpf-programs.md` cạnh file này và theo cấu trúc 6 phần của SOP (45–60s, có CTA) thay cho pattern 4b. Vẫn giữ mục 6 (giọng nói) và mục 9 (bằng chứng, an toàn). Hai hồ sơ so sánh: khách thật có consent, hoặc ghi rõ trên video là hồ sơ minh hoạ.
+Khi làm series này (cùng mục tiêu, khác người, khác giáo án), đọc `sop-how-hpf-programs.md` cạnh file này và theo cấu trúc 6 phần của SOP (45–60s, có CTA) thay cho pattern 4b; làm đúng quy trình (Content Brief → Expert Notes do HLV xác nhận → Script thoại + visual → quay, dựng, duyệt), tự soát bằng checklist mục IV; chủ đề lấy từ content bank mục V, thứ tự ưu tiên mục VI. Chưa có Expert Notes thì ghi rõ phần chuyên môn là đề xuất. Vẫn giữ mục 6 (giọng nói) và mục 9 (bằng chứng, an toàn). Hai hồ sơ so sánh: khách thật có consent, hoặc ghi rõ trên video là hồ sơ minh hoạ.
 
 ## 5. Mỗi video
 1. Hook (gọi đúng người + vấn đề đời sống).
