@@ -51,6 +51,9 @@ Bảng lưu: `Mỏi ở | Nhóm cơ hay liên quan | Bài | Liều`. Lý do lưu
 - Hình giải phẫu tự vẽ hoặc có quyền sử dụng.
 - Câu kết đúng sự thật: "Cùng đau một chỗ, hai người hai bài. Không biết mình thuộc kiểu nào thì cần người nhìn trực tiếp."
 
+## Series "How HPF Programs"
+Khi làm series này (cùng mục tiêu, khác người, khác giáo án), đọc `sop-how-hpf-programs.md` cạnh file này và theo cấu trúc 6 phần của SOP (45–60s, có CTA) thay cho pattern 4b. Vẫn giữ mục 6 (giọng nói) và mục 9 (bằng chứng, an toàn). Hai hồ sơ so sánh: khách thật có consent, hoặc ghi rõ trên video là hồ sơ minh hoạ.
+
 ## 5. Mỗi video
 1. Hook (gọi đúng người + vấn đề đời sống).
 2. "Đầu tiên, bạn cần xác định..."
