@@ -34,6 +34,19 @@ Mỗi vấn đề: **khách thấy gì → nguyên nhân hay gặp → Coach ph�
 - Ghi "hay liên quan", không chẩn đoán.
 - Cho đủ cách làm, không giấu bước. Giá trị HLV = chỗ không tự phân biệt/chỉnh được. Không làm phức tạp giả.
 
+## 4b. Pattern "cho xem cả quy trình" (video chính)
+Logic: người xem thấy đủ quy trình → **tin** (biết Coach sẽ làm gì với mình) → thấy tự làm **khó, tốn thời gian** → cần HLV.
+Cấu trúc 60–80s: (1) tệp + pain → (2) bằng chứng mình làm thật (chỉ khi có số thật) → (3) bản đồ "5 bước, đây là cách mình làm với khách" (chỉ nói khi đúng quy trình HPF) → (4) mỗi bước một bảng chụp lại được → (5) chỉ ra bước phải nhìn người thật → (6) comment từ khoá, phải có tài liệu gửi ngay.
+Chỉ mượn cấu trúc video mẫu, không chép bảng, chữ, thiết kế.
+
+## 4c. Video đau mỏi theo vùng (phần "how" để người xem lưu)
+Trình tự hình: **dáng ngồi/đứng → người xem chỉ chỗ mỏi → hình giải phẫu tô nhóm cơ → bài tập cho từng nhóm → liều + khi nào đi khám.**
+Bảng lưu: `Mỏi ở | Nhóm cơ hay liên quan | Bài | Liều`. Lý do lưu: "lần sau mỏi mở ra, chỉ đúng chỗ, làm đúng bài".
+- Ví dụ cổ vai: gáy sát sọ (dưới chẩm → thu cằm) · cổ bên, góc vai (thang trên, nâng vai → trượt tay trên tường) · giữa bả vai (thang giữa/dưới, trám → face pull) · trước vai (ngực → giãn ở khung cửa).
+- Đau lưng: không quy được cho một cơ, nên chia theo **tình huống đau** (ngồi lâu, đứng lâu, cúi/bế) và nhiều nguyên nhân khác nhau, kèm dấu hiệu phải đi khám.
+- Hình giải phẫu tự vẽ hoặc có quyền sử dụng.
+- Câu kết đúng sự thật: "Cùng đau một chỗ, hai người hai bài. Không biết mình thuộc kiểu nào thì cần người nhìn trực tiếp."
+
 ## 5. Mỗi video
 1. Hook (gọi đúng người + vấn đề đời sống).
 2. "Đầu tiên, bạn cần xác định..."
