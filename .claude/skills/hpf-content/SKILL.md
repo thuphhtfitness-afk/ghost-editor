@@ -40,7 +40,7 @@ Cấu trúc 60–80s: (1) tệp + pain → (2) bằng chứng mình làm thật 
 Chỉ mượn cấu trúc video mẫu, không chép bảng, chữ, thiết kế.
 
 ### Format đã được duyệt (ưu tiên dùng)
-Hook so sánh đời thường ("Sao người ta..., còn bạn...?") → Bản đồ 4 bước → Tìm (4 kiểu) → Sửa (mỗi kiểu một việc) → **Ở HPF** (Coach tự nói: trong ngày theo sát khách ra sao và tập thế nào; ngày bận thì làm gì) → Ghi 7 ngày → Chốt một câu → Takeaway. Đoạn Ở HPF chỉ nói điều HPF thật sự làm; không viết hộ.
+Hook đa dạng (so sánh "người ta – còn bạn" chỉ thỉnh thoảng) → đi từ vấn đề gốc: tệp tuổi → vấn đề → giải thích → giải pháp → Bản đồ 4 bước → Tìm (4 kiểu) → Sửa (mỗi kiểu một việc) → **Ở HPF** (Coach tự nói: trong ngày theo sát khách ra sao và tập thế nào; ngày bận thì làm gì) → Ghi 7 ngày → Chốt một câu → Takeaway. Đoạn Ở HPF chỉ nói điều HPF thật sự làm; không viết hộ.
 Ví dụ: `HPF_Chuoi_Van_De_Goc.md`.
 
 ## 4c. Video đau mỏi theo vùng (phần "how" để người xem lưu)
