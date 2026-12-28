@@ -56,6 +56,9 @@ Bảng lưu: `Mỏi ở | Nhóm cơ hay liên quan | Bài | Liều`. Lý do lưu
 6. Comment có lý do thật (Coach trả lời). Chỉ Save và Comment; không "tag bạn", "gửi mẹ", "duet".
 - Hứa "3 lý do/5 bước" thì thân bài đủ đúng chừng đó.
 
+## 5b. Chốt để Coach không lan man
+Mỗi đề cương kết bằng: **một câu chốt** (nói xong là dừng, không thêm ý) và **takeaway tối đa 3 gạch** hiện trên màn hình, chỉ tóm lại ý đã nói.
+
 ## 6. Giọng nói
 - Như nói với người trước mặt, câu ngắn. Không giọng máy, không giật tít, không đảo ngữ kiểu Anh.
 - Mỗi video 3 hook để chọn: A "Nếu bạn...", B câu hỏi, C nói thẳng/nói ngược (đúng sự thật). Trong tuần xoay kiểu.
