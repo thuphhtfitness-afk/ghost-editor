@@ -39,6 +39,10 @@ Logic: người xem thấy đủ quy trình → **tin** (biết Coach sẽ làm 
 Cấu trúc 60–80s: (1) tệp + pain → (2) bằng chứng mình làm thật (chỉ khi có số thật) → (3) bản đồ "5 bước, đây là cách mình làm với khách" (chỉ nói khi đúng quy trình HPF) → (4) mỗi bước một bảng chụp lại được → (5) chỉ ra bước phải nhìn người thật → (6) comment từ khoá, phải có tài liệu gửi ngay.
 Chỉ mượn cấu trúc video mẫu, không chép bảng, chữ, thiết kế.
 
+### Format đã được duyệt (ưu tiên dùng)
+Hook so sánh đời thường ("Sao người ta..., còn bạn...?") → Bản đồ 4 bước → Tìm (4 kiểu) → Sửa (mỗi kiểu một việc) → **Ở HPF** (Coach tự nói: trong ngày theo sát khách ra sao và tập thế nào; ngày bận thì làm gì) → Ghi 7 ngày → Chốt một câu → Takeaway. Đoạn Ở HPF chỉ nói điều HPF thật sự làm; không viết hộ.
+Ví dụ: `HPF_Chuoi_Van_De_Goc.md`.
+
 ## 4c. Video đau mỏi theo vùng (phần "how" để người xem lưu)
 Trình tự hình: **dáng ngồi/đứng → người xem chỉ chỗ mỏi → hình giải phẫu tô nhóm cơ → bài tập cho từng nhóm → liều + khi nào đi khám.**
 Bảng lưu: `Mỏi ở | Nhóm cơ hay liên quan | Bài | Liều`. Lý do lưu: "lần sau mỏi mở ra, chỉ đúng chỗ, làm đúng bài".
