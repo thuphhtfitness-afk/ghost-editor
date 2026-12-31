@@ -6,23 +6,25 @@ Quay buổi thật rồi cắt. Khách đồng ý bằng văn bản; che phiếu
 
 
 
-## Video 1: Buổi đầu ở HPF làm gì?
+## Video 1: Gặp Linh
 
 **Bước:** Chào hỏi + giới thiệu 2 buổi
 
-**Hook:** Lần đầu tới phòng tập mà chưa biết gì, tụi mình làm gì với bạn?
+**Hook:** Đây là Linh, [tuổi] tuổi, làm [công việc], ngủ [mấy] tiếng, ăn uống [ra sao]. Cùng HPF coi tụi mình xây kế hoạch thế nào để Linh có body đi biển nha.
 
-**Cảnh:** Coach đón Phương, mời nước, ngồi xuống bàn nói chuyện.
+**Cảnh:** Coach đón Linh, mời nước, ngồi xuống bàn nói chuyện.
 
 **Thoại:**
 
-1. Coach: Chị Phương hả? Mời chị ngồi uống miếng nước đã.
+1. Đầu tiên, thẩm định: ngồi xuống nói chuyện và đo.
 
-2. Phương: Em nói trước là em chưa tập bữa nào đó.
+2. Coach: Chị Linh hả? Mời chị ngồi uống miếng nước đã.
 
-3. Coach: Không sao. Mình làm việc hai buổi. Hôm nay mình đo, coi chị cử động ra sao rồi hỏi thêm về sinh hoạt.
+3. Linh: Em nói trước là em chưa tập bữa nào đó.
 
-4. Coach: Buổi sau chị tập thử, coi cơ thể chịu được tới đâu rồi mình mới chỉnh lịch.
+4. Coach: Không sao. Mình làm việc hai buổi. Hôm nay mình đo, coi chị cử động ra sao rồi hỏi thêm về sinh hoạt.
+
+5. Coach: Buổi sau chị tập thử, coi cơ thể chịu được tới đâu rồi mình mới chỉnh lịch.
 
 **Chữ trên màn hình:** Buổi 1: đo và hỏi · Buổi 2: tập thử
 
@@ -38,21 +40,23 @@ Quay buổi thật rồi cắt. Khách đồng ý bằng văn bản; che phiếu
 
 **Bước:** Lấy thông tin (Qualify)
 
-**Hook:** “Em muốn giảm cân.” Rồi mấy ký, trong bao lâu, để làm gì?
+**Hook:** Đây là Linh, [tuổi] tuổi, làm [công việc], ngủ [mấy] tiếng, ăn uống [ra sao]. Cùng HPF coi tụi mình xây kế hoạch thế nào để Linh có body đi biển nha.
 
-**Cảnh:** Coach hỏi, Phương trả lời, Coach ghi phiếu (không quay rõ chữ).
+**Cảnh:** Coach hỏi, Linh trả lời, Coach ghi phiếu (không quay rõ chữ).
 
 **Thoại:**
 
-1. Coach: Chị muốn thay đổi gì nhất? Chỗ nào trên người?
+1. Tiếp theo, hỏi cho rõ mục tiêu và đời sống của Linh.
 
-2. Coach: Có dịp gì không, hay mốc thời gian nào?
+2. Coach: Chị muốn thay đổi gì nhất? Chỗ nào trên người?
 
-3. Coach: Trước giờ chị thử cách nào rồi? Kết quả sao?
+3. Coach: Có dịp gì không, hay mốc thời gian nào?
 
-4. Coach: Một ngày của chị ra sao: làm gì, ngủ mấy tiếng, có đau mỏi chỗ nào?
+4. Coach: Trước giờ chị thử cách nào rồi? Kết quả sao?
 
-5. Coach: Mấy cách cũ chắc là chưa hợp với đời sống của chị thôi.
+5. Coach: Một ngày của chị ra sao: làm gì, ngủ mấy tiếng, có đau mỏi chỗ nào?
+
+6. Coach: Mấy cách cũ chắc là chưa hợp với đời sống của chị thôi.
 
 **Chữ trên màn hình:** Mục tiêu · Cách đã thử · Một ngày của bạn
 
@@ -68,23 +72,25 @@ Quay buổi thật rồi cắt. Khách đồng ý bằng văn bản; che phiếu
 
 **Bước:** Test mobility & length tension, giãn cơ, 6 chuyển động
 
-**Hook:** Ngồi xuống đứng lên thôi mà, bạn chắc mình làm đúng không?
+**Hook:** Đây là Linh, [tuổi] tuổi, làm [công việc], ngủ [mấy] tiếng, ăn uống [ra sao]. Cùng HPF coi tụi mình xây kế hoạch thế nào để Linh có body đi biển nha.
 
-**Cảnh:** Phương làm bài test và chuyển động, Coach chỉ lỗi, giãn đúng chỗ, cho làm lại.
+**Cảnh:** Linh làm bài test và chuyển động, Coach chỉ lỗi, giãn đúng chỗ, cho làm lại.
 
 **Thoại:**
 
-1. Coach: Mình coi độ linh hoạt trước nha. Chị giơ hai tay qua đầu, lưng sát tường.
+1. Bước ba, coi Linh cử động ra sao.
 
-2. Coach: Giờ ngồi xuống đứng lên 5 cái, từ từ thôi.
+2. Coach: Mình coi độ linh hoạt trước nha. Chị giơ hai tay qua đầu, lưng sát tường.
 
-3. Coach chỉ một lỗi rõ nhất (gót nhấc, gối đổ, người chúi...).
+3. Coach: Giờ ngồi xuống đứng lên 5 cái, từ từ thôi.
 
-4. Coach cho giãn đúng chỗ đang kẹt, rồi làm lại.
+4. Coach chỉ một lỗi rõ nhất (gót nhấc, gối đổ, người chúi...).
 
-5. Phương: Ủa, ngồi xuống được sâu hơn rồi nè.  (chỉ giữ nếu khách thấy vậy thật)
+5. Coach cho giãn đúng chỗ đang kẹt, rồi làm lại.
 
-6. Coach đi tiếp các chuyển động cơ bản: [điền đúng 6 bài của HPF].
+6. Linh: Ủa, ngồi xuống được sâu hơn rồi nè.  (chỉ giữ nếu khách thấy vậy thật)
+
+7. Coach đi tiếp các chuyển động cơ bản: [điền đúng 6 bài của HPF].
 
 **Chữ trên màn hình:** Trước · Giãn · Sau
 
@@ -100,19 +106,21 @@ Quay buổi thật rồi cắt. Khách đồng ý bằng văn bản; che phiếu
 
 **Bước:** Phân tích InBody
 
-**Hook:** Cân nặng đứng yên vậy chứ trong người có gì, bạn biết không?
+**Hook:** Đây là Linh, [tuổi] tuổi, làm [công việc], ngủ [mấy] tiếng, ăn uống [ra sao]. Cùng HPF coi tụi mình xây kế hoạch thế nào để Linh có body đi biển nha.
 
-**Cảnh:** Coach và Phương coi tờ kết quả, che thông tin riêng, chỉ vào 3 số.
+**Cảnh:** Coach và Linh coi tờ kết quả, che thông tin riêng, chỉ vào 3 số.
 
 **Thoại:**
 
-1. Coach: Tờ này chị đừng sợ, mình coi ba số thôi.
+1. Bước bốn, đọc tờ InBody.
 
-2. Coach: Cân nặng [số], khối cơ [số], phần trăm mỡ [số].
+2. Coach: Tờ này chị đừng sợ, mình coi ba số thôi.
 
-3. Coach nói số nào nên lo trước, gắn với mục tiêu của Phương.
+3. Coach: Cân nặng [số], khối cơ [số], phần trăm mỡ [số].
 
-4. Coach: Số này là ước tính, đổi theo ăn uống, uống nước, giờ đo. Lần sau mình đo cùng điều kiện.
+4. Coach nói số nào nên lo trước, gắn với mục tiêu của Linh.
+
+5. Coach: Số này là ước tính, đổi theo ăn uống, uống nước, giờ đo. Lần sau mình đo cùng điều kiện.
 
 **Chữ trên màn hình:** Cân · Cơ · Mỡ
 
@@ -128,23 +136,25 @@ Quay buổi thật rồi cắt. Khách đồng ý bằng văn bản; che phiếu
 
 **Bước:** Ăn uống (follow) + FC2: tập thử, trình bày lộ trình
 
-**Hook:** Buổi tập đầu có bị đuối xỉu không?
+**Hook:** Đây là Linh, [tuổi] tuổi, làm [công việc], ngủ [mấy] tiếng, ăn uống [ra sao]. Cùng HPF coi tụi mình xây kế hoạch thế nào để Linh có body đi biển nha.
 
-**Cảnh:** Phương gửi hình bữa ăn, tập thử, Coach hỏi cảm giác sau mỗi hiệp, rồi viết lộ trình.
+**Cảnh:** Linh gửi hình bữa ăn, tập thử, Coach hỏi cảm giác sau mỗi hiệp, rồi viết lộ trình.
 
 **Thoại:**
 
-1. Coach: Mấy bữa nay chị gửi hình đồ ăn rồi, mình sửa một chỗ trước: [điền].
+1. Cuối cùng, tập thử và chốt lộ trình.
 
-2. Coach: Hôm nay tập toàn thân, mỗi bài 2 hiệp, còn dư vài cái thì dừng.
+2. Coach: Mấy bữa nay chị gửi hình đồ ăn rồi, mình sửa một chỗ trước: [điền].
 
-3. Coach: Hiệp rồi chị cảm thấy ở đâu?
+3. Coach: Hôm nay tập toàn thân, mỗi bài 2 hiệp, còn dư vài cái thì dừng.
 
-4. Phương trả lời, Coach chỉnh bài.
+4. Coach: Hiệp rồi chị cảm thấy ở đâu?
 
-5. Coach đưa lộ trình và nói vì sao: hợp mục tiêu, không lặp cách cũ, theo được lâu.
+5. Linh trả lời, Coach chỉnh bài.
 
-6. Coach: Một tuần chị tới được mấy buổi là chắc ăn?
+6. Coach đưa lộ trình và nói vì sao: hợp mục tiêu, không lặp cách cũ, theo được lâu.
+
+7. Coach: Một tuần chị tới được mấy buổi là chắc ăn?
 
 **Chữ trên màn hình:** Tập thử · Cảm giác · Lộ trình
 
@@ -158,11 +168,9 @@ Quay buổi thật rồi cắt. Khách đồng ý bằng văn bản; che phiếu
 
 ## Đổi theo loại khách
 
-Giữ 5 video. Đổi hook video 1 và câu hỏi ở video 2.
+Giữ 5 video và hook cố định. Đổi mục tiêu trong câu hook (đi biển / lên cân / khoẻ hơn) và câu hỏi ở video 2.
 
-### Giảm mỡ (Phương)
-
-**Hook video 1:** Muốn giảm mỡ để đi biển mà chưa tập bữa nào, bắt đầu sao đây?
+### Giảm mỡ (Linh)
 
 **Câu hỏi video 2:**
 
@@ -174,8 +182,6 @@ Giữ 5 video. Đổi hook video 1 và câu hỏi ở video 2.
 
 ### Tăng cân
 
-**Hook video 1:** Ăn hoài không lên ký, tới phòng tập thì làm gì trước?
-
 **Câu hỏi video 2:**
 
 - Chị muốn lên bao nhiêu, trong bao lâu?
@@ -185,8 +191,6 @@ Giữ 5 video. Đổi hook video 1 và câu hỏi ở video 2.
 - Muốn phần nào trên người đầy hơn?
 
 ### Tập cho khoẻ
-
-**Hook video 1:** Không cần giảm hay tăng gì, chỉ muốn khoẻ, thì tập sao?
 
 **Câu hỏi video 2:**
 
