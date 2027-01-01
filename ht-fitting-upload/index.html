@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HT Fitting – Tải ảnh lên Drive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 'Be Vietnam Pro',sans-serif;background:#f4f2ee;color:#151515}
+header{padding:22px 28px;background:#111;color:#fff}header h1{font:28px Anton,sans-serif;margin:0;letter-spacing:.5px}header p{margin:4px 0 0;color:#bbb}
+main{max-width:1040px;margin:0 auto;padding:22px}
+.card{background:#fff;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{font:20px Anton,sans-serif;margin:0 0 4px}.card .sub{color:#666;margin:0 0 14px}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row label{flex:1;min-width:170px;font-weight:500}
+input[type=text],select{width:100%;padding:9px 11px;border:1px solid #ccc;border-radius:8px;font:inherit;margin-top:4px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{flex:1;padding:12px;border:1px solid #ccc;background:#fff;border-radius:10px;font:600 14px 'Be Vietnam Pro';cursor:pointer}
+.tabs button.on{background:#111;color:#fff;border-color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.slot{border:2px dashed #ccc;border-radius:10px;padding:8px;text-align:center;cursor:pointer;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;position:relative;background:#fafafa}
+.slot.has{border-style:solid;border-color:#111}.slot img{max-width:100%;max-height:140px;object-fit:contain;margin:auto}
+.slot b{font-size:12px}.slot small{font-size:11px;color:#777;word-break:break-all}.slot input{display:none}
+.slot .x{position:absolute;top:4px;right:6px;background:none;border:0;font-size:16px;cursor:pointer;display:none}.slot.has .x{display:block}
+.go{margin-top:16px;padding:13px 22px;border:0;border-radius:10px;background:#111;color:#fff;font:600 15px 'Be Vietnam Pro';cursor:pointer}.go:disabled{opacity:.4;cursor:default}
+.log{font-size:13px}.log div{padding:6px 0;border-bottom:1px solid #eee}.ok{color:#137a3a}.err{color:#b3261e}
+.note{background:#fff7e0;border-radius:10px;padding:12px 14px;font-size:13px}.note code{background:#fff;padding:1px 5px;border-radius:4px}
+a{color:#111}
+</style></head><body>
+<header><h1>HT FITTING – TẢI ẢNH LÊN DRIVE</h1><p>Nhân viên tải ảnh theo mã sản phẩm. Trang tự đặt tên file và cất vào đúng thư mục Drive để Claude ghép.</p></header>
+<main>
+<div class="card"><h2>1. Thông tin</h2><p class="sub">Điền mã sản phẩm và màu. Tên file sẽ được đặt tự động theo mã này.</p>
+<div class="row">
+<label>Mã sản phẩm<input type="text" id="ma" placeholder="VD: HTA-BRA01"></label>
+<label>Màu<input type="text" id="mau" placeholder="VD: do, den, kem"></label>
+<label>Loại<select id="loai"><option value="ao">Áo</option><option value="quan">Quần</option><option value="set">Set</option></select></label>
+</div></div>
+
+<div class="card"><h2>2. Chọn loại ảnh</h2>
+<div class="tabs"><button data-t="clo" class="on">Ảnh CLO 3D</button><button data-t="final">Ảnh final đã ghép</button><button data-t="model">Ảnh người mẫu</button></div>
+<p class="sub" id="hint"></p>
+<div class="grid" id="slots"></div>
+<button class="go" id="go" disabled>Tải lên Drive</button>
+</div>
+
+<div class="card"><h2>3. Kết quả</h2><div class="log" id="log"><div>Chưa tải ảnh nào.</div></div></div>
+
+<div class="note"><b>Quy tắc đặt tên (trang tự làm):</b><br>
+CLO: <code>MÃ_MÀU_clo_truoc.png</code>, <code>MÃ_MÀU_clo_sau.png</code> → thư mục <b>2_CLO3D</b><br>
+Final: <code>MÃ_MÀU_final_DÁNG_truoc.png</code> (DÁNG = H, A, X, V) → thư mục <b>3_Final</b><br>
+Người mẫu: <code>nguoimau_DÁNG_truoc.png</code> → thư mục <b>1_NguoiMau</b><br>
+Thư mục gốc: <a href="https://drive.google.com/drive/folders/1tpO3hv-nQWiHOU8TUsXr7CyNGgmw8_rG" target="_blank" rel="noopener">HT Fitting Room trên Drive</a>. Khi tải xong, anh nhắn Claude "ghép mã …".</div>
+</main>
+<script>
+const FOLDER={model:'1nL_1NzOqHdMCqRFBJYA2uEsKOmmPr94K',clo:'129-Xw_4Grg-AmRLbG3gR0hnEbkzRmvep',final:'1w8NqG9YyIBR1j50tNJ7DzoVcaVHGQ6MF'};
+const SH=[['H','Chữ H'],['A','Quả lê'],['X','Đồng hồ cát'],['V','Tam giác ngược']],VW=[['truoc','Mặt trước'],['sau','Mặt sau']];
+const DEF={clo:VW.map(([v,n])=>({k:'clo_'+v,n:'CLO '+n.toLowerCase()})),
+ final:SH.flatMap(([s,sn])=>VW.map(([v,n])=>({k:`final_${s}_${v}`,n:`${sn} · ${n.toLowerCase()}`}))),
+ model:SH.flatMap(([s,sn])=>VW.map(([v,n])=>({k:`${s}_${v}`,n:`${sn} · ${n.toLowerCase()}`})))};
+const HINT={clo:'Tải ảnh xuất từ CLO: mặt trước và mặt sau, cùng góc camera, nền trơn (nên ẩn avatar).',final:'Tải ảnh đã ghép xong cho từng dáng. Dáng nào chưa có thì để trống.',model:'Chỉ dùng khi thay bộ người mẫu croquis. Không cần điền mã và màu.'};
+let T='clo';const files={};
+const $=id=>document.getElementById(id);
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').trim().replace(/[^A-Za-z0-9-]+/g,'-').replace(/^-|-$/g,'');
+function fname(k,ext){if(T==='model')return `nguoimau_${k}.${ext}`;return `${slug($('ma').value).toUpperCase()}_${slug($('mau').value).toLowerCase()}_${k}.${ext}`;}
+function render(){$('hint').textContent=HINT[T];const g=$('slots');g.innerHTML='';
+ DEF[T].forEach(d=>{const f=files[T+d.k];const el=document.createElement('label');el.className='slot'+(f?' has':'');
+  const b=document.createElement('b');b.textContent=d.n;el.appendChild(b);
+  if(f){const im=document.createElement('img');im.src=f.url;el.appendChild(im);const sm=document.createElement('small');sm.textContent=fname(d.k,f.ext);el.appendChild(sm);}
+  else{const sm=document.createElement('small');sm.textContent='Bấm để chọn ảnh';el.appendChild(sm);}
+  const x=document.createElement('button');x.className='x';x.textContent='✕';x.onclick=e=>{e.preventDefault();delete files[T+d.k];render();};el.appendChild(x);
+  const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>{const fl=inp.files[0];if(!fl)return;
+   files[T+d.k]={file:fl,url:URL.createObjectURL(fl),ext:(fl.name.split('.').pop()||'png').toLowerCase(),k:d.k,t:T};render();};
+  el.appendChild(inp);g.appendChild(el);});check();}
+function check(){const has=Object.values(files).some(f=>f.t===T);const need=T==='model'||(slug($('ma').value)&&slug($('mau').value));$('go').disabled=!(has&&need);}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');T=b.dataset.t;render();});
+['ma','mau'].forEach(i=>$(i).oninput=render);
+function b64(file){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(file);});}
+function log(msg,cls){const l=$('log');if(l.dataset.init!=='1'){l.innerHTML='';l.dataset.init='1';}const d=document.createElement('div');if(cls)d.className=cls;d.textContent=msg;l.prepend(d);}
+let mcp=null;claude.use('mcp').then(m=>{mcp=m;if(!m)log('Trang chưa kết nối được Google Drive. Hãy mở trang trên Claude và cho phép Google Drive khi được hỏi.','err');});
+$('go').onclick=async()=>{if(!mcp){log('Chưa kết nối được Google Drive.','err');return;}
+ const list=Object.values(files).filter(f=>f.t===T);$('go').disabled=true;
+ for(const f of list){const name=fname(f.k,f.ext);
+  try{const data=await b64(f.file);
+   const r=await mcp.callTool('Google Drive','create_file',{title:name,parentId:FOLDER[T],base64Content:data,contentMimeType:f.file.type||'image/png',disableConversionToGoogleType:true});
+   const p=r&&r.payload;log('Đã tải: '+name,'ok');delete files[T+f.k];}
+  catch(e){log('Lỗi khi tải '+name+': '+(e&&e.message||e),'err');}}
+ render();};
+render();
+</script></body></html>
