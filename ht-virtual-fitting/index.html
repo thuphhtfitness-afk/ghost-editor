@@ -243,31 +243,67 @@ const HC=['#2a1d17','#6b4a32','#b08a5a'];
 function hair(c,y){
  const col=HC[S.hc||0], cap=`<path d="M${c-16} ${y(12)} Q${c} ${y(-12)} ${c+16} ${y(12)} Q${c+10} ${y(0)} ${c} ${y(2)} Q${c-10} ${y(0)} ${c-16} ${y(12)}Z" fill="${col}"/>`;
  if(S.model==='pony') return cap+`<path d="M${c+8} ${y(-4)} Q${c+30} ${y(10)} ${c+20} ${y(58)} Q${c+14} ${y(30)} ${c+6} ${y(4)}Z" fill="${col}"/>`;
- if(S.model==='long') return `<path d="M${c-17} ${y(10)} Q${c-24} ${y(50)} ${c-22} ${y(70)} L${c-12} ${y(64)} L${c-14} ${y(20)}Z M${c+17} ${y(10)} Q${c+24} ${y(50)} ${c+22} ${y(70)} L${c+12} ${y(64)} L${c+14} ${y(20)}Z" fill="${col}"/>`+cap;
+ if(S.model==='long') return cap;
  if(S.model==='short') return `<path d="M${c-17} ${y(16)} Q${c-19} ${y(-10)} ${c} ${y(-8)} Q${c+19} ${y(-10)} ${c+17} ${y(16)} Q${c+18} ${y(30)} ${c+14} ${y(32)} L${c+12} ${y(8)} Q${c} ${y(2)} ${c-12} ${y(8)} L${c-14} ${y(32)} Q${c-18} ${y(30)} ${c-17} ${y(16)}Z" fill="${col}"/>`;
  return cap+`<circle cx="${c}" cy="${y(-8)}" r="8" fill="${col}"/>`;
 }
-function draw(){
- const d=dims(), sk=SKIN[S.skin].c, c=150, back=S.view==='back';
- const y=v=>40+v*d.sc*0.92, ln='rgba(40,25,20,.35)';
- const th=d.th/2, fx=(th+7)/2;
- const g=[S.top,S.bottom].map(id=>{const pr=P.find(x=>x.id===id);const col=COL[pr.cols[S.col[id]]].c;
-  let det='';
-  if(pr.k==='bottom'){const wa=d.wa/2+1.5;det=`<path d="M${c-wa} ${y(150)+5} L${c+wa} ${y(150)+5}" stroke="${ln}" stroke-width=".8" fill="none"/>`+(back?`<path d="M${c-wa+2} ${y(150)+4} L${c} ${y(182)} L${c+wa-2} ${y(150)+4}" stroke="${ln}" stroke-width=".9" fill="none"/><path d="M${c-d.hi/2+6} ${y(212)} Q${c-14} ${y(228)} ${c-3} ${y(222)} M${c+d.hi/2-6} ${y(212)} Q${c+14} ${y(228)} ${c+3} ${y(222)}" stroke="${ln}" stroke-width=".7" fill="none"/>`:'');}
-  if(id==='bra'&&back)det=`<path d="M${c-6} ${y(60)} L${c-3} ${y(104)} L${c+3} ${y(104)} L${c+6} ${y(60)}" fill="${sk}" opacity=".0"/><path d="M${c-d.sh/2+8} ${y(54)} L${c-3} ${y(98)} M${c+d.sh/2-8} ${y(54)} L${c+3} ${y(98)}" stroke="${ln}" stroke-width=".8" fill="none"/>`;
-  return `<path d="${garment(id,d)}" fill="${col}"/><path d="${garment(id,d)}" fill="url(#gs)"/><path d="${garment(id,d)}" fill="none" stroke="${ln}" stroke-width=".8"/>${det}`});
- const shoe=x=>`<path d="M${x-9} ${y(428)} Q${x-11} ${y(440)} ${x-8} ${y(446)} L${x+9} ${y(446)} Q${x+12} ${y(440)} ${x+8} ${y(428)}Z" fill="#fafafa" stroke="#bdbdbd" stroke-width=".8"/><path d="M${x-8} ${y(444)} L${x+9} ${y(444)}" stroke="#d6d6d6" stroke-width="1.6"/>`;
- $('body').innerHTML=`<defs>
- <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(0,0,0,.18)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient>
- <linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity=".06"/><stop offset=".65" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>
- <ellipse cx="150" cy="${y(446)+4}" rx="58" ry="7" fill="url(#sh)"/>
- <path d="${bodyPath(d)}" fill="${sk}"/><path d="${bodyPath(d)}" fill="url(#gs)"/><path d="${bodyPath(d)}" fill="none" stroke="${ln}" stroke-width=".8"/>
- <path d="M${c-6} ${y(26)} L${c-7} ${y(44)} Q${c} ${y(48)} ${c+7} ${y(44)} L${c+6} ${y(26)}Z" fill="${sk}"/>
- <ellipse cx="${c}" cy="${y(14)}" rx="14" ry="18" fill="${sk}" stroke="${ln}" stroke-width=".8"/>
- ${back?`<ellipse cx="${c}" cy="${y(12)}" rx="15" ry="19" fill="${HC[S.hc||0]}"/>`+hair(c,y):hair(c,y)}
- ${g.join('')}
- ${shoe(c-fx)}${shoe(c+fx)}`;
+/* ---------- người mẫu minh hoạ (vẽ mới cho HT) ---------- */
+function geo(d){
+ const c=150,y=v=>40+v*d.sc*0.92;
+ return {c,y,sh:d.sh/2,bu:d.bu/2,wa:d.wa/2,hi:d.hi/2,th:d.th/2};
 }
+function torsoP(G,e=0){const {c,y}=G,sh=G.sh+e,bu=G.bu+e,wa=G.wa+e,hi=G.hi+e;
+ return `M${c-6} ${y(40)} Q${c-sh+8} ${y(44)} ${c-sh} ${y(54)} Q${c-sh-3} ${y(62)} ${c-sh+4} ${y(80)} Q${c-bu} ${y(96)} ${c-bu+1} ${y(112)} Q${c-wa-2} ${y(140)} ${c-wa} ${y(162)} Q${c-wa-1} ${y(186)} ${c-hi} ${y(214)} L${c-3} ${y(240)} L${c+3} ${y(240)} L${c+hi} ${y(214)} Q${c+wa+1} ${y(186)} ${c+wa} ${y(162)} Q${c+wa+2} ${y(140)} ${c+bu-1} ${y(112)} Q${c+bu} ${y(96)} ${c+sh-4} ${y(80)} Q${c+sh+3} ${y(62)} ${c+sh} ${y(54)} Q${c+sh-8} ${y(44)} ${c+6} ${y(40)}Z`;}
+function legP(G,s,e=0,end=430,flare=0){const {c,y}=G,hi=G.hi+e,th=G.th;
+ const k=c+s*(th*0.55+4), a=c+s*11, kw=8+e+th*0.08, aw=4.5+e;
+ const ey=end, ex=ey>400?a:(k+(c+s*(hi*0.55))) /2, ew=ey>400?aw+flare:(th*0.5+e);
+ const p=[[c+s*hi,y(214)],[c+s*(hi+1),y(262)],[k+s*kw,y(330)],[a+s*(9+e),y(380)],[ex+s*ew,y(ey)],[ex-s*(ew*0.9),y(ey)],[a-s*(6+e),y(380)],[k-s*(kw-2),y(335)],[c+s*(3-e*0.3),y(268)],[c+s*3,y(240)]];
+ if(ey<300) return `M${p[0][0]} ${p[0][1]} Q${c+s*(hi+1)} ${y(236)} ${c+s*(hi-1)} ${y(ey)} L${c+s*(2)} ${y(ey)} L${c+s*2} ${y(240)}Z`;
+ return `M${p[0][0]} ${p[0][1]} Q${p[1][0]} ${p[1][1]} ${p[2][0]} ${p[2][1]} Q${p[3][0]} ${p[3][1]} ${p[4][0]} ${p[4][1]} L${p[5][0]} ${p[5][1]} Q${p[6][0]} ${p[6][1]} ${p[7][0]} ${p[7][1]} Q${p[8][0]} ${p[8][1]} ${p[9][0]} ${p[9][1]}Z`;}
+function armP(G,s){const {c,y}=G,x=c+s*G.sh;
+ return `M${x} ${y(54)} Q${x+s*7} ${y(66)} ${x+s*8} ${y(100)} L${x+s*10} ${y(152)} Q${x+s*10} ${y(190)} ${x+s*9} ${y(224)} Q${x+s*11} ${y(236)} ${x+s*8} ${y(252)} Q${x+s*3} ${y(256)} ${x+s*2} ${y(244)} L${x+s*2} ${y(224)} Q${x+s*0} ${y(190)} ${x+s*1} ${y(152)} L${x-s*3} ${y(84)}Z`;}
+function onBody(id,G){
+ const top={bra:[84,118],tank:[50,206],long:[42,146]};
+ if(id==='bra'){const {c,y}=G,b=G.bu+1.5;return `M${c-b+2} ${y(86)} Q${c-G.sh+10} ${y(62)} ${c-G.sh+9} ${y(56)} L${c-12} ${y(84)} Q${c} ${y(94)} ${c+12} ${y(84)} L${c+G.sh-9} ${y(56)} Q${c+G.sh-10} ${y(62)} ${c+b-2} ${y(86)} Q${c+b+1} ${y(104)} ${c+b-1} ${y(122)} L${c-b+1} ${y(122)} Q${c-b-1} ${y(104)} ${c-b+2} ${y(86)}Z`;}
+ if(id==='tank'){const {c,y}=G;return `M${c-G.sh+10} ${y(50)} L${c-15} ${y(70)} Q${c} ${y(84)} ${c+15} ${y(70)} L${c+G.sh-10} ${y(50)} Q${c+G.sh-2} ${y(64)} ${c+G.sh-4} ${y(80)} Q${c+G.bu+1.5} ${y(96)} ${c+G.bu+2} ${y(112)} Q${c+G.wa} ${y(140)} ${c+G.wa+1.5} ${y(162)} Q${c+G.wa+1} ${y(184)} ${c+G.hi-3} ${y(204)} L${c-G.hi+3} ${y(204)} Q${c-G.wa-1} ${y(184)} ${c-G.wa-1.5} ${y(162)} Q${c-G.wa} ${y(140)} ${c-G.bu-2} ${y(112)} Q${c-G.bu-1.5} ${y(96)} ${c-G.sh+4} ${y(80)} Q${c-G.sh+2} ${y(64)} ${c-G.sh+10} ${y(50)}Z`;}
+ if(id==='long'){const {c,y}=G;const clip=`M${c-6} ${y(40)} Q${c-G.sh+8} ${y(44)} ${c-G.sh-1} ${y(54)} Q${c-G.sh-4} ${y(62)} ${c-G.bu-2} ${y(100)} Q${c-G.wa-3} ${y(130)} ${c-G.wa-2} ${y(146)} L${c+G.wa+2} ${y(146)} Q${c+G.wa+3} ${y(130)} ${c+G.bu+2} ${y(100)} Q${c+G.sh+4} ${y(62)} ${c+G.sh+1} ${y(54)} Q${c+G.sh-8} ${y(44)} ${c+6} ${y(40)} Q${c} ${y(48)} ${c-6} ${y(40)}Z`;
+  const sl=s=>{const x=c+s*G.sh;return `M${x} ${y(53)} Q${x+s*9} ${y(66)} ${x+s*10} ${y(100)} L${x+s*12} ${y(152)} Q${x+s*12} ${y(190)} ${x+s*11} ${y(222)} L${x+s*0} ${y(222)} Q${x-s*2} ${y(190)} ${x-s*1} ${y(152)} L${x-s*4} ${y(84)}Z`};return clip+sl(-1)+sl(1);}
+ const e=1.6, end=id==='short'?258:id==='flare'?432:424, fl=id==='flare'?14:0;
+ const {c,y}=G, band=`M${c-G.wa-e} ${y(150)} L${c+G.wa+e} ${y(150)} Q${c+G.wa+e} ${y(186)} ${c+G.hi+e} ${y(214)} L${c+3} ${y(240)} L${c-3} ${y(240)} L${c-G.hi-e} ${y(214)} Q${c-G.wa-e} ${y(186)} ${c-G.wa-e} ${y(150)}Z`;
+ return band+legP(G,-1,e,end,fl)+legP(G,1,e,end,fl);
+}
+function draw(){
+ const d=dims(), sk=SKIN[S.skin].c, back=S.view==='back', G=geo(d), {c,y}=G, ln='rgba(70,40,30,.45)';
+ const skinP=[torsoP(G),legP(G,-1),legP(G,1),armP(G,-1),armP(G,1)].join(' ');
+ const foot=s=>{const a=c+s*11;return back?`<path d="M${a-5} ${y(428)} Q${a-6} ${y(440)} ${a} ${y(442)} Q${a+6} ${y(440)} ${a+5} ${y(428)}Z" fill="${sk}" stroke="${ln}" stroke-width=".6"/>`:`<path d="M${a-4.5} ${y(426)} Q${a-6} ${y(440)} ${a-2} ${y(446)} Q${a+s*2} ${y(448)} ${a+4} ${y(444)} Q${a+6} ${y(436)} ${a+4.5} ${y(426)}Z" fill="${sk}" stroke="${ln}" stroke-width=".6"/>`};
+ const wear=[S.top,S.bottom].map(id=>{const pr=P.find(x=>x.id===id),col=COL[pr.cols[S.col[id]]].c,p=onBody(id,G);
+  let det='';
+  if(pr.k==='bottom'){det=`<path d="M${c-G.wa-1.6} ${y(150)+6} Q${c} ${y(153)+6} ${c+G.wa+1.6} ${y(150)+6}" stroke="rgba(255,255,255,.18)" stroke-width="1" fill="none"/>`+(back?`<path d="M${c-G.wa+2} ${y(152)} L${c} ${y(184)} L${c+G.wa-2} ${y(152)}" stroke="rgba(255,255,255,.22)" stroke-width="1" fill="none"/><path d="M${c-G.hi+5} ${y(214)} Q${c-14} ${y(232)} ${c-3} ${y(226)} M${c+G.hi-5} ${y(214)} Q${c+14} ${y(232)} ${c+3} ${y(226)}" stroke="rgba(0,0,0,.25)" stroke-width=".8" fill="none"/>`:'');}
+  if(id==='bra'&&back)det=`<path d="M${c-G.sh+9} ${y(56)} L${c-4} ${y(100)} L${c+4} ${y(100)} L${c+G.sh-9} ${y(56)}" stroke="rgba(255,255,255,.2)" stroke-width="1" fill="none"/>`;
+  return `<path d="${p}" fill="${col}"/><path d="${p}" fill="url(#cl)"/>${pr.k==='bottom'?'':`<path d="${p}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".6"/>`}${det}`});
+ const face=back?'':`<path d="M${c-8} ${y(10)} Q${c-5} ${y(8.5)} ${c-2.5} ${y(10)} M${c+2.5} ${y(10)} Q${c+5} ${y(8.5)} ${c+8} ${y(10)}" stroke="#3a2a22" stroke-width=".9" fill="none"/>
+  <ellipse cx="${c-5}" cy="${y(13.5)}" rx="2.6" ry="1.3" fill="#2c1f19"/><ellipse cx="${c+5}" cy="${y(13.5)}" rx="2.6" ry="1.3" fill="#2c1f19"/>
+  <path d="M${c-1} ${y(15)} Q${c-2} ${y(20)} ${c} ${y(21)}" stroke="${ln}" stroke-width=".7" fill="none"/>
+  <path d="M${c-4} ${y(25)} Q${c} ${y(23.6)} ${c+4} ${y(25)} Q${c} ${y(27.4)} ${c-4} ${y(25)}Z" fill="#b5655d"/>`;
+ $('body').innerHTML=`<defs>
+ <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(0,0,0,.2)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient>
+ <linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#5a2e1e" stop-opacity=".28"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity=".02"/><stop offset=".7" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#5a2e1e" stop-opacity=".3"/></linearGradient>
+ <linearGradient id="cl" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset=".65" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>
+ <ellipse cx="150" cy="${y(446)+4}" rx="52" ry="6" fill="url(#sh)"/>
+ ${back?'':hairBack(G)}
+ <path d="M${c-5.5} ${y(24)} L${c-6} ${y(44)} Q${c} ${y(48)} ${c+6} ${y(44)} L${c+5.5} ${y(24)}Z" fill="${sk}"/><path d="M${c-5.5} ${y(24)} L${c-6} ${y(44)} Q${c} ${y(48)} ${c+6} ${y(44)} L${c+5.5} ${y(24)}Z" fill="url(#gs)"/>
+ <path d="${skinP}" fill="${sk}"/><path d="${skinP}" fill="url(#gs)"/>
+ ${[torsoP(G),legP(G,-1),legP(G,1),armP(G,-1),armP(G,1)].map(p=>`<path d="${p}" fill="none" stroke="${ln}" stroke-width=".7"/>`).join('')}
+ ${back?'':`<path d="M${c-G.sh+6} ${y(50)} Q${c-10} ${y(52)} ${c-3} ${y(49)} M${c+G.sh-6} ${y(50)} Q${c+10} ${y(52)} ${c+3} ${y(49)}" stroke="${ln}" stroke-width=".6" fill="none"/><path d="M${c} ${y(150)} L${c} ${y(170)}" stroke="${ln}" stroke-width=".5"/><circle cx="${c}" cy="${y(176)}" r=".9" fill="${ln}"/>`}
+ <path d="M${c-G.bu+1} ${y(86)} Q${c} ${y(82)} ${c+G.bu-1} ${y(86)} L${c+G.bu} ${y(108)} Q${c} ${y(112)} ${c-G.bu} ${y(108)}Z" fill="#1c1c1c"/>
+ <path d="M${c-G.wa-.5} ${y(196)} Q${c} ${y(199)} ${c+G.wa+.5} ${y(196)} L${c+G.hi+.5} ${y(214)} L${c+G.hi-3} ${y(246)} Q${c+6} ${y(244)} ${c} ${y(244)} Q${c-6} ${y(244)} ${c-G.hi+3} ${y(246)} L${c-G.hi-.5} ${y(214)}Z" fill="#1c1c1c"/>
+ ${foot(-1)}${foot(1)}
+ <ellipse cx="${c}" cy="${y(14)}" rx="12.5" ry="16" fill="${sk}"/><ellipse cx="${c}" cy="${y(14)}" rx="12.5" ry="16" fill="url(#gs)"/><ellipse cx="${c}" cy="${y(14)}" rx="12.5" ry="16" fill="none" stroke="${ln}" stroke-width=".6"/>
+ ${face}
+ ${back?`<ellipse cx="${c}" cy="${y(12)}" rx="13.6" ry="17.5" fill="${HC[S.hc||0]}"/>`:''}${hair(c,y)}
+ ${wear.join('')}`;
+}
+function hairBack(G){const {c,y}=G,col=HC[S.hc||0];return S.model==='long'?`<path d="M${c-14} ${y(6)} Q${c-19} ${y(40)} ${c-17} ${y(76)} L${c+17} ${y(76)} Q${c+19} ${y(40)} ${c+14} ${y(6)}Z" fill="${col}"/>`:'';}
 /* ---------- size ---------- */
 /* áo: theo vòng ngực và eo; quần: chọn size nhỏ nhất mà eo và mông không chật quá 2 cm */
 function recSize(kind){
