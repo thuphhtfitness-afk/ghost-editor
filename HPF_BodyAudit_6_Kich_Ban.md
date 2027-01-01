@@ -14,7 +14,7 @@ Dài 60–75 giây. Set, rep là gợi ý, Coach chỉnh theo từng khách và 
 | 32–42s | Bài 1 | Cat-Cow · 2×10 · Coach: “Chậm thôi, em cảm từng đốt lưng.” | Coach chỉnh trên người |
 | 42–52s | Bài 2 | Dead Bug · 2×8 mỗi bên · Coach: “Lưng em đang nhấc, thở ra rồi duỗi ngắn lại.” | Cận chỗ chỉnh |
 | 52–62s | Bài 3 | Glute Bridge · 3×12 · Coach: “Đừng ưỡn lưng, dừng khi thân thẳng.” | Trước và sau khi chỉnh |
-| 62–68s | Đính chính | Bụng nhô có nhiều lý do, có cả mỡ và sức khoẻ, không phải cứ do lưng võng. | Coach nói cạnh khách |
+| 62–68s | Đính chính | Bụng nhô có nhiều lý do, có cả mỡ. Mấy bài này giúp mình kiểm soát thân người tốt hơn, không hứa đổi dáng lưng hay làm phẳng bụng. | Coach nói cạnh khách |
 | 68–72s | Lời mời + bảng lưu | Nhắn HPF để được xem tư thế. Bảng: Cat-Cow → Dead Bug → Glute Bridge | Bảng 3 bài kèm set, rep |
 
 ## 2. Cổ rướn, vai cuộn
@@ -29,7 +29,7 @@ Dài 60–75 giây. Set, rep là gợi ý, Coach chỉnh theo từng khách và 
 | 32–42s | Bài 1 | Chin Tuck · 2×8 · Coach: “Thu cằm nhẹ, đừng cúi đầu.” | Coach chỉnh trên người |
 | 42–52s | Bài 2 | Wall Slide · 2×8 · Coach: “Vai xa tai, tay tới đâu lưng còn giữ thì dừng.” | Cận chỗ chỉnh |
 | 52–62s | Bài 3 | Face Pull · 3×12 · Coach: “Kéo bằng khuỷu, đừng nhún vai.” | Trước và sau khi chỉnh |
-| 62–68s | Đính chính | Không có tư thế ngồi nào giữ cả ngày là đúng, cứ 30–60 phút đứng dậy. | Coach nói cạnh khách |
+| 62–68s | Đính chính | Tập có thể giúp đầu bớt rướn một phần, cần kiên trì vài tuần. Ngồi lâu thì 30–60 phút đứng dậy một lần. | Coach nói cạnh khách |
 | 68–72s | Lời mời + bảng lưu | Nhắn HPF để được xem cách mình ngồi và kéo. Bảng: Chin Tuck → Wall Slide → Face Pull | Bảng 3 bài kèm set, rep |
 
 ## 3. Ngồi cả ngày, đứng dậy mỏi lưng
@@ -44,7 +44,7 @@ Dài 60–75 giây. Set, rep là gợi ý, Coach chỉnh theo từng khách và 
 | 32–42s | Bài 1 | Glute Bridge · 2×12 · Coach: “Đẩy qua gót, siết mông.” | Coach chỉnh trên người |
 | 42–52s | Bài 2 | Bird Dog · 2×8 mỗi bên · Coach: “Đặt chai nước trên lưng, đừng để đổ.” | Cận chỗ chỉnh |
 | 52–62s | Bài 3 | Dowel Hip Hinge · 3×10 · Coach: “Mông ra sau, ba điểm vẫn chạm gậy.” | Trước và sau khi chỉnh |
-| 62–68s | Đính chính | Đau lan xuống chân, tê, yếu chân thì đi khám trước khi tập. | Coach nói cạnh khách |
+| 62–68s | Đính chính | Không có bài nào là duy nhất, quan trọng là tập được đều. Đau lan xuống chân, tê, yếu chân thì đi khám trước. | Coach nói cạnh khách |
 | 68–72s | Lời mời + bảng lưu | Comment lúc nào bạn mỏi nhất. Bảng: Glute Bridge → Bird Dog → Dowel Hip Hinge | Bảng 3 bài kèm set, rep |
 
 ## 4. Leo cầu thang là đuối
@@ -74,7 +74,7 @@ Dài 60–75 giây. Set, rep là gợi ý, Coach chỉnh theo từng khách và 
 | 32–42s | Bài 1 | Side-Lying Hip Abduction · 2×12 · Coach: “Nâng chân vừa thôi, hông không ngửa.” | Coach chỉnh trên người |
 | 42–52s | Bài 2 | Box Squat có dây ở gối · 2×10 · Coach: “Đẩy gối ra theo mũi chân.” | Cận chỗ chỉnh |
 | 52–62s | Bài 3 | Goblet Squat · 3×8 · Coach: “Xuống tới đâu gối còn giữ được thì dừng.” | Trước và sau khi chỉnh |
-| 62–68s | Đính chính | Gối hơi vào một chút chưa chắc là nguy hiểm; đau, sưng thì đi khám. | Coach nói cạnh khách |
+| 62–68s | Đính chính | Gối hơi vào một chút chưa chắc là nguy hiểm, và nguyên nhân mỗi người mỗi khác. Đau, sưng thì đi khám. | Coach nói cạnh khách |
 | 68–72s | Lời mời + bảng lưu | Quay squat của bạn rồi nhắn HPF. Bảng: Side-Lying Hip Abduction → Box Squat có dây ở gối → Goblet Squat | Bảng 3 bài kèm set, rep |
 
 ## 6. Giơ tay qua đầu bị vướng
