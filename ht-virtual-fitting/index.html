@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HT Fitting Room – bản nháp</title>
-<meta name="claude:search" content="Bản nháp giao diện phòng thử đồ ảo cho web đồ tập HT Apparel. Người xem chọn dáng người, kéo thanh số đo để thấy hình dáng thay đổi, nhận gợi ý size, chọn màu da để nhận gợi ý màu, rồi bấm sản phẩm để mặc thử lên người mẫu. Kèm danh sách dữ liệu cần chuẩn bị. Giống tính năng virtual try-on của các web thời trang.">
+<meta name="claude:search" content="Bản nháp giao diện phòng thử đồ ảo cho web đồ tập HT Apparel. Người xem chọn dáng người, kéo thanh số đo để thấy hình dáng thay đổi, nhận gợi ý size, chọn màu da để nhận gợi ý màu, rồi bấm sản phẩm để mặc thử lên người mẫu, đổi kiểu tóc người mẫu và thanh toán cả set. Kèm danh sách dữ liệu cần chuẩn bị. Giống tính năng virtual try-on của các web thời trang.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -69,8 +69,11 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
 .skin{display:flex;gap:8px;flex-wrap:wrap}
 .skin button{width:36px;height:36px;border-radius:50%;border:2px solid var(--card);outline:1px solid var(--line);cursor:pointer}
 .skin button.on{outline:2px solid var(--ink)}
+.models{display:flex;gap:6px;flex-wrap:wrap}.models button{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:13px 'Be Vietnam Pro',sans-serif;cursor:pointer}.models button.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}.models .hc{width:28px;min-height:28px;padding:0;align-self:center}.models .hc.on{outline:2px solid var(--ink);outline-offset:2px;background:var(--x)}
+.set{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}.set .it{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:3px 0}.set .tot{display:flex;justify-content:space-between;font-weight:700;margin-top:6px}.cta2{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:9}.dlg[hidden]{display:none}.dlg>div{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;max-width:420px;width:100%}.dlg h3{font-size:26px}
 .result{margin-top:14px;background:var(--bg);border-radius:14px;padding:12px}
-.result .big{font:44px/1 Anton,sans-serif}
+.result .big{font:30px/1.1 Anton,sans-serif;text-transform:uppercase}
 .result p{margin:4px 0 0;font-size:14px;color:var(--mute)}
 .fitbar{display:grid;grid-template-columns:62px minmax(0,1fr) 54px;gap:8px;align-items:center;font-size:13px;margin-top:6px}
 .fitbar i{display:block;height:8px;border-radius:4px;background:var(--line);position:relative}
@@ -135,6 +138,8 @@ section.data h2{font-size:clamp(30px,4vw,44px)}
 <div class="shapes" id="shapes"></div>
 <h4>Kéo số đo</h4>
 <div id="sliders"></div>
+<h4>Người mẫu</h4>
+<div class="models" id="models"></div>
 <h4>Màu da</h4>
 <div class="skin" id="skin"></div>
 <div class="result" id="res"></div>
@@ -142,6 +147,9 @@ section.data h2{font-size:clamp(30px,4vw,44px)}
 </div>
 </div>
 
+<div class="dlg" id="dlg" hidden><div><h3 id="dlgT">Đã thêm vào giỏ</h3><div id="dlgList" style="margin:10px 0"></div>
+<p class="note">Bản thật: nút này thêm đúng màu và size của từng món vào giỏ Haravan, rồi chuyển khách sang trang thanh toán.</p>
+<button class="cta" id="dlgX">Đóng</button></div></div>
 <section class="data">
 <div class="wrap">
 <h2>Cần những dữ liệu gì để làm bản thật</h2>
@@ -202,7 +210,7 @@ const P=[
  {id:'flare',k:'bottom',n:'Quần Kira Flare',p:389000,o:449000,cols:[0,3,2,7]},
  {id:'short',k:'bottom',n:'Quần đùi biker',p:229000,o:0,cols:[0,1,4,6]}];
 const SIZE=[['XS',78,62,84],['S',83,66,89],['M',88,71,94],['L',94,77,100],['XL',100,84,106]];
-const S={shape:'H',cao:160,nang:52,b:86,w:68,h:92,skin:2,tab:'full',top:'bra',bottom:'legging',sel:'bra',col:{bra:0,tank:0,long:0,legging:0,flare:0,short:0},size:null};
+const S={model:'bun',hc:0,shape:'H',cao:160,nang:52,b:86,w:68,h:92,skin:2,tab:'full',top:'bra',bottom:'legging',sel:'bra',col:{bra:0,tank:0,long:0,legging:0,flare:0,short:0},size:null};
 const f=n=>n.toLocaleString('vi-VN')+'₫';
 
 /* ---------- silhouette ---------- */
@@ -229,6 +237,15 @@ function garment(id,d){
  const kx=id==='short'?th-2:th-10;
  return `M${c-wa} ${top} L${c+wa} ${top} Q${c+hi+2} ${y(195)} ${c+hi} ${y(215)} Q${c+th+4} ${y(300)} ${c+kx+lo} ${leg} L${c+3-lo*0.2} ${leg} L${c+4} ${y(247)} L${c-4} ${y(247)} L${c-3+lo*0.2} ${leg} L${c-kx-lo} ${leg} Q${c-th-4} ${y(300)} ${c-hi} ${y(215)} Q${c-hi-2} ${y(195)} ${c-wa} ${top}Z`;
 }
+const MODELS=[{id:'bun',n:'Tóc búi'},{id:'pony',n:'Tóc đuôi ngựa'},{id:'long',n:'Tóc xoã dài'},{id:'short',n:'Tóc ngắn'}];
+const HC=['#2a1d17','#6b4a32','#b08a5a'];
+function hair(c,y){
+ const col=HC[S.hc||0], cap=`<path d="M${c-16} ${y(12)} Q${c} ${y(-12)} ${c+16} ${y(12)} Q${c+10} ${y(0)} ${c} ${y(2)} Q${c-10} ${y(0)} ${c-16} ${y(12)}Z" fill="${col}"/>`;
+ if(S.model==='pony') return cap+`<path d="M${c+8} ${y(-4)} Q${c+30} ${y(10)} ${c+20} ${y(58)} Q${c+14} ${y(30)} ${c+6} ${y(4)}Z" fill="${col}"/>`;
+ if(S.model==='long') return `<path d="M${c-17} ${y(10)} Q${c-24} ${y(50)} ${c-22} ${y(70)} L${c-12} ${y(64)} L${c-14} ${y(20)}Z M${c+17} ${y(10)} Q${c+24} ${y(50)} ${c+22} ${y(70)} L${c+12} ${y(64)} L${c+14} ${y(20)}Z" fill="${col}"/>`+cap;
+ if(S.model==='short') return `<path d="M${c-17} ${y(16)} Q${c-19} ${y(-10)} ${c} ${y(-8)} Q${c+19} ${y(-10)} ${c+17} ${y(16)} Q${c+18} ${y(30)} ${c+14} ${y(32)} L${c+12} ${y(8)} Q${c} ${y(2)} ${c-12} ${y(8)} L${c-14} ${y(32)} Q${c-18} ${y(30)} ${c-17} ${y(16)}Z" fill="${col}"/>`;
+ return cap+`<circle cx="${c}" cy="${y(-8)}" r="8" fill="${col}"/>`;
+}
 function draw(){
  const d=dims(), sk=SKIN[S.skin].c, c=150, hy=40*1;
  const g=[S.top,S.bottom].map(id=>{const pr=P.find(x=>x.id===id);return `<path d="${garment(id,d)}" fill="${COL[pr.cols[S.col[id]]].c}" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`});
@@ -237,8 +254,7 @@ function draw(){
  <ellipse cx="150" cy="${y(434)+6}" rx="70" ry="9" fill="url(#sh)"/>
  <path d="${bodyPath(d)}" fill="${sk}"/>
  <ellipse cx="${c}" cy="${y(14)}" rx="15" ry="19" fill="${sk}"/>
- <path d="M${c-16} ${y(12)} Q${c} ${y(-12)} ${c+16} ${y(12)} Q${c+10} ${y(0)} ${c} ${y(2)} Q${c-10} ${y(0)} ${c-16} ${y(12)}Z" fill="#2a1d17"/>
- <circle cx="${c}" cy="${y(-8)}" r="8" fill="#2a1d17"/>
+ ${hair(c,y)}
  ${g.join('')}`;
 }
 
@@ -278,16 +294,27 @@ function list(){
  }
 }
 function buy(){
- const p=P.find(x=>x.id===S.sel), t=SKIN[S.skin].t, r=recSize()[0], sz=S.size||r;
+ const p=P.find(x=>x.id===S.sel), t=SKIN[S.skin].t, r=recSize()[0], sz=(S.sizes&&S.sizes[S.sel])||r;
  $('buy').innerHTML=`<div class="row"><h3>${p.n}</h3><span class="price">${f(p.p)}${p.o?`<s>${f(p.o)}</s>`:''}</span></div>
  <div class="row" style="margin-top:8px"><div class="sw">${p.cols.map((ci,i)=>`<button class="${i===S.col[p.id]?'on':''} ${COL[ci].ok.includes(t)?'rec':''}" style="background:${COL[ci].c}" data-c="${i}" title="${COL[ci].n}${COL[ci].ok.includes(t)?' – hợp màu da của bạn':''}" aria-label="${COL[ci].n}"></button>`).join('')}</div>
  <span class="note">${COL[p.cols[S.col[p.id]]].n}</span></div>
  <div class="row" style="margin-top:8px"><div class="sizebtn">${SIZE.map(s=>`<button class="${s[0]===sz?'on':''} ${s[0]===r?'rec':''}" data-s="${s[0]}">${s[0]}</button>`).join('')}</div></div>
  <p class="note" style="margin:6px 0 0">Viền xanh: size và màu gợi ý cho bạn.</p>
- <button class="cta">Thêm vào giỏ · size ${sz}</button>`;
+ <button class="cta cta2" data-act="add">Thêm ${p.n.toLowerCase()} vào giỏ · size ${sz}</button>
+ ${setBox()}`;
+}
+function setBox(){
+ const it=[S.top,S.bottom].map(id=>{const p=P.find(x=>x.id===id);return {p,sz:(S.sizes&&S.sizes[id])||recSize(p.k)[0],c:COL[p.cols[S.col[id]]].n}});
+ const tot=it.reduce((a,x)=>a+x.p.p,0), org=it.reduce((a,x)=>a+(x.p.o||x.p.p),0);
+ return `<div class="set"><b>Set đang mặc thử</b>${it.map(x=>`<div class="it"><span>${x.p.n} · ${x.c} · ${x.sz}</span><span>${f(x.p.p)}</span></div>`).join('')}
+ <div class="tot"><span>Tổng cả set</span><span>${f(tot)}${org>tot?` <s class="note">${f(org)}</s>`:''}</span></div>
+ <button class="cta" data-act="checkout">Thanh toán cả set · ${f(tot)}</button></div>`;
+}
+function models(){
+ $('models').innerHTML=MODELS.map(m=>`<button class="${S.model===m.id?'on':''}" data-m="${m.id}">${m.n}</button>`).join('')+HC.map((c,i)=>`<button class="hc ${(S.hc||0)===i?'on':''}" style="background:${c}" data-hc="${i}" aria-label="Màu tóc ${i+1}"></button>`).join('');
 }
 function res(){
- const r=recSize(), sz=S.size||r[0], fit=fitOf(sz), t=SKIN[S.skin].t;
+ const r=recSize(), sz=(S.sizes&&S.sizes[S.sel])||r[0], fit=fitOf(sz), t=SKIN[S.skin].t;
  const good=COL.filter(c=>c.ok.includes(t)).map(c=>c.n);
  $('res').innerHTML=`<div class="row" style="display:flex;justify-content:space-between;align-items:end;gap:8px"><div><span class="note">Size gợi ý</span><div class="big">Áo ${recSize('top')[0]} · Quần ${recSize('bottom')[0]}</div></div><div class="note" style="text-align:right">Dáng ${SHAPES.find(s=>s.id===S.shape).n.toLowerCase()}<br>${S.cao} cm · ${S.nang} kg</div></div>
  ${fit.map(x=>`<div class="fitbar"><span>${x.n}</span><i><b style="left:${Math.max(4,Math.min(96,50+x.dv*6))}%"></b></i><span>${x.t}</span></div>`).join('')}
@@ -304,7 +331,7 @@ function sliders(){
 function skin(){
  $('skin').innerHTML=SKIN.map((s,i)=>`<button class="${S.skin===i?'on':''}" style="background:${s.c}" data-sk="${i}" title="${s.n}" aria-label="${s.n}"></button>`).join('')+`<span class="note" style="align-self:center">${SKIN[S.skin].n}</span>`;
 }
-function all(){draw();list();buy();res();shapes();skin();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));}
+function all(){models();draw();list();buy();res();shapes();skin();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));}
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
@@ -312,7 +339,13 @@ document.addEventListener('click',e=>{
  if(t.dataset.t){S.tab=t.dataset.t;all();}
  else if(t.dataset.p){const p=P.find(x=>x.id===t.dataset.p);S.sel=p.id;S[p.k]=p.id;all();}
  else if(t.dataset.c){S.col[S.sel]=+t.dataset.c;all();}
- else if(t.dataset.s){S.size=t.dataset.s;buy();res();}
+ else if(t.dataset.s){S.size=t.dataset.s;S.sizes=S.sizes||{};S.sizes[S.sel]=t.dataset.s;buy();res();}
+ else if(t.dataset.m){S.model=t.dataset.m;all();}
+ else if(t.dataset.hc){S.hc=+t.dataset.hc;all();}
+ else if(t.dataset.act){const items=t.dataset.act==='checkout'?[S.top,S.bottom]:[S.sel];
+  $('dlgList').innerHTML=items.map(id=>{const p=P.find(x=>x.id===id);return `<div class="it" style="display:flex;justify-content:space-between;gap:8px"><span>${p.n} · ${COL[p.cols[S.col[id]]].n} · ${(S.sizes&&S.sizes[id])||recSize(p.k)[0]}</span><b>${f(p.p)}</b></div>`}).join('');
+  $('dlgT').textContent=t.dataset.act==='checkout'?'Đã thêm cả set vào giỏ':'Đã thêm vào giỏ';$('dlg').hidden=false;}
+ else if(t.id==='dlgX'){$('dlg').hidden=true;}
  else if(t.dataset.sh){const s=SHAPES.find(x=>x.id===t.dataset.sh);S.shape=s.id;S.b=s.b;S.w=s.w;S.h=s.h;S.size=null;sliders();all();}
  else if(t.dataset.sk){S.skin=+t.dataset.sk;all();}
  save();
