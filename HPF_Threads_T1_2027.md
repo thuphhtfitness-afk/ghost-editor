@@ -23,68 +23,61 @@ Thử đổi cách xếp:
 
 Bạn đang áy náy với ai nhiều nhất: sếp, con, hay chính mình?
 
-## 08/01 · Gối qua mũi chân
+## 08/01 · Ngủ 5 tiếng, tập hay về ngủ
 
 **1/4**
 
-Squat mà gối đi qua mũi chân có sao không? Nhiều người nghe nói là cấm tuyệt đối.
+Tối qua ngủ có 5 tiếng, chiều nay tập hay về ngủ đây?
 
 **2/4**
 
-Không hẳn. Chân mỗi người dài ngắn khác nhau, có người phải đưa gối ra trước mới ngồi xuống được.
+Thiếu ngủ thì người chậm hơn, bài nào cũng thấy nặng. Không phải ngày để phá mức tạ.
 
 **3/4**
 
-Cái nên coi:  
-– Gót có giữ được sát sàn không  
-– Gối có đau không  
-– Lên xuống có kiểm soát không
+Đổi buổi nặng thành buổi nhẹ, ngắn. Tối nay ngủ sớm hơn 30 phút.
 
 **4/4**
 
-Đau thì dừng, coi lại. Bạn squat hay vướng ở đâu: gót, gối, hay lưng?
+Lần gần nhất bạn ngủ đủ là hôm nào?
 
-## 09/01 · Gập bụng và mỡ bụng
+## 09/01 · Tập tối xong khó ngủ
 
 **1/4**
 
-Tối nào cũng gập bụng 100 cái mà bụng vẫn y nguyên. Sai ở đâu?
+Tập về mệt rã rời mà nằm xuống lại tỉnh queo, có ai bị không?
 
 **2/4**
 
-Gập bụng làm cơ bụng khoẻ lên. Còn mỡ thì giảm theo cả người, khó chọn đúng chỗ muốn giảm.
+Buổi nặng sát giờ ngủ làm một số người còn tỉnh lâu.
 
 **3/4**
 
-Muốn bụng gọn:  
-– Tập cả người, nhất là chân và lưng  
-– Ăn vừa mức, đủ đạm  
-– Đo vòng bụng 2 tuần một lần, cùng giờ
+Tập sớm hơn nếu được. Chỉ có tối thì để bài nặng lên đầu, cuối buổi giãn và thở chậm.
 
 **4/4**
 
-Bạn đang tập bụng mỗi ngày hay mỗi tuần mấy buổi?
+Bạn thường tập xong lúc mấy giờ, mấy giờ mới ngủ được?
 
-## 12/01 · Tập tạ nặng có to không
+## 12/01 · Đói hay mệt đầu
 
 **1/4**
 
-“Em sợ tập nặng bị to như con trai.” Câu này coach nghe hoài.
+Cứ deadline là bóc đồ ăn, ăn xong không đỡ mà còn áy náy. Quen không?
 
 **2/4**
 
-Cơ lên chậm lắm. Phải tập đều và ăn đủ trong thời gian dài, không phải nâng nặng vài tuần là to.
+Lúc căng, nhiều người thèm đồ ngọt, đồ béo. Ăn lúc đó là để dễ chịu, chưa hẳn vì đói.
 
 **3/4**
 
-Chọn mức tạ sao cho:  
-– Còn dư chừng 2–3 cái thì vừa  
-– Dư quá trời là đang nhẹ  
-– Sai tư thế là đang nặng quá
+Trước khi bóc, dừng 1 phút hỏi mình đói thiệt không. Đang căng thì uống nước, đi bộ 5 phút rồi quyết. Bữa chính nhớ ăn đủ.
 
 **4/4**
 
-Bạn muốn cơ thể khác đi chỗ nào nhất?
+Ăn vì căng không xấu, nhận ra được là tốt rồi.  
+  
+Buồn, lo, mất ngủ kéo dài thì gặp chuyên gia nha. Bạn hay thèm lúc mấy giờ?
 
 ## 13/01 · Đạm trên đĩa cơm
 
@@ -130,25 +123,23 @@ Làm 2–3 hiệp, còn dư sức thì dừng cũng được.
   
 Tuần này bạn còn mấy lần 15 phút?
 
-## 20/01 · Cardio trước hay sau tạ
+## 20/01 · Về đến nhà là gắt
 
 **1/4**
 
-Chạy trước rồi tập tạ, hay tập tạ trước rồi chạy?
+Về tới nhà là quạu, quạu xong lại thấy có lỗi?
 
 **2/4**
 
-Coi mình ưu tiên cái gì. Cái quan trọng hơn thì làm lúc còn sức.
+Cả ngày nhịn ở cơ quan, đầu chưa kịp chuyển sang chế độ ở nhà mà người thì đã cạn.
 
 **3/4**
 
-– Muốn săn, mạnh: tạ trước  
-– Muốn chạy bền hơn: chạy trước  
-– Cả hai: đều khởi động chừng 5 phút đã
+Trước khi vô nhà, lấy 10 phút: đi bộ quanh toà nhà, thở chậm, cất điện thoại. Báo người nhà là mình cần 10 phút đó.
 
 **4/4**
 
-Bạn đang tập để làm gì? Nói mình nghe rồi mình gợi ý thứ tự.
+Bạn hay quạu vì chuyện gì nhất khi vừa về?
 
 ## 21/01 · Chưa tập đã sợ không theo nổi
 
@@ -281,40 +272,43 @@ Coi số trước đã: buổi đi được, mức tạ, vòng bụng, giấc ng
 
 Đổi bài liên tục thì khó biết mình có tiến bộ không. Bạn đang chững ở đâu?
 
-## 30/01 · Plank càng lâu càng tốt?
+## 30/01 · Nhậu xong, sáng có nên tập
 
 **1/4**
 
-Plank 3 phút là giỏi chưa?
+Tối qua nhậu tiếp khách, sáng nay có nên vô phòng tập “xả” không?
 
 **2/4**
 
-Coi giây nào hông bắt đầu võng hoặc nhô. Từ đó trở đi là đang gồng cho qua.
+Đừng lao vô vội.  
+– Còn say, buồn nôn, chóng mặt: nghỉ  
+– Uống nước, ăn sáng có đạm  
+– Tỉnh hẳn mà thiếu ngủ: tập nhẹ 20–30 phút
 
 **3/4**
 
-– Đếm thời gian còn đúng tư thế  
-– Giữ đẹp 30 giây thì làm thêm hiệp  
-– Dễ quá thì đổi bài khó hơn, khỏi kéo dài
+Không nâng nặng, không tập để xả rượu. Bỏ một buổi cũng được, giữ buổi sau.  
+  
+Đau ngực, tim đập lạ thì đi khám.
 
 **4/4**
 
-Bạn plank đẹp được bao lâu?
+Một tuần bạn phải tiếp khách mấy bữa?
 
-## 31/01 · Người mới: máy hay tạ tay
+## 30/01 · Ngoài 30 khó giữ dáng
 
 **1/4**
 
-Mới tập thì nên dùng máy hay tạ tay?
+Ngoài 30 rồi, sao giữ dáng khó hơn hồi trước vậy?
 
 **2/4**
 
-Không cái nào hơn hẳn. Máy giữ sẵn đường đi nên dễ làm quen. Tạ tay đòi mình tự giữ thăng bằng.
+Đừng đổ hết cho tuổi. Ngồi nhiều hơn, đi ít hơn, cơ ít đi, nếp sống đổi, mấy cái đó cũng đáng coi.
 
 **3/4**
 
-Thử cùng một động tác ở cả hai. Cái nào bạn làm đúng, không đau thì bắt đầu từ đó, rồi thêm dần cái kia.
+Thử để ý 1 tuần: ngồi bao lâu, đi bao nhiêu bước, ăn gì, ngủ mấy tiếng.
 
 **4/4**
 
-Bạn đang thấy bài nào khó kiểm soát nhất?
+So với 5 năm trước, cái gì trong một ngày của bạn đổi nhiều nhất?
