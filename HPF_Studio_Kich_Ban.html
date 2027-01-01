@@ -15,6 +15,7 @@ button{font:inherit;border-radius:7px;border:1px solid var(--line);background:va
 button.main{background:#c1121f;border-color:#c1121f;color:#fff;font-weight:600}button:disabled{opacity:.5;cursor:default}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.mut{color:var(--mut);font-size:13px}
 summary{cursor:pointer;font-weight:600}p,ol,ul{margin:4px 0}ol,ul{padding-left:20px}
+#cal button{margin:2px 4px;padding:2px 9px;font-size:13px}#cal details{border-top:1px solid var(--line);padding:5px 0}#cal summary{font-weight:400}
 .item{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 0}.item span{overflow-wrap:anywhere}
 </style></head><body>
 <header><h1>HPF Studio kịch bản</h1></header>
@@ -48,13 +49,36 @@ summary{cursor:pointer;font-weight:600}p,ol,ul{margin:4px 0}ol,ul{padding-left:2
 <p class="mut" id="msg" role="status"></p>
 </section>
 <section class="card" id="outCard" hidden><h2>2. Kịch bản</h2><div id="out"></div>
-<div class="acts"><button id="copy">Sao chép</button></div><p class="mut">Bản nháp do AI viết. Coach duyệt chuyên môn trước khi quay.</p></section>
+<div class="row">
+<div><label for="apTitle">Tiêu đề trên lịch</label><input id="apTitle"></div>
+<div><label for="apDay">Ngày đăng (tháng 01/2027)</label><select id="apDay"></select></div>
+<div><label for="apCh">Kênh</label><select id="apCh"><option>TikTok + Instagram</option><option>TikTok</option><option>Instagram</option><option>Threads</option><option>Facebook</option></select></div>
+</div>
+<div class="acts"><button class="main" id="approve">Duyệt vào lịch</button><button id="copy">Sao chép</button></div><p class="mut" id="apMsg" role="status"></p><p class="mut">Bản nháp do AI viết. Coach duyệt chuyên môn trước khi quay.</p></section>
+<section class="card"><h2>4. Lịch tháng 01/2027</h2><p class="mut">Bài có dấu ✚ là bài vừa duyệt từ Studio. Bấm vào ngày để xem.</p><div id="cal"></div></section>
 <section class="card"><h2>3. Yêu cầu đã gửi</h2><div id="list"><p class="mut">Đang tải…</p></div></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 const CFG=["tep","fmt","len","hookType","voice","cta","rules"];
-let sample=null,db=null,last="",ctl=null,current=null;
+let sample=null,db=null,last="",ctl=null,current=null,added=[];
+const BASE=[[4, "POV sửa tập: Cổ vai cứng đơ"], [4, "POV: Kéo dây mà mỏi cổ"], [4, "FC1 1/5: Gặp Linh"], [5, "POV sửa tập: Bạn thử giơ hai tay qua đầu coi, có bị vướng ở đâu không?"], [5, "POV sửa tập: Bạn chống đẩy đàng hoàng được mấy cái? Thử với mình nha."], [6, "Bận, hay là áy náy?"], [6, "POV: Chống đẩy mà đau vai"], [7, "POV sửa tập: Ngồi nhiều, mông xẹp, tập không vào"], [7, "Cùng muốn tăng cơ giảm mỡ, tại sao lịch tập khác nhau?"], [8, "POV: Kéo xô mà ngả cả người"], [8, "Ngủ 5 tiếng thì hôm nay có nên tập?"], [8, "FC1 2/5: Mục tiêu thiệt của bạn là gì?"], [9, "Tập tối xong khó ngủ?"], [9, "POV: Người mới vào HPF, buổi đầu được chỉ thế nào?"], [10, "POV sửa tập: Con bạn đứng một chân được bao lâu? Thử chơi với con đi."], [10, "Cùng muốn tăng cơ mông, tại sao bài tập khác nhau?"], [11, "POV sửa tập: Lưng mỏi khi ngồi, khi bế"], [11, "POV: Cúi mà gập lưng"], [12, "Đói, hay mệt đầu?"], [12, "Đi tập mà nhịn ăn, chiều choáng"], [13, "Nằm xuống mà đầu vẫn họp"], [13, "Đạm trên đĩa cơm thế nào là đủ?"], [14, "POV sửa tập: Mới sinh xong, muốn tập lại hả? Khoan gập bụng nha."], [14, "Cùng tập 3 buổi/tuần, tại sao chương trình khác nhau?"], [15, "POV: Plank võng lưng"], [15, "Ngày căng thẳng: tập nặng hay đi bộ?"], [16, "POV sửa tập: Đá bóng về là đau lưng hoài, mấy anh khởi động chưa đó?"], [16, "FC1 3/5: Cử động thử, lòi ra chỗ nào?"], [17, "POV sửa tập: Con nhảy xuống cái bịch, nghe mà xót. Mình chỉ con đáp cho êm nha."], [18, "POV sửa tập: Leo hai tầng đã thở"], [18, "POV: Squat đổ gối vào trong"], [19, "POV sửa tập: Chân bạn còn khoẻ cỡ nào? Lấy cái ghế ra thử là biết."], [19, "POV sửa tập: Deadline cả tuần, có nên nghỉ hẳn?"], [20, "Về đến nhà là gắt"], [20, "Đến kỳ kinh thì tập thế nào?"], [21, "Chưa tập đã nghĩ không theo nổi"], [21, "Cùng đau mỏi cổ vai gáy, tại sao không tập giống nhau?"], [22, "Ngoài việc và con, còn gì cho mình?"], [22, "POV: Chùng chân mà loạng choạng"], [23, "Cân thì y nguyên mà quần cứ chật? Đo cái bụng thử coi."], [23, "FC1 4/5: Đọc tờ InBody cho dễ hiểu"], [24, "POV sửa tập: Sợ cho con tập tạ là bị lùn hả? Để mình nói cho nghe."], [24, "Người bận rộn và người có nhiều thời gian, HPF thiết kế lịch tập thế nào?"], [25, "Tại sao phòng tập 6h đông nghẹt mà mình chỉ muốn ngủ?"], [25, "POV: Đẩy vai mà ưỡn lưng"], [26, "POV sửa tập: Tập tạ và da mặt"], [26, "POV sửa tập: Ngoài 30 thấy phong độ xuống dốc, khoan đổ thừa tại tuổi nha."], [27, "Ăn như cũ mà vẫn lên cân"], [27, "Ngồi 8 tiếng, tập 1 tiếng có bù được không?"], [28, "POV sửa tập: Tết này sợ vừa lên ký vừa đau lưng thì lo từ giờ đi."], [28, "Sau 8 tuần, tại sao HPF cần điều chỉnh chương trình?"], [29, "Tập cả tháng rồi mà không biết có tiến bộ không?"], [29, "POV: Cuốn tay mà đánh cả người"], [30, "Tối qua nhậu tiếp khách, sáng nay đừng lao vô phòng tập vội."], [30, "Sau tuổi 30, tại sao bạn cảm thấy khó giữ vóc dáng hơn?"], [31, "POV sửa tập: Sợ Tết con ôm điện thoại cả ngày? Rủ con chơi mấy trò này."], [31, "FC1 5/5: Tập thử và lộ trình"]];
+for(let i=1;i<=31;i++)$("apDay").add(new Option(String(i).padStart(2,"0")+"/01",i));
+function drawCal(){
+  const box=$("cal"),open=new Set([...box.querySelectorAll("details[open]")].map(x=>x.dataset.d));box.textContent="";
+  for(let i=1;i<=31;i++){
+    const base=BASE.filter(x=>x[0]===i),mine=added.filter(x=>x.data().day===i);
+    const d=document.createElement("details");d.dataset.d=i;if(open.has(String(i)))d.open=true;
+    const s=document.createElement("summary");s.textContent=String(i).padStart(2,"0")+"/01 · "+(base.length+mine.length)+" bài"+(mine.length?" ✚"+mine.length:"");d.append(s);
+    const ul=document.createElement("ul");
+    for(const b of base){const li=document.createElement("li");li.textContent=b[1];ul.append(li)}
+    for(const m of mine){const v=m.data(),li=document.createElement("li");const t=document.createElement("span");t.textContent="✚ "+v.title+" ("+v.channel+") ";
+      const o=document.createElement("button");o.textContent="Xem";o.onclick=()=>{current=v.result;render(v.result);$("apTitle").value=v.title;$("apDay").value=v.day;$("outCard").scrollIntoView({behavior:"smooth"})};
+      const x=document.createElement("button");x.textContent="Gỡ";x.onclick=async()=>{if(x.textContent!=="Bấm lần nữa để gỡ"){x.textContent="Bấm lần nữa để gỡ";return}try{await db.doc("calendar/"+m.id).delete()}catch(e){x.textContent="Không gỡ được"}};
+      li.append(t,o,x);ul.append(li)}
+    d.append(ul);box.append(d);
+  }
+}
 const msg=t=>$("msg").textContent=t;
 const SHAPE=[["hooks","3 hook để chọn"],["noi","Câu nối"],["canh","Cảnh quay"],["kich_ban","Kịch bản (theo thứ tự)"],["takeaway","Key takeaway"],["hlv_noi","HLV nói"],["bang_luu","Bảng 3 giây cuối"],["cta","Lời mời cuối"],["can_kiem_tra","Cần Coach kiểm tra"]];
 function render(data){
@@ -66,6 +90,7 @@ function render(data){
     else{const p=document.createElement("p");p.textContent=String(v);out.append(p);text.push(String(v))}
   }
   last=text.join("\n").trim();$("outCard").hidden=false;
+  current=data;$("apTitle").value=(data.hooks&&data.hooks[0])||"";$("apMsg").textContent="";
 }
 function entry(){return{who:$("who").value.trim(),raw:$("raw").value.trim(),tep:$("tep").value,fmt:$("fmt").value,at:Date.now(),result:null}}
 async function store(doc,id){
@@ -100,6 +125,14 @@ ${d.raw}
   }
   $("gen").disabled=false;$("stop").hidden=true;
 };
+$("approve").onclick=async()=>{
+  const say=t=>$("apMsg").textContent=t,title=$("apTitle").value.trim();
+  if(!current)return say("Chưa có kịch bản để duyệt.");if(!title)return say("Nhập tiêu đề.");if(!db)return say("Không lưu được ở chế độ xem này.");
+  $("approve").disabled=true;
+  try{await db.doc("calendar/"+Date.now()+"-"+Math.random().toString(36).slice(2,6)).set({day:Number($("apDay").value),title,channel:$("apCh").value,result:current,at:Date.now()});say("Đã đưa vào lịch ngày "+$("apDay").value+"/01.")}
+  catch(e){say("Không duyệt được. Chỉ chủ trang hoặc người có quyền sửa mới duyệt được.")}
+  $("approve").disabled=false;
+};
 $("stop").onclick=()=>ctl&&ctl.abort();
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(last);msg("Đã sao chép.")}catch(e){msg("Không sao chép được, hãy bôi đen để chép.")}};
 $("saveCfg").onclick=async()=>{if(!db)return msg("Không lưu được ở chế độ xem này.");try{await db.doc("config/main").set(Object.fromEntries(CFG.map(k=>[k,$(k).value])));msg("Đã lưu cấu hình.")}catch(e){msg("Không lưu được cấu hình.")}};
@@ -117,9 +150,11 @@ function drawList(docs){
 (async()=>{
   const use=n=>window.claude?window.claude.use(n):Promise.resolve(null);
   use("sample").then(s=>sample=s);
+  drawCal();
   db=await use("db");
   if(!db){$("list").textContent="Không xem được danh sách ở chế độ này.";return}
   try{const c=await db.doc("config/main").get();if(c.exists){const v=c.data();for(const k of CFG)if(v[k])$(k).value=v[k]}}catch(e){}
+  db.collection("calendar").onSnapshot(q=>{added=q.docs;drawCal()},()=>{});
   db.collection("requests").orderBy("at","desc").limit(30).onSnapshot(q=>drawList(q.docs),()=>$("list").textContent="Không tải được danh sách.");
 })();
 </script>
