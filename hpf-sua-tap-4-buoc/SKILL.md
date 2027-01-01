@@ -72,3 +72,12 @@ topgrad, eq, sp                           # giảm lóa đèn trần, chỉnh m�
 - [ ] Ảnh anatomy đúng nhóm cơ, cắt ngang, không lộ khe mông, đã nhắc bản quyền.
 - [ ] Đã dựng lại hình và tiếng sau khi đổi ranges.
 - [ ] Draft đã được duyệt trước khi xuất bản cuối.
+
+## 10. Bổ sung từ 3 video sau (Bulgarian, Squat mỏi gối, Tập bụng mà mỏi lưng)
+- **Không cắt cụt:** điểm kết của mỗi range = thời điểm từ cuối vừa dứt + 0,2 đến 0,4s (không quá lúc từ kế tiếp bắt đầu). Câu kết của video kéo tới hết câu, không dừng ở chữ cuối của ý chính.
+- **Hook ngắn, nói hết câu:** chọn một câu hoàn chỉnh của HLV, cắt ngay sau chữ cuối của câu đó. Nếu câu dài hơn thì bỏ, không để dở dang. Title chữ có thể là câu hỏi ("MỘT BÊN MÔNG YẾU? thử 4 BƯỚC NÀY") và khác lời HLV.
+- **Một clip dài có thể tách nhiều video:** đọc hết chép lời trước, mỗi chủ đề độc lập (ví dụ squat mỏi gối và tập bụng mỏi lưng) là một video riêng.
+- **Thanh tiến trình theo số bước thật:** `progress` có n phần tử thì thanh chia n đoạn (3 mẹo thì 3 đoạn). Video không chia bước (giải thích một vấn đề) thì bỏ `progress`.
+- **Anatomy từ Gray's Anatomy (phạm vi công cộng):** tải ảnh từ upload.wikimedia.org (Gray392 thành bụng, Gray430 thành cơ gập hông psoas và iliacus). Wikimedia hay trả 429: thử lại cách nhau 8 đến 15s, gửi User-Agent riêng, tra thông tin bằng `titles=` thay vì tìm kiếm. Tô đỏ vùng cơ bằng mặt nạ đa giác, glow vàng bên ngoài, nền trắng bo góc, ảnh dọc rộng 340 đến 400px ở góc trên phải (x 620 đến 690, y 290). Đặt dòng chữ "CƠ THẲNG BỤNG", "CƠ GẬP HÔNG (PSOAS)" trong highlight.
+- **Zoom theo bộ phận:** lấy toạ độ từ lưới 60x64 trên khung 360x640 rồi nhân 3. Mỗi bộ phận HLV nhắc có một zoom 1,3x, giữ 2 đến 3s.
+- **Tên cơ và câu giải thích cần HLV duyệt:** Whisper nghe sai nhiều tên cơ (VMO thành "PMO", psoas thành "Swap"), luôn kiểm tra lại.
