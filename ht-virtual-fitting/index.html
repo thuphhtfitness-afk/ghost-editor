@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HT Fitting Room – bản nháp</title>
+<meta name="claude:search" content="Bản nháp giao diện phòng thử đồ ảo cho web đồ tập HT Apparel. Người xem chọn dáng người, kéo thanh số đo để thấy hình dáng thay đổi, nhận gợi ý size, chọn màu da để nhận gợi ý màu, rồi bấm sản phẩm để mặc thử lên người mẫu. Kèm danh sách dữ liệu cần chuẩn bị. Giống tính năng virtual try-on của các web thời trang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9e5de,#121212);--glass:light-dark(rgba(255,255,255,.55),rgba(40,40,40,.6));--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#5e5a54,#a9a49c);--line:light-dark(rgba(0,0,0,.12),rgba(255,255,255,.14));--acc:#111;--accInk:#fff;--card:light-dark(#fff,#1d1d1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark],:root:not([data-theme=light]) .x{}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--acc:#f2f2f2;--accInk:#111}}
+:root[data-theme=dark]{--acc:#f2f2f2;--accInk:#111}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.bb{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.3px;text-transform:uppercase;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+header.top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;padding:20px 16px 0;max-width:1240px;margin:0 auto}
+header.top h1{font-size:clamp(34px,5vw,52px)}
+header.top p{margin:4px 0 0;color:var(--mute);max-width:60ch}
+.note{font-size:13px;color:var(--mute)}
+/* room */
+.room{display:grid;grid-template-columns:64px minmax(0,1fr) 340px;gap:14px;align-items:start;margin-top:16px}
+.rail{background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:32px;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:6px;position:sticky;top:16px}
+.rail button{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.rail button.on{background:var(--acc);color:var(--accInk)}
+.stage{background:var(--glass);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:24px;padding:14px 16px 18px;position:relative;overflow:hidden}
+.tabs{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.tabs button{background:none;border:0;color:var(--mute);font:20px Anton,sans-serif;letter-spacing:.5px;text-transform:uppercase;padding:6px 2px;cursor:pointer;border-bottom:2px solid transparent;min-height:44px}
+.tabs button.on{color:var(--ink);border-color:var(--ink)}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:8px;margin-top:6px}
+.side{display:flex;flex-direction:column;gap:10px}
+.pc{background:none;border:1px solid transparent;border-radius:14px;padding:8px;color:var(--ink);cursor:pointer;text-align:left;font:inherit}
+.pc:hover,.pc.on{border-color:var(--line);background:var(--glass)}
+.pc svg{width:100%;height:110px;display:block}
+.pc b{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;margin-top:4px}
+.pc span{font-size:13px;color:var(--mute)}
+.model{position:relative;display:grid;place-items:center}
+.model svg{width:100%;max-width:380px;height:auto;max-height:560px}
+.orbit{font-size:13px;color:var(--mute);text-align:center;margin-top:-6px}
+.buy{margin:10px auto 0;max-width:340px;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.buy .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.buy h3{font-size:22px}
+.price{font-weight:700;font-size:18px}
+.price s{color:var(--mute);font-weight:400;font-size:14px;margin-left:6px}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.sw button{width:26px;height:26px;border-radius:50%;border:2px solid var(--card);outline:1px solid var(--line);cursor:pointer;position:relative;padding:0}
+.sw button.on{outline:2px solid var(--ink)}
+.sw button.rec::after{content:"";position:absolute;right:-3px;top:-3px;width:9px;height:9px;border-radius:50%;background:#1fa35b;border:2px solid var(--card)}
+.sizebtn{display:flex;gap:6px;flex-wrap:wrap}
+.sizebtn button{min-width:44px;min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.sizebtn button.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.sizebtn button.rec{box-shadow:0 0 0 2px #1fa35b inset}
+.cta{display:block;width:100%;margin-top:10px;min-height:46px;border:0;border-radius:12px;background:var(--acc);color:var(--accInk);font:600 15px "Be Vietnam Pro",sans-serif;cursor:pointer}
+/* panel */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;position:sticky;top:16px}
+.panel h2{font-size:26px}
+.panel h4{margin:16px 0 8px;font-size:14px;font-weight:700}
+.shapes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.shapes button{border:1px solid var(--line);background:none;border-radius:12px;padding:6px 2px 4px;cursor:pointer;color:var(--ink);font:12px "Be Vietnam Pro",sans-serif}
+.shapes button.on{border-color:var(--ink);background:var(--bg)}
+.shapes svg{width:100%;height:46px;display:block}
+.sl{display:grid;grid-template-columns:80px minmax(0,1fr) 58px;align-items:center;gap:8px;margin:2px 0}
+.sl label{font-size:14px}
+.sl output{font-size:14px;font-weight:600;text-align:right}
+input[type=range]{width:100%;accent-color:var(--ink);height:32px}
+.skin{display:flex;gap:8px;flex-wrap:wrap}
+.skin button{width:36px;height:36px;border-radius:50%;border:2px solid var(--card);outline:1px solid var(--line);cursor:pointer}
+.skin button.on{outline:2px solid var(--ink)}
+.result{margin-top:14px;background:var(--bg);border-radius:14px;padding:12px}
+.result .big{font:44px/1 Anton,sans-serif}
+.result p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.fitbar{display:grid;grid-template-columns:62px minmax(0,1fr) 54px;gap:8px;align-items:center;font-size:13px;margin-top:6px}
+.fitbar i{display:block;height:8px;border-radius:4px;background:var(--line);position:relative}
+.fitbar i b{position:absolute;top:-3px;width:14px;height:14px;border-radius:50%;background:var(--ink);transform:translateX(-50%)}
+:focus-visible{outline:3px solid #1fa35b;outline-offset:2px}
+/* data section */
+section.data{margin-top:28px;background:var(--card);border-top:1px solid var(--line)}
+section.data h2{font-size:clamp(30px,4vw,44px)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:14px}
+.box{border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.box h3{font-size:22px}
+.box ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.box li{margin:3px 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px;background:var(--bg);margin-left:6px;vertical-align:middle}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+.steps div{border-left:3px solid var(--ink);padding:6px 12px;font-size:15px}
+.steps b{display:block;font-family:Anton,sans-serif;font-size:22px;font-weight:400}
+@media(max-width:980px){.room{grid-template-columns:minmax(0,1fr)}.rail{flex-direction:row;justify-content:center;position:static;padding:6px;border-radius:24px}.panel{position:static}}
+@media(max-width:600px){.scene{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.model{grid-column:1/-1;order:-1}.tabs button{font-size:19px}}
+@media(prefers-reduced-motion:no-preference){.model svg *{transition:d .35s,fill .3s}}
+</style>
+</head>
+<body>
+<header class="top">
+<div>
+<h1>HT Fitting Room</h1>
+<p>Bản nháp phòng thử đồ ảo cho store.htfitness.vn. Bạn chọn dáng người và số đo bên phải, rồi bấm một sản phẩm để mặc thử.</p>
+</div>
+<span class="note">Sản phẩm, giá và bảng size là dữ liệu mẫu.</span>
+</header>
+
+<div class="wrap">
+<div class="room">
+<nav class="rail" aria-label="Thanh công cụ">
+<button class="on" title="Sản phẩm" aria-label="Sản phẩm"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="6" height="6" rx="1.5"/><rect x="12" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="12" width="6" height="6" rx="1.5"/><rect x="12" y="12" width="6" height="6" rx="1.5"/></svg></button>
+<button title="Giỏ hàng" aria-label="Giỏ hàng"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h14l-1.5 9h-11z"/><path d="M7 7a3 3 0 0 1 6 0"/></svg></button>
+<button title="Số đo của tôi" aria-label="Số đo của tôi"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6" r="3.2"/><path d="M3.5 18c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/></svg></button>
+<button title="Tìm kiếm" aria-label="Tìm kiếm"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 4 4"/></svg></button>
+</nav>
+
+<main class="stage">
+<div class="tabs" role="tablist">
+<button data-t="full" class="on">Toàn thân</button>
+<button data-t="top">Áo</button>
+<button data-t="bottom">Quần</button>
+<button data-t="set">Set đồ</button>
+</div>
+<div class="scene">
+<div class="side" id="left"></div>
+<div class="model">
+<svg id="body" viewBox="0 0 300 520" role="img" aria-label="Người mẫu mặc thử"></svg>
+<div class="orbit">↻ Kéo để xoay 360° (bản thật)</div>
+</div>
+<div class="side" id="right"></div>
+</div>
+<div class="buy" id="buy"></div>
+</main>
+
+<aside class="panel">
+<h2>Dáng và số đo của bạn</h2>
+<h4>Chọn dáng người</h4>
+<div class="shapes" id="shapes"></div>
+<h4>Kéo số đo</h4>
+<div id="sliders"></div>
+<h4>Màu da</h4>
+<div class="skin" id="skin"></div>
+<div class="result" id="res"></div>
+</aside>
+</div>
+</div>
+
+<section class="data">
+<div class="wrap">
+<h2>Cần những dữ liệu gì để làm bản thật</h2>
+<p class="note">Chia theo 3 nhóm. Nhóm 1 bắt buộc để có gợi ý size. Nhóm 2 để có gợi ý màu. Nhóm 3 để mặc thử bằng ảnh.</p>
+<div class="cols">
+<div class="box"><h3>1. Dữ liệu size <span class="tag">bắt buộc</span></h3>
+<ul>
+<li>Bảng size thật của từng dòng sản phẩm, đo trên thành phẩm: vòng ngực, vòng eo, vòng mông, dài áo, dài quần, vòng đùi.</li>
+<li>Độ co giãn của vải (ví dụ 4 chiều, giãn 30–40%) và kiểu form: ôm sát, vừa, rộng.</li>
+<li>Số đo và size của người mẫu trong ảnh (ví dụ cao 165, nặng 52, mặc size S).</li>
+<li>Dữ liệu đơn hàng đổi size, trả hàng vì không vừa, để chỉnh công thức gợi ý theo thời gian.</li>
+</ul></div>
+<div class="box"><h3>2. Dữ liệu màu <span class="tag">nên có</span></h3>
+<ul>
+<li>Danh sách màu của từng sản phẩm, có mã màu chuẩn (HEX) chụp dưới cùng một ánh sáng.</li>
+<li>Bảng ghép màu da với màu đồ: da sáng, da trung bình, da ngăm; tông ấm hay tông lạnh.</li>
+<li>Màu nào bán chạy với nhóm khách nào, lấy từ đơn hàng cũ, để xếp thứ tự gợi ý.</li>
+</ul></div>
+<div class="box"><h3>3. Dữ liệu hình ảnh <span class="tag">để mặc thử</span></h3>
+<ul>
+<li>Ảnh sản phẩm trải phẳng, nền trắng, chụp chính diện, mỗi màu 1 ảnh, tối thiểu 1500 px.</li>
+<li>Ảnh người mẫu mặc đồ, chụp 3 góc (trước, nghiêng, sau) cho 5 dáng người mẫu.</li>
+<li>Nếu làm 3D: file rập (pattern) của từng mẫu để dựng mô hình 3D, hoặc thuê dịch vụ dựng 3D.</li>
+</ul></div>
+<div class="box"><h3>4. Dữ liệu khách <span class="tag">lưu khi khách đồng ý</span></h3>
+<ul>
+<li>Chiều cao, cân nặng, 3 vòng, dáng người, màu da, lưu vào tài khoản HT Club.</li>
+<li>Lần sau khách vào web, size gợi ý hiện sẵn trên mọi trang sản phẩm.</li>
+<li>Đây là dữ liệu cá nhân, nên cần ô đồng ý lưu và cho khách xoá bất cứ lúc nào.</li>
+</ul></div>
+</div>
+<h2 style="margin-top:26px;font-size:32px">Làm theo 3 giai đoạn</h2>
+<div class="steps">
+<div><b>Giai đoạn 1: gợi ý size</b>Khách nhập số đo hoặc kéo thanh, web gợi ý size và độ ôm. Chỉ cần bảng size thật. Làm được ngay trên Haravan.</div>
+<div><b>Giai đoạn 2: gợi ý màu</b>Khách chọn màu da, web đánh dấu màu hợp trên từng sản phẩm. Cần bảng màu chuẩn.</div>
+<div><b>Giai đoạn 3: mặc thử</b>Ghép ảnh sản phẩm lên người mẫu theo dáng đã chọn. Bản 2D như bản nháp này làm được trước, bản 3D hoặc AI mặc thử bằng ảnh của khách làm sau.</div>
+</div>
+</div>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const SHAPES=[
+ {id:'H',n:'Chữ H',d:'Vai, eo, mông gần bằng nhau',b:86,w:72,h:90},
+ {id:'A',n:'Quả lê',d:'Mông rộng hơn vai',b:82,w:66,h:98},
+ {id:'V',n:'Tam giác ngược',d:'Vai và ngực rộng hơn mông',b:92,w:72,h:88},
+ {id:'X',n:'Đồng hồ cát',d:'Eo nhỏ, ngực và mông cân đối',b:90,w:62,h:94},
+ {id:'O',n:'Quả táo',d:'Vòng eo lớn hơn ngực',b:96,w:88,h:96}];
+const SL=[['cao','Chiều cao',145,185,160,'cm'],['nang','Cân nặng',38,90,52,'kg'],['b','Vòng ngực',70,115,86,'cm'],['w','Vòng eo',55,105,68,'cm'],['h','Vòng mông',78,120,92,'cm']];
+const SKIN=[{c:'#f6dcc8',n:'Sáng, tông hồng',t:'cool'},{c:'#efd0ae',n:'Sáng, tông vàng',t:'warm'},{c:'#d9ab84',n:'Trung bình',t:'neutral'},{c:'#b98360',n:'Ngăm',t:'warm'},{c:'#8a5a3c',n:'Ngăm đậm',t:'deep'}];
+const COL=[{n:'Đen',c:'#1b1b1b',ok:['cool','warm','neutral','deep']},{n:'Trắng kem',c:'#efe9dc',ok:['warm','neutral','deep']},{n:'Be',c:'#cdb89b',ok:['cool','deep']},{n:'Nâu mocha',c:'#6e4b3a',ok:['cool','warm','neutral']},{n:'Xanh rêu',c:'#5d6b4a',ok:['warm','neutral','deep']},{n:'Xanh navy',c:'#22304f',ok:['cool','neutral','deep']},{n:'Hồng đất',c:'#c2857c',ok:['cool','neutral']},{n:'Đỏ đô',c:'#6e1f2b',ok:['cool','deep']}];
+const P=[
+ {id:'bra',k:'top',n:'Áo bra Devon',p:289000,o:349000,cols:[0,1,3,6]},
+ {id:'tank',k:'top',n:'Áo tank top ôm',p:259000,o:0,cols:[0,1,4,5]},
+ {id:'long',k:'top',n:'Áo dài tay crop',p:329000,o:0,cols:[0,2,3,7]},
+ {id:'legging',k:'bottom',n:'Quần legging cạp cao',p:359000,o:0,cols:[0,3,5,4]},
+ {id:'flare',k:'bottom',n:'Quần Kira Flare',p:389000,o:449000,cols:[0,3,2,7]},
+ {id:'short',k:'bottom',n:'Quần đùi biker',p:229000,o:0,cols:[0,1,4,6]}];
+const SIZE=[['XS',78,62,84],['S',83,66,89],['M',88,71,94],['L',94,77,100],['XL',100,84,106]];
+const S={shape:'H',cao:160,nang:52,b:86,w:68,h:92,skin:2,tab:'full',top:'bra',bottom:'legging',sel:'bra',col:{bra:0,tank:0,long:0,legging:0,flare:0,short:0},size:null};
+const f=n=>n.toLocaleString('vi-VN')+'₫';
+
+/* ---------- silhouette ---------- */
+function dims(){
+ const sc=S.cao/160, wf=Math.sqrt(S.nang/52);
+ return {sc, sh:(S.b*0.62+6)*wf**0.3, bu:S.b*0.58, wa:S.w*0.55, hi:S.h*0.6, th:S.h*0.33};
+}
+function bodyPath(d){
+ const c=150, y=(v)=>40+v*d.sc*0.92;
+ const sh=d.sh/2, bu=d.bu/2, wa=d.wa/2, hi=d.hi/2, th=d.th/2;
+ return `M${c-9} ${y(38)} L${c-sh} ${y(50)} Q${c-sh-6} ${y(56)} ${c-sh-6} ${y(70)} L${c-sh-14} ${y(150)} Q${c-sh-15} ${y(158)} ${c-sh-9} ${y(158)} L${c-sh+1} ${y(86)}
+ Q${c-bu} ${y(100)} ${c-bu} ${y(112)} Q${c-wa} ${y(150)} ${c-wa} ${y(165)} Q${c-hi-2} ${y(195)} ${c-hi} ${y(215)}
+ Q${c-th-4} ${y(300)} ${c-th+8} ${y(395)} L${c-th+10} ${y(430)} L${c-3} ${y(430)} L${c-4} ${y(245)} L${c+4} ${y(245)} L${c+3} ${y(430)} L${c+th-10} ${y(430)} L${c+th-8} ${y(395)}
+ Q${c+th+4} ${y(300)} ${c+hi} ${y(215)} Q${c+hi+2} ${y(195)} ${c+wa} ${y(165)} Q${c+wa} ${y(150)} ${c+bu} ${y(112)} Q${c+bu} ${y(100)} ${c+sh-1} ${y(86)}
+ L${c+sh+9} ${y(158)} Q${c+sh+15} ${y(158)} ${c+sh+14} ${y(150)} L${c+sh+6} ${y(70)} Q${c+sh+6} ${y(56)} ${c+sh} ${y(50)} L${c+9} ${y(38)} Z`;
+}
+function garment(id,d){
+ const c=150,y=v=>40+v*d.sc*0.92, e=1.5;
+ const sh=d.sh/2+e, bu=d.bu/2+e, wa=d.wa/2+e, hi=d.hi/2+e, th=d.th/2+e;
+ if(id==='bra') return `M${c-bu+6} ${y(76)} Q${c-bu+2} ${y(66)} ${c-sh+8} ${y(54)} L${c-12} ${y(80)} Q${c} ${y(92)} ${c+12} ${y(80)} L${c+sh-8} ${y(54)} Q${c+bu-2} ${y(66)} ${c+bu-6} ${y(76)} Q${c+bu} ${y(104)} ${c+bu-2} ${y(124)} L${c-bu+2} ${y(124)} Q${c-bu} ${y(104)} ${c-bu+6} ${y(76)}Z`;
+ if(id==='tank') return `M${c-sh+10} ${y(50)} L${c-16} ${y(68)} Q${c} ${y(84)} ${c+16} ${y(68)} L${c+sh-10} ${y(50)} Q${c+sh} ${y(70)} ${c+bu} ${y(100)} Q${c+bu} ${y(112)} ${c+wa} ${y(160)} Q${c+hi-4} ${y(190)} ${c+hi-2} ${y(200)} L${c-hi+2} ${y(200)} Q${c-hi+4} ${y(190)} ${c-wa} ${y(160)} Q${c-bu} ${y(112)} ${c-bu} ${y(100)} Q${c-sh} ${y(70)} ${c-sh+10} ${y(50)}Z`;
+ if(id==='long') return `M${c-9} ${y(40)} L${c-sh} ${y(51)} Q${c-sh-7} ${y(56)} ${c-sh-7} ${y(70)} L${c-sh-15} ${y(148)} L${c-sh-3} ${y(150)} L${c-sh+1} ${y(86)} Q${c-bu} ${y(100)} ${c-bu} ${y(112)} Q${c-wa} ${y(135)} ${c-wa-1} ${y(142)} L${c+wa+1} ${y(142)} Q${c+wa} ${y(135)} ${c+bu} ${y(112)} Q${c+bu} ${y(100)} ${c+sh-1} ${y(86)} L${c+sh+3} ${y(150)} L${c+sh+15} ${y(148)} L${c+sh+7} ${y(70)} Q${c+sh+7} ${y(56)} ${c+sh} ${y(51)} L${c+9} ${y(40)} Q${c} ${y(50)} ${c-9} ${y(40)}Z`;
+ const top=y(150), leg=id==='short'?y(262):y(428), lo=id==='flare'?18:0;
+ const kx=id==='short'?th-2:th-10;
+ return `M${c-wa} ${top} L${c+wa} ${top} Q${c+hi+2} ${y(195)} ${c+hi} ${y(215)} Q${c+th+4} ${y(300)} ${c+kx+lo} ${leg} L${c+3-lo*0.2} ${leg} L${c+4} ${y(247)} L${c-4} ${y(247)} L${c-3+lo*0.2} ${leg} L${c-kx-lo} ${leg} Q${c-th-4} ${y(300)} ${c-hi} ${y(215)} Q${c-hi-2} ${y(195)} ${c-wa} ${top}Z`;
+}
+function draw(){
+ const d=dims(), sk=SKIN[S.skin].c, c=150, hy=40*1;
+ const g=[S.top,S.bottom].map(id=>{const pr=P.find(x=>x.id===id);return `<path d="${garment(id,d)}" fill="${COL[pr.cols[S.col[id]]].c}" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`});
+ const y=v=>40+v*d.sc*0.92;
+ $('body').innerHTML=`<defs><radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(0,0,0,.25)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient></defs>
+ <ellipse cx="150" cy="${y(434)+6}" rx="70" ry="9" fill="url(#sh)"/>
+ <path d="${bodyPath(d)}" fill="${sk}"/>
+ <ellipse cx="${c}" cy="${y(14)}" rx="15" ry="19" fill="${sk}"/>
+ <path d="M${c-16} ${y(12)} Q${c} ${y(-12)} ${c+16} ${y(12)} Q${c+10} ${y(0)} ${c} ${y(2)} Q${c-10} ${y(0)} ${c-16} ${y(12)}Z" fill="#2a1d17"/>
+ <circle cx="${c}" cy="${y(-8)}" r="8" fill="#2a1d17"/>
+ ${g.join('')}`;
+}
+
+/* ---------- size ---------- */
+/* áo: theo vòng ngực và eo; quần: chọn size nhỏ nhất mà eo và mông không chật quá 2 cm */
+function recSize(kind){
+ kind=kind||(P.find(x=>x.id===S.sel)||{}).k||'top';
+ if(kind==='bottom'){return SIZE.find(s=>S.w-s[2]<=2&&S.h-s[3]<=2)||SIZE[SIZE.length-1];}
+ let best=null,bs=1e9;
+ SIZE.forEach(s=>{const sc=Math.abs(S.b-s[1])*1.4+Math.abs(S.w-s[2])*0.6;if(sc<bs){bs=sc;best=s}});
+ return best;
+}
+function fitOf(size){
+ const s=SIZE.find(x=>x[0]===size), k=(P.find(x=>x.id===S.sel)||{}).k;
+ return (k==='bottom'?[['Eo',S.w-s[2]],['Mông',S.h-s[3]]]:[['Ngực',S.b-s[1]],['Eo',S.w-s[2]]]).map(([n,dv])=>({n,dv,t:dv>2.5?'Hơi chật':dv<-2.5?'Hơi rộng':'Vừa'}));
+}
+
+/* ---------- render ---------- */
+function prodSvg(p,col){
+ const d={sc:.55,sh:44,bu:50,wa:38,hi:54,th:29};
+ const top=p.k==='top';
+ const vb=top?'70 40 160 110':'80 110 140 260';
+ return `<svg viewBox="${vb}" aria-hidden="true"><path d="${garment(p.id,{...d,sc:top?1:.9})}" fill="${col}" transform="${top?'':'translate(0,10)'}"/></svg>`;
+}
+function list(){
+ let items=P;
+ if(S.tab==='top')items=P.filter(p=>p.k==='top');
+ if(S.tab==='bottom')items=P.filter(p=>p.k==='bottom');
+ const half=Math.ceil(items.length/2);
+ const card=p=>`<button class="pc ${S.sel===p.id?'on':''}" data-p="${p.id}">${prodSvg(p,COL[p.cols[S.col[p.id]]].c)}<b>${p.n}</b><span>${f(p.p)}</span></button>`;
+ if(S.tab==='set'){
+  $('left').innerHTML=`<div class="note" style="text-align:center">Set gợi ý cho dáng ${SHAPES.find(s=>s.id===S.shape).n.toLowerCase()}</div>`+['bra','tank'].map(id=>card(P.find(p=>p.id===id))).join('');
+  $('right').innerHTML=['legging','flare'].map(id=>card(P.find(p=>p.id===id))).join('');
+ } else {
+  $('left').innerHTML=items.slice(0,half).map(card).join('');
+  $('right').innerHTML=items.slice(half).map(card).join('');
+ }
+}
+function buy(){
+ const p=P.find(x=>x.id===S.sel), t=SKIN[S.skin].t, r=recSize()[0], sz=S.size||r;
+ $('buy').innerHTML=`<div class="row"><h3>${p.n}</h3><span class="price">${f(p.p)}${p.o?`<s>${f(p.o)}</s>`:''}</span></div>
+ <div class="row" style="margin-top:8px"><div class="sw">${p.cols.map((ci,i)=>`<button class="${i===S.col[p.id]?'on':''} ${COL[ci].ok.includes(t)?'rec':''}" style="background:${COL[ci].c}" data-c="${i}" title="${COL[ci].n}${COL[ci].ok.includes(t)?' – hợp màu da của bạn':''}" aria-label="${COL[ci].n}"></button>`).join('')}</div>
+ <span class="note">${COL[p.cols[S.col[p.id]]].n}</span></div>
+ <div class="row" style="margin-top:8px"><div class="sizebtn">${SIZE.map(s=>`<button class="${s[0]===sz?'on':''} ${s[0]===r?'rec':''}" data-s="${s[0]}">${s[0]}</button>`).join('')}</div></div>
+ <p class="note" style="margin:6px 0 0">Viền xanh: size và màu gợi ý cho bạn.</p>
+ <button class="cta">Thêm vào giỏ · size ${sz}</button>`;
+}
+function res(){
+ const r=recSize(), sz=S.size||r[0], fit=fitOf(sz), t=SKIN[S.skin].t;
+ const good=COL.filter(c=>c.ok.includes(t)).map(c=>c.n);
+ $('res').innerHTML=`<div class="row" style="display:flex;justify-content:space-between;align-items:end;gap:8px"><div><span class="note">Size gợi ý</span><div class="big">Áo ${recSize('top')[0]} · Quần ${recSize('bottom')[0]}</div></div><div class="note" style="text-align:right">Dáng ${SHAPES.find(s=>s.id===S.shape).n.toLowerCase()}<br>${S.cao} cm · ${S.nang} kg</div></div>
+ ${fit.map(x=>`<div class="fitbar"><span>${x.n}</span><i><b style="left:${Math.max(4,Math.min(96,50+x.dv*6))}%"></b></i><span>${x.t}</span></div>`).join('')}
+ <p>${P.find(x=>x.id===S.sel).n}, size ${sz}: ${fit.every(x=>x.t==='Vừa')?'vừa vặn.':fit.filter(x=>x.t!=='Vừa').map(x=>x.n.toLowerCase()+' '+x.t.toLowerCase()).join(', ')+'.'} Vải co giãn 4 chiều nên lệch 1–2 cm vẫn mặc thoải mái.</p>
+ <p style="margin-top:8px"><b style="color:var(--ink)">Màu hợp với da bạn:</b> ${good.join(', ')}.</p>`;
+}
+function shapes(){
+ $('shapes').innerHTML=SHAPES.map(s=>{const d={sc:.2,sh:s.b*0.6,bu:s.b*0.58,wa:s.w*0.55,hi:s.h*0.6,th:s.h*0.33};
+  return `<button class="${S.shape===s.id?'on':''}" data-sh="${s.id}" title="${s.d}"><svg viewBox="108 30 84 104"><path d="${bodyPath(d)}" fill="currentColor" opacity=".8"/></svg>${s.n}</button>`}).join('');
+}
+function sliders(){
+ $('sliders').innerHTML=SL.map(([k,n,a,b,,u])=>`<div class="sl"><label for="s-${k}">${n}</label><input type="range" id="s-${k}" min="${a}" max="${b}" value="${S[k]}" data-k="${k}"><output id="o-${k}">${S[k]} ${u}</output></div>`).join('');
+}
+function skin(){
+ $('skin').innerHTML=SKIN.map((s,i)=>`<button class="${S.skin===i?'on':''}" style="background:${s.c}" data-sk="${i}" title="${s.n}" aria-label="${s.n}"></button>`).join('')+`<span class="note" style="align-self:center">${SKIN[S.skin].n}</span>`;
+}
+function all(){draw();list();buy();res();shapes();skin();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.t){S.tab=t.dataset.t;all();}
+ else if(t.dataset.p){const p=P.find(x=>x.id===t.dataset.p);S.sel=p.id;S[p.k]=p.id;all();}
+ else if(t.dataset.c){S.col[S.sel]=+t.dataset.c;all();}
+ else if(t.dataset.s){S.size=t.dataset.s;buy();res();}
+ else if(t.dataset.sh){const s=SHAPES.find(x=>x.id===t.dataset.sh);S.shape=s.id;S.b=s.b;S.w=s.w;S.h=s.h;S.size=null;sliders();all();}
+ else if(t.dataset.sk){S.skin=+t.dataset.sk;all();}
+ save();
+});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S[k]=+e.target.value;S.size=null;const u=SL.find(s=>s[0]===k)[5];$('o-'+k).textContent=S[k]+' '+u;draw();buy();res();save();});
+function save(){try{localStorage.setItem('htfit',JSON.stringify(S))}catch(e){}}
+function start(d){
+ try{Object.assign(S,JSON.parse(localStorage.getItem('htfit')||'{}'))}catch(e){}
+ if(d&&d.S)Object.assign(S,d.S);
+ sliders();all();
+}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
