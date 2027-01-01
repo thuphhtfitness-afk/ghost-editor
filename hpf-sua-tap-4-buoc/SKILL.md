@@ -1,0 +1,74 @@
+---
+name: hpf-sua-tap-4-buoc
+description: Edit video "sửa tập / set up" của HPF theo format 4 bước - hook kết quả, thanh tiến trình có quả đào, highlight chữ thay phụ đề, zoom theo bộ phận, ảnh anatomy có glow. Bản mẫu "4 BƯỚC SET UP để cảm nhận MÔNG NHỠ" (48s).
+---
+
+# HPF "sửa tập" dạng 4 bước set up (bản mẫu: HPF_MongNho_4BuocSetUp_9x16_v2)
+
+Dùng khi HLV hướng dẫn học viên chỉnh tư thế trên máy hoặc bài tập, và có thể chia thành 3 đến 4 bước rõ ràng. Video 35 đến 50s, không phụ đề, chữ highlight dẫn dắt.
+
+## 0. Quy tắc bắt buộc
+- Gửi draft chất lượng thấp (crf 30) để duyệt trước, chỉ xuất bản cuối (crf 13/14 slow) khi người dùng nói OK hoặc "xuất".
+- Không cắt ngang lời. Điểm cắt bám vào khoảng lặng thật (RMS 10 ms), tiếng segment ghi PCM (matroska) để không trôi âm thanh.
+- Câu về sức khoẻ, hình thể ("mông cao hơn, đầy hơn") chỉ nêu như lời HLV nói, HLV phải duyệt trước khi đăng. Lời Whisper ở đoạn ồn hay sai, đánh dấu để nghe lại.
+- Ảnh anatomy do người dùng cung cấp. Luôn nhắc kiểm tra quyền sử dụng (ảnh stock có watermark). Không tự lấy ảnh có bản quyền.
+- Không để lộ khe mông hoặc vùng nhạy cảm. Ảnh mặt sau cơ thể phải cắt NGANG (không cắt vát) phía trên chỗ hai bên mông tách ra, bỏ hai tay.
+
+## 1. Chọn nội dung và thứ tự
+1. Hook (3 đến 5s): câu kết quả của HLV, ví dụ "khiến cái mông nhìn từ phía ngoài cao hơn và đầy hơn". Đặt lên đầu, nguyên câu, không cắt giữa chừng.
+2. Các bước 1 đến 4, mỗi bước là một câu HLV hướng dẫn và (nếu có) học viên làm theo.
+3. Câu hỏi của HLV cuối ("nó ăn vào đây không?") rồi câu kết ("cảm nhận được phần mông nhỡ hơn" và câu kết quả đầy đủ).
+4. Nếu hook và kết lặp một câu, rút hook cho ngắn, kết giữ câu đầy đủ.
+5. Bỏ đoạn HLV nói chuyện với người quay, đoạn học viên loay hoay, câu lặp, từ thừa (ờ, à, ừm).
+
+## 2. Chuẩn bị nguồn (nhiều clip gộp một)
+1. Tải từng clip Drive (`drive.usercontent.google.com/download?id=..&confirm=t`), đổi sang 1080x1920 30fps H.264 crf 15, AAC 48 kHz, concat `-c copy` thành `vN.mp4`. Ghi lại offset của từng clip.
+2. `a N.wav` 16 kHz mono, chép lời bằng Whisper `turbo` với `word_timestamps=True` (model `base` nghe sai rất nhiều). Lưu `tN.json`.
+3. Tự đọc chép lời, chọn ranges theo thời gian nguồn, sửa chữ nghe sai bằng cặp `fix` nếu còn dùng phụ đề.
+
+## 3. Cấu hình (build_qa.py, cfg.json[N])
+```
+ranges     [[bắt đầu, kết thúc], ...]   # theo thời gian nguồn; range 0 là hook
+title      ["4 BƯỚC SET UP","để cảm nhận","MÔNG NHỠ"]  # [dòng 1 to][dòng 2 nhỏ+to: "nhỏ TO"], ssm=60 để dòng nhỏ đỡ bé, tight=true để hai dòng sát nhau
+nosubs     true                          # bỏ hết phụ đề
+highlights [[range, "từ_khoá_chữ_thường", "NHÃN TRÊN (có thể rỗng)", "CHỮ VÀNG"], ...]
+progress   [i1,i2,i3,i4]                 # chỉ số (theo thời gian, sau khi sắp xếp) của highlight mở đầu mỗi bước
+peach      "ov/peach.png"                # quả đào chạy trên thanh tiến trình
+overlays   [{"img","at" hoặc "word"+"range","w","x","y","dur","pre"}]   # ảnh anatomy
+zooms      [[range,"từ_khoá",tx,ty,zoom,giữ_s], ...]  # tx,ty toạ độ bộ phận trong khung 1080x1920
+zease      0.9                           # thời gian vào/ra zoom, càng lớn càng mượt
+topgrad, eq, sp                           # giảm lóa đèn trần, chỉnh màu, tốc độ
+```
+
+## 4. Thanh tiến trình
+- Một thanh liền ở y=205 (x 120 đến 960), chia 4 đoạn bằng vạch mờ. Nhãn "Bước 1" đến "Bước 4" phía trên, nhãn đang chạy chuyển vàng.
+- Phần vàng đầy dần theo bước, quả đào 🍑 (Noto Color Emoji, 58px) nằm ở đầu phần vàng, chạy từ bước 1 sang bước 4. Bar hiện trước bước 1 khoảng 0,3s và mờ sau bước 4 khoảng 1,2s.
+
+## 5. Highlight chữ thay phụ đề
+- Mỗi highlight 1,65s: dòng trên trắng nhỏ, dòng dưới vàng #FFD426 lớn, glow đen mềm, không khung. Kèm flash trắng rất ngắn và tiếng beep (Digital Snap Beep).
+- Đặt ở mỗi bước, mỗi bộ phận quan trọng, và câu kết quả. Khi bỏ phụ đề thì highlight dày hơn: mỗi câu hướng dẫn có một chữ.
+- Viết "=>" thay mũi tên (Montserrat không có ký tự mũi tên).
+
+## 6. Zoom theo bộ phận
+- Khi HLV nhắc bộ phận (mông, tay, gót, mũi chân, gối), zoom 1,3x vào đúng vùng, vào/ra mượt 0,9s, giữ 1,2 đến 3s. Gộp các bộ phận gần nhau (tay + mông, gót + mũi chân) thành một lần zoom để khung không đổi liên tục.
+- Toạ độ lấy từ khung hình thật: xuất vài khung, kẻ lưới 60x64 px (trên ảnh 360x640), nhân 3.
+- Zoom áp dụng trước lớp chữ nên chữ, thanh tiến trình, ảnh anatomy không bị zoom.
+
+## 7. Ảnh anatomy
+- Hiện đúng lúc nhắc tên nhóm cơ (title ở giây 0,4 và câu kết), góc trên bên phải, rộng 460px, bo góc, giữ nền đen theo ảnh gốc nếu người dùng bảo không tách nền.
+- Nhóm cơ đang nói tô đỏ sẵn, viền vàng glow nhẹ BÊN NGOÀI (không phủ lên màu cơ).
+
+## 8. Xuất và kiểm tra
+- Hook, bar, highlight, zoom, overlay đều tính theo thời gian sau khi cắt. Khi đổi ranges PHẢI xoá `jobN/seg`, `jobN/segdone`, `jobN/base.mp4` để dựng lại hình và tiếng. Không xoá thì hình, tiếng là bản cũ còn chữ là bản mới, phụ đề và tiếng sẽ lệch nhau (lỗi đã gặp).
+- Kiểm tra: chép lại âm thanh của video vừa dựng, so với thời điểm chữ hiện (lệch trung vị phải ~0).
+- 1080x1920, 30fps, H.264 yuv420p, AAC 192k 48 kHz, -14 LUFS (thực tế -15,1), logo mờ 190px ở y=1620, outro 6,5s.
+- Gửi caption gợi ý (3 kiểu: ngắn liệt kê 4 bước, kể chuyện cảm nhận, câu hỏi) và hashtag. Không hứa kết quả hình thể trong caption.
+
+## 9. Checklist
+- [ ] Hook là câu kết quả của HLV, nguyên câu.
+- [ ] Mỗi bước có highlight, bar chạy khớp.
+- [ ] Không phụ đề nếu người dùng yêu cầu, highlight đủ dày.
+- [ ] Zoom mượt, không quá 6 lần.
+- [ ] Ảnh anatomy đúng nhóm cơ, cắt ngang, không lộ khe mông, đã nhắc bản quyền.
+- [ ] Đã dựng lại hình và tiếng sau khi đổi ranges.
+- [ ] Draft đã được duyệt trước khi xuất bản cuối.
