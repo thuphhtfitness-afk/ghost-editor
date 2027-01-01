@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HT Fitting Room – bản nháp</title>
-<meta name="claude:search" content="Bản nháp giao diện phòng thử đồ ảo cho web đồ tập HT Apparel. Người xem chọn dáng người, kéo thanh số đo để thấy hình dáng thay đổi, nhận gợi ý size, chọn màu da để nhận gợi ý màu, rồi bấm sản phẩm để mặc thử lên người mẫu, đổi kiểu tóc người mẫu và thanh toán cả set. Kèm danh sách dữ liệu cần chuẩn bị. Giống tính năng virtual try-on của các web thời trang.">
+<meta name="claude:search" content="Bản nháp giao diện phòng thử đồ ảo cho web đồ tập HT Apparel. Người xem chọn dáng người, kéo thanh số đo để thấy hình dáng thay đổi, nhận gợi ý size, chọn màu da để nhận gợi ý màu, rồi bấm sản phẩm để mặc thử lên người mẫu, đổi kiểu tóc người mẫu, xem mặt trước và mặt sau, và thanh toán cả set. Kèm danh sách dữ liệu cần chuẩn bị. Giống tính năng virtual try-on của các web thời trang.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -39,6 +39,7 @@ header.top p{margin:4px 0 0;color:var(--mute);max-width:60ch}
 .pc span{font-size:13px;color:var(--mute)}
 .model{position:relative;display:grid;place-items:center}
 .model svg{width:100%;max-width:380px;height:auto;max-height:560px}
+.views{display:flex;gap:6px;justify-content:center;margin-top:-4px}.views button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:13px "Be Vietnam Pro",sans-serif;cursor:pointer}.views button.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 .orbit{font-size:13px;color:var(--mute);text-align:center;margin-top:-6px}
 .buy{margin:10px auto 0;max-width:340px;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .buy .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -125,7 +126,7 @@ section.data h2{font-size:clamp(30px,4vw,44px)}
 <div class="side" id="left"></div>
 <div class="model">
 <svg id="body" viewBox="0 0 300 520" role="img" aria-label="Người mẫu mặc thử"></svg>
-<div class="orbit">↻ Kéo để xoay 360° (bản thật)</div>
+<div class="views"><button data-v="front" class="on">Mặt trước</button><button data-v="back">Mặt sau</button></div>
 </div>
 <div class="side" id="right"></div>
 </div>
@@ -210,7 +211,7 @@ const P=[
  {id:'flare',k:'bottom',n:'Quần Kira Flare',p:389000,o:449000,cols:[0,3,2,7]},
  {id:'short',k:'bottom',n:'Quần đùi biker',p:229000,o:0,cols:[0,1,4,6]}];
 const SIZE=[['XS',78,62,84],['S',83,66,89],['M',88,71,94],['L',94,77,100],['XL',100,84,106]];
-const S={model:'bun',hc:0,shape:'H',cao:160,nang:52,b:86,w:68,h:92,skin:2,tab:'full',top:'bra',bottom:'legging',sel:'bra',col:{bra:0,tank:0,long:0,legging:0,flare:0,short:0},size:null};
+const S={view:'front',model:'bun',hc:0,shape:'H',cao:160,nang:52,b:86,w:68,h:92,skin:2,tab:'full',top:'bra',bottom:'legging',sel:'bra',col:{bra:0,tank:0,long:0,legging:0,flare:0,short:0},size:null};
 const f=n=>n.toLocaleString('vi-VN')+'₫';
 
 /* ---------- silhouette ---------- */
@@ -247,17 +248,26 @@ function hair(c,y){
  return cap+`<circle cx="${c}" cy="${y(-8)}" r="8" fill="${col}"/>`;
 }
 function draw(){
- const d=dims(), sk=SKIN[S.skin].c, c=150, hy=40*1;
- const g=[S.top,S.bottom].map(id=>{const pr=P.find(x=>x.id===id);return `<path d="${garment(id,d)}" fill="${COL[pr.cols[S.col[id]]].c}" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`});
- const y=v=>40+v*d.sc*0.92;
- $('body').innerHTML=`<defs><radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(0,0,0,.25)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient></defs>
- <ellipse cx="150" cy="${y(434)+6}" rx="70" ry="9" fill="url(#sh)"/>
- <path d="${bodyPath(d)}" fill="${sk}"/>
- <ellipse cx="${c}" cy="${y(14)}" rx="15" ry="19" fill="${sk}"/>
- ${hair(c,y)}
- ${g.join('')}`;
+ const d=dims(), sk=SKIN[S.skin].c, c=150, back=S.view==='back';
+ const y=v=>40+v*d.sc*0.92, ln='rgba(40,25,20,.35)';
+ const th=d.th/2, fx=(th+7)/2;
+ const g=[S.top,S.bottom].map(id=>{const pr=P.find(x=>x.id===id);const col=COL[pr.cols[S.col[id]]].c;
+  let det='';
+  if(pr.k==='bottom'){const wa=d.wa/2+1.5;det=`<path d="M${c-wa} ${y(150)+5} L${c+wa} ${y(150)+5}" stroke="${ln}" stroke-width=".8" fill="none"/>`+(back?`<path d="M${c-wa+2} ${y(150)+4} L${c} ${y(182)} L${c+wa-2} ${y(150)+4}" stroke="${ln}" stroke-width=".9" fill="none"/><path d="M${c-d.hi/2+6} ${y(212)} Q${c-14} ${y(228)} ${c-3} ${y(222)} M${c+d.hi/2-6} ${y(212)} Q${c+14} ${y(228)} ${c+3} ${y(222)}" stroke="${ln}" stroke-width=".7" fill="none"/>`:'');}
+  if(id==='bra'&&back)det=`<path d="M${c-6} ${y(60)} L${c-3} ${y(104)} L${c+3} ${y(104)} L${c+6} ${y(60)}" fill="${sk}" opacity=".0"/><path d="M${c-d.sh/2+8} ${y(54)} L${c-3} ${y(98)} M${c+d.sh/2-8} ${y(54)} L${c+3} ${y(98)}" stroke="${ln}" stroke-width=".8" fill="none"/>`;
+  return `<path d="${garment(id,d)}" fill="${col}"/><path d="${garment(id,d)}" fill="url(#gs)"/><path d="${garment(id,d)}" fill="none" stroke="${ln}" stroke-width=".8"/>${det}`});
+ const shoe=x=>`<path d="M${x-9} ${y(428)} Q${x-11} ${y(440)} ${x-8} ${y(446)} L${x+9} ${y(446)} Q${x+12} ${y(440)} ${x+8} ${y(428)}Z" fill="#fafafa" stroke="#bdbdbd" stroke-width=".8"/><path d="M${x-8} ${y(444)} L${x+9} ${y(444)}" stroke="#d6d6d6" stroke-width="1.6"/>`;
+ $('body').innerHTML=`<defs>
+ <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(0,0,0,.18)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient>
+ <linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity=".06"/><stop offset=".65" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>
+ <ellipse cx="150" cy="${y(446)+4}" rx="58" ry="7" fill="url(#sh)"/>
+ <path d="${bodyPath(d)}" fill="${sk}"/><path d="${bodyPath(d)}" fill="url(#gs)"/><path d="${bodyPath(d)}" fill="none" stroke="${ln}" stroke-width=".8"/>
+ <path d="M${c-6} ${y(26)} L${c-7} ${y(44)} Q${c} ${y(48)} ${c+7} ${y(44)} L${c+6} ${y(26)}Z" fill="${sk}"/>
+ <ellipse cx="${c}" cy="${y(14)}" rx="14" ry="18" fill="${sk}" stroke="${ln}" stroke-width=".8"/>
+ ${back?`<ellipse cx="${c}" cy="${y(12)}" rx="15" ry="19" fill="${HC[S.hc||0]}"/>`+hair(c,y):hair(c,y)}
+ ${g.join('')}
+ ${shoe(c-fx)}${shoe(c+fx)}`;
 }
-
 /* ---------- size ---------- */
 /* áo: theo vòng ngực và eo; quần: chọn size nhỏ nhất mà eo và mông không chật quá 2 cm */
 function recSize(kind){
@@ -340,6 +350,7 @@ document.addEventListener('click',e=>{
  else if(t.dataset.p){const p=P.find(x=>x.id===t.dataset.p);S.sel=p.id;S[p.k]=p.id;all();}
  else if(t.dataset.c){S.col[S.sel]=+t.dataset.c;all();}
  else if(t.dataset.s){S.size=t.dataset.s;S.sizes=S.sizes||{};S.sizes[S.sel]=t.dataset.s;buy();res();}
+ else if(t.dataset.v){S.view=t.dataset.v;document.querySelectorAll('.views button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));draw();}
  else if(t.dataset.m){S.model=t.dataset.m;all();}
  else if(t.dataset.hc){S.hc=+t.dataset.hc;all();}
  else if(t.dataset.act){const items=t.dataset.act==='checkout'?[S.top,S.bottom]:[S.sel];
