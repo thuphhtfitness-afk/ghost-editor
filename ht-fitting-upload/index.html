@@ -43,7 +43,7 @@ a{color:#111}
 <div class="note"><b>Quy tắc đặt tên (trang tự làm):</b><br>
 CLO: <code>MÃ_MÀU_clo_truoc.png</code>, <code>MÃ_MÀU_clo_sau.png</code> → thư mục <b>2_CLO3D</b><br>
 Final: <code>MÃ_MÀU_final_DÁNG_truoc.png</code> (DÁNG = H, A, X, V) → thư mục <b>3_Final</b><br>
-Người mẫu: <code>nguoimau_DÁNG_truoc.png</code> → thư mục <b>1_NguoiMau</b><br>
+Người mẫu: <code>nguoimau_tong_cac_dang.png</code>, <code>nguoimau_H_lon.png</code> → thư mục <b>1_NguoiMau</b><br>
 Thư mục gốc: <a href="https://drive.google.com/drive/folders/1tpO3hv-nQWiHOU8TUsXr7CyNGgmw8_rG" target="_blank" rel="noopener">HT Fitting Room trên Drive</a>. Khi tải xong, anh nhắn Claude "ghép mã …".</div>
 </main>
 <script>
@@ -51,8 +51,8 @@ const FOLDER={model:'1nL_1NzOqHdMCqRFBJYA2uEsKOmmPr94K',clo:'129-Xw_4Grg-AmRLbG3
 const SH=[['H','Chữ H'],['A','Quả lê'],['X','Đồng hồ cát'],['V','Tam giác ngược']],VW=[['truoc','Mặt trước'],['sau','Mặt sau']];
 const DEF={clo:VW.map(([v,n])=>({k:'clo_'+v,n:'CLO '+n.toLowerCase()})),
  final:SH.flatMap(([s,sn])=>VW.map(([v,n])=>({k:`final_${s}_${v}`,n:`${sn} · ${n.toLowerCase()}`}))),
- model:SH.flatMap(([s,sn])=>VW.map(([v,n])=>({k:`${s}_${v}`,n:`${sn} · ${n.toLowerCase()}`})))};
-const HINT={clo:'Tải ảnh xuất từ CLO: mặt trước và mặt sau, cùng góc camera, nền trơn (nên ẩn avatar).',final:'Tải ảnh đã ghép xong cho từng dáng. Dáng nào chưa có thì để trống.',model:'Chỉ dùng khi thay bộ người mẫu croquis. Không cần điền mã và màu.'};
+ model:[{k:'tong_cac_dang',n:'Ảnh tổng 4 dáng (trước + sau)'},{k:'H_lon',n:'Ảnh chữ H cỡ lớn (trước + sau)'}]};
+const HINT={clo:'Tải ảnh xuất từ CLO: mặt trước và mặt sau, cùng góc camera, nền trơn (nên ẩn avatar).',final:'Tải ảnh đã ghép xong cho từng dáng. Dáng nào chưa có thì để trống.',model:'Chỉ dùng khi thay bộ người mẫu. Ảnh tổng phải xếp đúng thứ tự từ trái sang phải: Quả lê – Chữ H – Đồng hồ cát – Tam giác ngược; hàng trên mặt trước, hàng dưới mặt sau. Không cần điền mã và màu.'};
 let T='clo';const files={};
 const $=id=>document.getElementById(id);
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').trim().replace(/[^A-Za-z0-9-]+/g,'-').replace(/^-|-$/g,'');
