@@ -6,7 +6,7 @@ Dài 60–75 giây. Set, rep là gợi ý, Coach chỉnh theo từng khách và 
 
 | Giây | Phần | Nội dung | Hình |
 |---|---|---|---|
-| 0–3s | Hook | Người không mập mà bụng dưới vẫn nhô? | Khách đang đứng hoặc làm đúng việc đó, Coach chỉ vào chỗ sai |
+| 0–3s | Hook | Tại sao nếu bạn bụng dưới nhô, lưng võng thì phải tập Dead Bug? | Khách đang đứng hoặc làm đúng việc đó, Coach chỉ vào chỗ sai |
 | 3–8s | Câu hỏi mở | Lưng võng có liên quan không, mình làm gì được? | Coach nhìn thẳng máy |
 | 8–18s | Nguyên nhân (voice over) | Có thể liên quan thói quen đứng, cách giữ khung chậu, độ linh hoạt hông và sức cơ bụng, mông. | Khách đứng, tô vùng cơ lên người |
 | 18–25s | Test (tiếng thật) | Đứng nghiêng cạnh gương, thở ra rồi coi lưng và bụng đổi ra sao. | Quay toàn thân |
@@ -21,7 +21,7 @@ Dài 60–75 giây. Set, rep là gợi ý, Coach chỉnh theo từng khách và 
 
 | Giây | Phần | Nội dung | Hình |
 |---|---|---|---|
-| 0–3s | Hook | Chụp ngang thấy đầu đi trước vai cả một đoạn? | Khách đang đứng hoặc làm đúng việc đó, Coach chỉ vào chỗ sai |
+| 0–3s | Hook | Tại sao nếu bạn cổ rướn, vai cuộn thì phải tập Face Pull? | Khách đang đứng hoặc làm đúng việc đó, Coach chỉ vào chỗ sai |
 | 3–8s | Câu hỏi mở | Ngồi máy nhiều thì sửa từ đâu? | Coach nhìn thẳng máy |
 | 8–18s | Nguyên nhân (voice over) | Có thể do ngồi lâu một tư thế, màn hình thấp, ít tập kéo. | Khách đứng, tô vùng cơ lên người |
 | 18–25s | Test (tiếng thật) | Quay ngang lúc khách gõ máy như thường ngày. | Quay toàn thân |
@@ -36,7 +36,7 @@ Dài 60–75 giây. Set, rep là gợi ý, Coach chỉnh theo từng khách và 
 
 | Giây | Phần | Nội dung | Hình |
 |---|---|---|---|
-| 0–3s | Hook | Ngồi 8 tiếng, đứng lên là tay chống lưng? | Khách đang đứng hoặc làm đúng việc đó, Coach chỉ vào chỗ sai |
+| 0–3s | Hook | Tại sao nếu bạn ngồi cả ngày thì phải tập Glute Bridge? | Khách đang đứng hoặc làm đúng việc đó, Coach chỉ vào chỗ sai |
 | 3–8s | Câu hỏi mở | Tập gì để lưng bớt gánh một mình? | Coach nhìn thẳng máy |
 | 8–18s | Nguyên nhân (voice over) | Có thể liên quan ít đi lại, mông và cơ thân ít được dùng. | Khách đứng, tô vùng cơ lên người |
 | 18–25s | Test (tiếng thật) | Cúi gập người với gậy sau lưng, coi khách gập từ hông hay từ lưng. | Quay toàn thân |
@@ -51,7 +51,7 @@ Dài 60–75 giây. Set, rep là gợi ý, Coach chỉnh theo từng khách và 
 
 | Giây | Phần | Nội dung | Hình |
 |---|---|---|---|
-| 0–3s | Hook | Leo hai tầng là phải đứng lại thở? | Khách đang đứng hoặc làm đúng việc đó, Coach chỉ vào chỗ sai |
+| 0–3s | Hook | Tại sao nếu bạn leo hai tầng đã đuối thì phải tập Step-Up? | Khách đang đứng hoặc làm đúng việc đó, Coach chỉ vào chỗ sai |
 | 3–8s | Câu hỏi mở | Do phổi, do chân hay do lâu quá không đi? | Coach nhìn thẳng máy |
 | 8–18s | Nguyên nhân (voice over) | Có thể do ít vận động, chân yếu, thiếu ngủ; cũng có thể do tim phổi, thiếu máu. | Khách đứng, tô vùng cơ lên người |
 | 18–25s | Test (tiếng thật) | Hỏi bệnh nền trước, rồi bước bục 1 phút, coi đuối chỗ nào. | Quay toàn thân |
@@ -66,7 +66,7 @@ Dài 60–75 giây. Set, rep là gợi ý, Coach chỉnh theo từng khách và 
 
 | Giây | Phần | Nội dung | Hình |
 |---|---|---|---|
-| 0–3s | Hook | Xuống squat là hai gối chụm vào nhau? | Khách đang đứng hoặc làm đúng việc đó, Coach chỉ vào chỗ sai |
+| 0–3s | Hook | Tại sao nếu bạn squat bị đổ gối vào trong thì phải tập Hip Abduction? | Khách đang đứng hoặc làm đúng việc đó, Coach chỉ vào chỗ sai |
 | 3–8s | Câu hỏi mở | Do gối, do hông hay do bàn chân? | Coach nhìn thẳng máy |
 | 8–18s | Nguyên nhân (voice over) | Có thể liên quan cơ mông bên, cổ chân cứng, mức tạ quá nặng. | Khách đứng, tô vùng cơ lên người |
 | 18–25s | Test (tiếng thật) | Squat không tạ, quay thẳng từ trước. | Quay toàn thân |
@@ -81,7 +81,7 @@ Dài 60–75 giây. Set, rep là gợi ý, Coach chỉnh theo từng khách và 
 
 | Giây | Phần | Nội dung | Hình |
 |---|---|---|---|
-| 0–3s | Hook | Giơ tay lên cất đồ mà phải ưỡn cả lưng? | Khách đang đứng hoặc làm đúng việc đó, Coach chỉ vào chỗ sai |
+| 0–3s | Hook | Tại sao nếu bạn giơ tay qua đầu bị vướng thì phải tập Wall Slide? | Khách đang đứng hoặc làm đúng việc đó, Coach chỉ vào chỗ sai |
 | 3–8s | Câu hỏi mở | Vai cứng hay lưng trên cứng? | Coach nhìn thẳng máy |
 | 8–18s | Nguyên nhân (voice over) | Có thể do lưng trên ít xoay, vai ít đưa hết tầm; cũng có thể do chấn thương cũ. | Khách đứng, tô vùng cơ lên người |
 | 18–25s | Test (tiếng thật) | Gót, mông, lưng sát tường, đưa tay qua đầu. | Quay toàn thân |
